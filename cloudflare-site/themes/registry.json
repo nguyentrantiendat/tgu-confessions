@@ -1,0 +1,44 @@
+{
+ "_ghi_chu": "Danh sách giao diện của web. Thêm giao diện mới: chép thư mục themes/_mau thành themes/<id>, sửa theme.css / theme.js, rồi thêm 1 dòng vào 'themes' dưới đây. 'css' và 'js' là tuỳ chọn. Đặt \"hidden\": true để ẩn khi chưa xong.",
+ "default": "default",
+ "themes": [
+  {
+   "id": "default",
+   "name": "Mặc định",
+   "desc": "Giao diện gốc của TGU Confessions",
+   "icon": "✨",
+   "preview": "linear-gradient(135deg,#a78bfa,#f472b6)",
+   "css": "",
+   "js": ""
+  },
+  {
+   "id": "kawaiiverse",
+   "name": "KAWAIIVERSE 2.0",
+   "desc": "Kawaii 3D · kính mờ · đảo Campus Universe",
+   "icon": "🪐",
+   "preview": "linear-gradient(135deg,#11182D 0%,#A78BFA 45%,#63D8FF 75%,#FFB4D2 100%)",
+   "css": "/themes/kawaiiverse/theme.css",
+   "js": "/themes/kawaiiverse/theme.js",
+   "hidden": true
+  },
+  {
+   "id": "mochi-planet",
+   "name": "Mochi Planet",
+   "desc": "Dễ thương 3D · hành tinh mochi · các bé thú dẫn đường",
+   "icon": "🍡",
+   "preview": "linear-gradient(135deg,#d9c9ff 0%,#ffc3d8 50%,#ffe9d6 100%)",
+   "css": "/themes/mochi-planet/theme.css",
+   "js": "/themes/mochi-planet/theme.js",
+   "hidden": true
+  },
+  {
+   "id": "play-island",
+   "name": "Đảo TGU",
+   "desc": "Giả lập game 3D · đi dạo đảo, câu cá, kết bạn · mỗi toà nhà một chức năng",
+   "icon": "🏝️",
+   "preview": "linear-gradient(135deg,#a6dcff 0%,#ffd6e6 55%,#b2f0d2 100%)",
+   "css": "/themes/play-island/theme.css",
+   "js": "/themes/play-island/theme.js"
+  }
+ ]
+}
