@@ -20,3 +20,9 @@ tmp/
 
 # Nếu sau này có dùng npm
 node_modules/
+
+# Cloudflare / secrets
+.wrangler/
+.dev.vars
+.env*
+*.bak*
