@@ -1,0 +1,136 @@
+/* MOCHI PLANET — giao diện dễ thương cho TGU Confessions.
+   Hành tinh bánh mochi màu pastel; các nút là những bé thú tròn mềm, nhún nhảy.
+   Chỉ đổi phần nhìn; không đụng dữ liệu, API hay luồng nghiệp vụ. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap');
+
+html[data-skin="mochi-planet"] {
+  --mo-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius-sm: 14px; --radius: 22px; --radius-lg: 28px; --radius-xl: 34px;
+}
+/* Sáng (chính) */
+html[data-skin="mochi-planet"][data-theme="light"],
+html[data-skin="mochi-planet"][data-kvmode="light"]:not([data-theme]) {
+  --mo-bg: #fff6f2; --mo-bg2: #fdeef0; --mo-card: #ffffff; --mo-card2: #fff9fb; --mo-line: #f1d9e3; --mo-line2: #b99aae;
+  --mo-ink: #3d2b3f; --mo-soft: #5f4a63; --mo-dim: #7a6680;
+  --mo-pink: #c93a76; --mo-lav: #6f53cf; --mo-mint: #1f7d61; --mo-peach: #b5532a; --mo-on: #ffffff;
+  --mo-shadow: 0 10px 0 -4px #f3d5e1, 0 18px 34px -12px rgba(201,58,118,.25);
+  color-scheme: light;
+}
+/* Tối: đêm pastel */
+html[data-skin="mochi-planet"][data-theme="dark"],
+html[data-skin="mochi-planet"][data-kvmode="dark"]:not([data-theme]) {
+  --mo-bg: #221a33; --mo-bg2: #2a2040; --mo-card: #2f2546; --mo-card2: #382c52; --mo-line: #4a3c66; --mo-line2: #8a77b0;
+  --mo-ink: #fbefff; --mo-soft: #dccbe9; --mo-dim: #b3a1c8;
+  --mo-pink: #ff9cc6; --mo-lav: #bfa8ff; --mo-mint: #8ee6c4; --mo-peach: #ffb894; --mo-on: #2a1730;
+  --mo-shadow: 0 10px 0 -4px #1a1328, 0 18px 34px -12px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+html[data-skin="mochi-planet"][data-theme] {
+  --bg: var(--mo-bg); --bg-2: var(--mo-bg2); --surface: var(--mo-card); --surface-2: var(--mo-card2); --surface-solid: color-mix(in srgb, var(--mo-bg) 90%, transparent);
+  --border: var(--mo-line); --border-strong: var(--mo-line2);
+  --text: var(--mo-ink); --text-soft: var(--mo-soft); --text-dim: var(--mo-dim);
+  --violet: var(--mo-lav); --pink: var(--mo-pink); --rose: var(--mo-pink); --cyan: var(--mo-mint); --link: var(--mo-lav); --rose-text: var(--mo-pink);
+  --grad-accent: linear-gradient(120deg, var(--mo-pink), var(--mo-lav));
+  --grad-text: linear-gradient(110deg, var(--mo-pink), var(--mo-lav) 60%, var(--mo-peach));
+  --grad-soft: linear-gradient(135deg, color-mix(in srgb, var(--mo-pink) 10%, transparent), color-mix(in srgb, var(--mo-lav) 10%, transparent));
+  --glow: var(--mo-shadow); --shadow-sm: var(--mo-shadow); --shadow: var(--mo-shadow); --shadow-lg: var(--mo-shadow);
+  --blob-1: color-mix(in srgb, var(--mo-pink) 30%, transparent); --blob-2: color-mix(in srgb, var(--mo-lav) 26%, transparent); --blob-3: color-mix(in srgb, var(--mo-mint) 24%, transparent);
+  --grid-opacity: 0; --floatie-opacity: .6;
+}
+html[data-skin="mochi-planet"]:not([data-theme]) {
+  --bg: var(--mo-bg); --bg2: var(--mo-bg2); --card: var(--mo-card); --card2: var(--mo-card2);
+  --ink: var(--mo-ink); --text: var(--mo-ink); --muted: var(--mo-soft); --mut: var(--mo-soft);
+  --line: var(--mo-line); --line2: var(--mo-line2); --soft: color-mix(in srgb, var(--mo-pink) 8%, transparent); --glass: color-mix(in srgb, var(--mo-card) 85%, transparent);
+  --brand: var(--mo-pink); --brand2: var(--mo-lav); --purple: var(--mo-lav); --pri: var(--mo-pink); --pri2: var(--mo-lav); --acc: var(--mo-peach);
+  --violet: var(--mo-lav); --pink: var(--mo-pink); --cyan: var(--mo-mint);
+  --sun: var(--mo-pink); --sun2: var(--mo-lav); --pur: var(--mo-lav);
+  --grad: linear-gradient(120deg, var(--mo-pink), var(--mo-lav)); --me: linear-gradient(135deg, var(--mo-pink), var(--mo-lav)); --ring: color-mix(in srgb, var(--mo-pink) 40%, transparent);
+}
+html[data-skin="mochi-planet"] body { font-family: var(--font); color: var(--mo-ink);
+  background: radial-gradient(900px 500px at 10% -10%, color-mix(in srgb, var(--mo-pink) 16%, transparent), transparent 60%),
+    radial-gradient(800px 480px at 100% 0%, color-mix(in srgb, var(--mo-lav) 14%, transparent), transparent 60%), var(--mo-bg) !important; background-attachment: fixed !important; }
+html[data-skin="mochi-planet"] :is(body, input, textarea, select, button) { font-family: var(--font); }
+html[data-skin="mochi-planet"] :is(h1, h2, h3, h4, .hero-title, .section-title, .title, .brand-text strong, .logo-text, .tl-txt b, .tool-txt b, .drw-item b, th) { font-family: var(--mo-display); letter-spacing: 0; }
+html[data-skin="mochi-planet"] :focus-visible { outline: 3px solid var(--mo-lav) !important; outline-offset: 3px; }
+html[data-skin="mochi-planet"] ::selection { background: color-mix(in srgb, var(--mo-pink) 30%, transparent); }
+html[data-skin="mochi-planet"] .btn { border-radius: 999px; }
+html[data-skin="mochi-planet"] .btn-primary { background: var(--mo-pink) !important; color: var(--mo-on) !important; box-shadow: 0 6px 0 -1px color-mix(in srgb, var(--mo-pink) 55%, #000); animation: none !important; }
+html[data-skin="mochi-planet"] .btn-primary:active { transform: translateY(3px) scale(.98); box-shadow: 0 2px 0 -1px color-mix(in srgb, var(--mo-pink) 55%, #000); }
+html[data-skin="mochi-planet"] :is(.chip, .pill, .cfs-cat, .cfs-act, .badge, .tag) { border-radius: 999px; }
+html[data-skin="mochi-planet"] .chip.is-active { background: var(--mo-pink) !important; color: var(--mo-on) !important; border-color: transparent !important; }
+html[data-skin="mochi-planet"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select) { border-radius: 18px !important; border: 2px solid var(--mo-line) !important; background: var(--mo-card) !important; color: var(--mo-ink) !important; }
+html[data-skin="mochi-planet"] :is(input, textarea, select):focus { outline: none !important; border-color: var(--mo-lav) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--mo-lav) 22%, transparent) !important; }
+html[data-skin="mochi-planet"] :is(.card, .modal, .cfs, .tool-card, .tools-launcher) { background: var(--mo-card); border: 2px solid var(--mo-line); box-shadow: var(--mo-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-skin="mochi-planet"] .card::after, html[data-skin="mochi-planet"] .tool-card::before { display: none; }
+html[data-skin="mochi-planet"] .cfs { border-radius: 28px; }
+html[data-skin="mochi-planet"] .cfs:hover { transform: translateY(-4px) rotate(-.4deg); }
+html[data-skin="mochi-planet"] .cfs-no { background: none; -webkit-text-fill-color: currentColor; color: var(--mo-pink); font-family: var(--mo-display); }
+html[data-skin="mochi-planet"] .cfs-act.is-on { color: var(--mo-pink); border-color: var(--mo-pink); background: color-mix(in srgb, var(--mo-pink) 10%, transparent); }
+html[data-skin="mochi-planet"] .cfs-num { border: 2px dashed var(--mo-lav); border-radius: 22px; background: transparent; }
+html[data-skin="mochi-planet"] .cfs-num-value { background: none; -webkit-text-fill-color: currentColor; color: var(--mo-lav); }
+html[data-skin="mochi-planet"] .eyebrow { background: none; -webkit-text-fill-color: currentColor; color: var(--mo-pink); }
+html[data-skin="mochi-planet"] .brand-mark { border-radius: 50% !important; background: var(--mo-pink) !important; color: var(--mo-on) !important; }
+html[data-skin="mochi-planet"] .site-nav a.nav-cup { background: #ffe39a; color: #4a3200; }
+
+/* ============ HÀNH TINH MOCHI (trang chủ, chèn trước .hero) ============ */
+.mo-hero { position: relative; z-index: 1; }
+.mo-stage { position: relative; height: clamp(460px, 80vh, 780px); overflow: hidden; touch-action: pan-y;
+  background: linear-gradient(180deg, #d9c9ff 0%, #ffd9e6 58%, #ffe9d6 100%); }
+html[data-theme="dark"] .mo-stage, html[data-kvmode="dark"]:not([data-theme]) .mo-stage { background: linear-gradient(180deg, #2b2350 0%, #5a3f78 60%, #8a5a86 100%); }
+.mo-stage canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity .9s ease; }
+.mo-hero.is-ready .mo-stage canvas { opacity: 1; }
+.mo-hud { position: absolute; left: clamp(16px, 4vw, 44px); top: clamp(16px, 4vh, 36px); z-index: 2; max-width: 460px; pointer-events: none; }
+.mo-hud small { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.75); color: #8a2f5c; font: 800 12px/18px "Nunito", sans-serif; letter-spacing: .08em; }
+.mo-hud h2 { margin: 10px 0 0; font: 800 clamp(2.2rem, 6.5vw, 4rem)/.98 "Baloo 2", sans-serif; color: #4a2a4f; text-shadow: 0 3px 0 rgba(255,255,255,.7); }
+html[data-theme="dark"] .mo-hud h2, html[data-kvmode="dark"]:not([data-theme]) .mo-hud h2 { color: #fff4fb; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.mo-hud p { margin: 8px 0 0; font: 700 clamp(.95rem, 2vw, 1.05rem)/1.5 "Nunito", sans-serif; color: #5f4a63; }
+html[data-theme="dark"] .mo-hud p, html[data-kvmode="dark"]:not([data-theme]) .mo-hud p { color: #ead9f5; }
+.mo-tags { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mo-tag { position: absolute; left: 0; top: 0; pointer-events: auto; padding: 4px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.88); color: #4a2a4f;
+  font: 800 12.5px/18px "Nunito", sans-serif; white-space: nowrap; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.08); transition: opacity .25s, background .15s; }
+.mo-tag.dim:not(:focus-visible) { opacity: 0 !important; pointer-events: none; }
+.mo-tag:hover, .mo-tag:focus-visible { background: #c93a76; color: #fff; outline: none; }
+.mo-hand { position: absolute; z-index: 5; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 4px solid #fff; background: rgba(201,58,118,.35);
+  box-shadow: 0 0 0 3px rgba(201,58,118,.5); pointer-events: none; display: none; transition: transform .08s; }
+.mo-hand.on { display: block; } .mo-hand.pinch { transform: scale(.65); background: #c93a76; }
+.mo-cam { position: absolute; left: 12px; bottom: 12px; z-index: 4; width: 132px; border-radius: 16px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.15); display: none; background: #000; }
+.mo-cam.on { display: block; } .mo-cam video { display: block; width: 100%; transform: scaleX(-1); }
+.mo-cam span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 6px; background: rgba(0,0,0,.45); color: #fff; font: 700 10px/14px "Nunito", sans-serif; }
+.mo-toast { position: absolute; left: 50%; bottom: 18px; z-index: 6; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.92); color: #4a2a4f;
+  font: 800 13px/18px "Nunito", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.12); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.mo-toast.on { opacity: 1; }
+.mo-load { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 10px; color: #6b4f75; font: 800 13px "Nunito", sans-serif; }
+.mo-load i { width: 54px; height: 46px; border-radius: 50% 50% 46% 46%; background: #ffd0e1; box-shadow: inset -6px -6px 0 rgba(0,0,0,.05); animation: moSquish 0.9s ease-in-out infinite; }
+@keyframes moSquish { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(1.18, .78) translateY(6px); } 70% { transform: scale(.9, 1.12) translateY(-6px); } }
+.mo-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px clamp(16px, 4vw, 44px); background: var(--mo-bg2); border-bottom: 2px solid var(--mo-line); }
+.mo-bar .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mo-bar .grp + .grp { margin-left: auto; }
+.mo-bar b { font: 800 12px "Nunito", sans-serif; color: var(--mo-dim); margin-right: 2px; }
+.mo-bar button { padding: 7px 14px; border-radius: 999px; border: 2px solid var(--mo-line); background: var(--mo-card); color: var(--mo-ink); font: 800 13px/18px "Nunito", sans-serif; cursor: pointer; }
+.mo-bar button[aria-pressed="true"] { background: var(--mo-pink); color: var(--mo-on); border-color: transparent; }
+.mo-bar button:hover { border-color: var(--mo-line2); }
+.mo-pets { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
+
+/* ---- 2D nhẹ ---- */
+.mo-hero.is-lite .mo-stage { height: auto; min-height: 380px; padding: 70px 16px 24px; touch-action: auto; }
+.mo-hero.is-lite .mo-hud { position: static; margin: 0 auto 10px; text-align: center; pointer-events: auto; }
+.mo-lite { position: relative; max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 14px; padding: 20px 0 10px; }
+.mo-lite[data-layout="orbit"] { height: 400px; display: block; }
+.mo-lite[data-layout="orbit"] .mo-pet { position: absolute; left: 50%; top: 50%; }
+.mo-lite[data-layout="nest"] { max-width: 420px; gap: 0 2px; }
+.mo-pet { --c: #ffd0e1; position: relative; width: 92px; border: 0; background: none; cursor: pointer; text-align: center; color: #4a2a4f; font: 800 12.5px/16px "Nunito", sans-serif; padding: 0; }
+html[data-theme="dark"] .mo-pet, html[data-kvmode="dark"]:not([data-theme]) .mo-pet { color: #fff4fb; }
+.mo-pet .bd { position: relative; display: block; width: 80px; height: 68px; margin: 0 auto 6px; border-radius: 50% 50% 46% 46%; background: var(--c);
+  box-shadow: inset -8px -8px 0 rgba(0,0,0,.05), inset 6px 6px 0 rgba(255,255,255,.55), 0 8px 0 -3px rgba(0,0,0,.08); animation: moIdle 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.mo-pet:nth-child(2n) .bd { animation-delay: -1s; } .mo-pet:nth-child(3n) .bd { animation-delay: -2s; }
+.mo-pet .ey { position: absolute; top: 26px; width: 9px; height: 11px; border-radius: 50%; background: #2a1a2e; transform: translate(var(--ex, 0), var(--ey, 0)); }
+.mo-pet .ey::after { content: ""; position: absolute; left: 2px; top: 2px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.mo-pet .ey.l { left: 24px; } .mo-pet .ey.r { right: 24px; }
+.mo-pet .bl { position: absolute; top: 38px; width: 12px; height: 7px; border-radius: 50%; background: #ff8fb4; opacity: .6; } .mo-pet .bl.l { left: 12px; } .mo-pet .bl.r { right: 12px; }
+.mo-pet .ea { position: absolute; top: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--c); } .mo-pet .ea.l { left: 10px; } .mo-pet .ea.r { right: 10px; }
+.mo-pet:hover .bd, .mo-pet:focus-visible .bd { animation: moSquish .6s ease-in-out; }
+.mo-pet.squish .bd { animation: moSquish .5s ease-in-out; }
+@keyframes moIdle { 50% { transform: scale(1.04, .96); } }
+@media (prefers-reduced-motion: reduce) { .mo-pet .bd, .mo-load i { animation: none !important; } }
+@media (max-width: 600px) { .mo-bar .grp + .grp { margin-left: 0; } .mo-hud h2 { font-size: 2.1rem; } }
