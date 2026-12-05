@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>TGU Chat — Nhắn tin ẩn danh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120c1d">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TGU Chat">
+<style>
+:root{--bg:#0e0a16;--card:#1a1326;--card2:#231a33;--line:rgba(255,255,255,.09);--ink:#f3eefb;--mut:#a99bbd;--pur:#a78bfa;--pink:#f472b6;--grad:linear-gradient(120deg,#7c3aed,#db2777);--me:linear-gradient(135deg,#7c3aed,#db2777);--ok:#4ade80;--bad:#fb7185;
+  --side:#120d1c;--barbg:rgba(18,13,28,.9);--chat:#0b0812;--dots:rgba(255,255,255,.04);--bub:#211a31;--bubink:#f3eefb;--bubline:rgba(255,255,255,.06);--compbg:rgba(18,13,28,.94);--field:#1c1529;--hover:rgba(255,255,255,.05);--shadow:0 1px 1px rgba(0,0,0,.35);--onaccent:#fff;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+/* Chế độ sáng (theme.js đặt data-kvmode) — có độ ưu tiên cao hơn biến của theme.js */
+html[data-kvmode=light]{--bg:#f6f4fb;--card:#ffffff;--card2:#f1edf8;--line:rgba(40,25,80,.1);--ink:#1d1530;--mut:#6d6487;
+  --side:#ffffff;--barbg:rgba(255,255,255,.92);--chat:#f2eff8;--dots:rgba(109,40,217,.07);--bub:#ffffff;--bubink:#1d1530;--bubline:rgba(40,25,80,.07);--compbg:rgba(255,255,255,.96);--field:#f3f0f9;--hover:rgba(109,40,217,.06);--shadow:0 1px 2px rgba(40,25,80,.1);color-scheme:light}
+html[data-kvmode=dark]{color-scheme:dark}
+html[data-kvmode=light]{--pink:#be185d;--pur:#6d28d9}
+.mav,.conv .av{box-shadow:inset 0 0 0 99px rgba(0,0,0,.2)}
+.m .tm{opacity:.7}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+input,textarea{font-size:16px}
+.app{display:flex;position:fixed;top:0;left:0;right:0;height:var(--vh,100dvh);max-width:1200px;margin:0 auto;overflow:hidden}
+.main,.side{min-height:0}.msgs{min-height:0}.comp{flex:0 0 auto}
+.side{width:360px;flex:0 0 360px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--side)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background-color:var(--chat);background-image:radial-gradient(var(--dots) 1.2px,transparent 1.3px);background-size:22px 22px}
+@media(max-width:760px){.side{width:100%;flex:1}.main{display:none}.app.chat-open .side{display:none}.app.chat-open .main{display:flex}}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--st)) 14px 10px;border-bottom:1px solid var(--line);min-height:62px;background:var(--barbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);position:relative;z-index:2}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-weight:900;color:var(--onaccent);flex:0 0 auto;box-shadow:0 6px 16px -8px var(--pink)}
+.bar h1{font-size:18px;font-weight:800;flex:1;color:var(--ink);letter-spacing:-.01em}
+.bar h2{font-size:16px;font-weight:800;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar small{color:var(--mut);font-size:12px;display:block}
+.ib{border:1px solid var(--line);background:var(--card);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:0 0 auto;color:var(--ink)}
+.ib:hover{background:var(--hover)}
+.ib:active{transform:scale(.95)}
+.tabs{display:flex;gap:6px;padding:10px 12px}
+.tabs button{flex:1;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px;font-weight:700;font-size:13.5px;color:var(--mut)}
+.tabs button.on{background:var(--grad);color:var(--onaccent);border-color:transparent}
+.list{flex:1;overflow-y:auto;padding:4px 8px calc(90px + var(--sb))}
+.conv{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid transparent;background:none;width:100%;text-align:left;margin-bottom:2px;color:var(--ink)}
+.conv:hover{background:var(--hover)}.conv:active,.conv.sel{background:var(--hover);border-color:color-mix(in srgb,var(--pur) 35%,transparent)}
+.av{width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.conv .t{flex:1;min-width:0}
+.conv b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv i{font-style:normal;font-size:11px;color:var(--mut);align-self:flex-start;margin-top:4px}
+.dot{min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.conv b .tag{display:inline}.tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--pur);margin-left:6px;vertical-align:1px}
+.fab{position:fixed;right:18px;bottom:calc(18px + var(--sb));width:58px;height:58px;border-radius:20px;border:none;background:var(--grad);color:#fff;font-size:28px;font-weight:700;box-shadow:0 12px 30px -8px rgba(219,39,119,.7);z-index:5}
+@media(min-width:761px){.fab{position:absolute;left:290px;right:auto}}
+.empty{color:var(--mut);text-align:center;padding:40px 24px;font-size:14px}
+.msgs{flex:1;overflow-y:auto;padding:16px clamp(10px,3vw,28px) 10px;display:flex;flex-direction:column;gap:2px}
+.m{max-width:min(72%,560px);padding:7px 12px 6px;border-radius:18px;background:var(--bub);color:var(--bubink);border:1px solid var(--bubline);box-shadow:var(--shadow);word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;position:relative;align-self:flex-start;line-height:1.42}
+.m.me{align-self:flex-end;background:var(--me);color:#fff;border-color:transparent}
+/* gộp tin liên tiếp của cùng một người */
+.m.g-first{margin-top:8px}
+.m:not(.me).g-mid,.m:not(.me).g-last{border-top-left-radius:6px}.m:not(.me).g-first,.m:not(.me).g-mid{border-bottom-left-radius:6px}
+.m.me.g-mid,.m.me.g-last{border-top-right-radius:6px}.m.me.g-first,.m.me.g-mid{border-bottom-right-radius:6px}
+.m.g-one:not(.me){border-bottom-left-radius:6px}.m.g-one.me{border-bottom-right-radius:6px}
+.m .who{font-size:12.5px;font-weight:800;color:var(--pink);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .tm{float:right;font-size:10.5px;opacity:.55;margin:6px 0 -2px 10px;line-height:1;white-space:nowrap}
+.m.me .tm{opacity:.75}
+.mr{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:min(78%,600px)}
+.mr .m{max-width:100%}
+.mr.g-first{margin-top:8px}.mr .m.g-first{margin-top:0}
+.mav{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;margin-bottom:1px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.mav.hide{visibility:hidden}
+.m::after{content:"";display:block;clear:both}
+/* ===== Nền động dễ thương (tim, sao, mây trôi nhẹ + 2 đốm màu bồng bềnh) ===== */
+:root{--tile:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"%3E%3Cg opacity=".34"%3E %3Cpath fill="%23f472b6" d="M40 52s-14-8.6-14-18a8 8 0 0 1 14-5.4A8 8 0 0 1 54 34c0 9.4-14 18-14 18z"/%3E %3Cpath fill="%23a78bfa" d="M170 30l3.5 8 8.5.8-6.4 5.6 1.9 8.4-7.5-4.4-7.5 4.4 1.9-8.4-6.4-5.6 8.5-.8z"/%3E %3Cpath fill="%2367e8f9" d="M120 120c1.5 6 3 7.5 9 9-6 1.5-7.5 3-9 9-1.5-6-3-7.5-9-9 6-1.5 7.5-3 9-9z"/%3E %3Cg fill="%23a78bfa" opacity=".85"%3E%3Cellipse cx="196" cy="160" rx="16" ry="10"/%3E%3Ccircle cx="186" cy="154" r="9"/%3E%3Ccircle cx="203" cy="152" r="11"/%3E%3C/g%3E %3Cpath fill="%23f472b6" d="M70 196s-10-6-10-12.6a5.6 5.6 0 0 1 10-3.8 5.6 5.6 0 0 1 10 3.8C80 190 70 196 70 196z"/%3E %3Ccircle cx="214" cy="92" r="3" fill="%2367e8f9"/%3E%3Ccircle cx="24" cy="132" r="2.5" fill="%23a78bfa"/%3E%3Ccircle cx="140" cy="214" r="2" fill="%23f472b6"/%3E %3Cpath fill="%2367e8f9" d="M30 222c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/%3E %3Cpath fill="%23a78bfa" d="M96 40c.8 3 1.6 3.8 4.6 4.6-3 .8-3.8 1.6-4.6 4.6-.8-3-1.6-3.8-4.6-4.6 3-.8 3.8-1.6 4.6-4.6z"/%3E %3C/g%3E%3C/svg%3E");--blob1:rgba(167,139,250,.22);--blob2:rgba(244,114,182,.16)}
+html[data-kvmode=light]{--tile:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"%3E%3Cg opacity=".55"%3E %3Cpath fill="%23f9a8d4" d="M40 52s-14-8.6-14-18a8 8 0 0 1 14-5.4A8 8 0 0 1 54 34c0 9.4-14 18-14 18z"/%3E %3Cpath fill="%23c4b5fd" d="M170 30l3.5 8 8.5.8-6.4 5.6 1.9 8.4-7.5-4.4-7.5 4.4 1.9-8.4-6.4-5.6 8.5-.8z"/%3E %3Cpath fill="%2393c5fd" d="M120 120c1.5 6 3 7.5 9 9-6 1.5-7.5 3-9 9-1.5-6-3-7.5-9-9 6-1.5 7.5-3 9-9z"/%3E %3Cg fill="%23c4b5fd" opacity=".85"%3E%3Cellipse cx="196" cy="160" rx="16" ry="10"/%3E%3Ccircle cx="186" cy="154" r="9"/%3E%3Ccircle cx="203" cy="152" r="11"/%3E%3C/g%3E %3Cpath fill="%23f9a8d4" d="M70 196s-10-6-10-12.6a5.6 5.6 0 0 1 10-3.8 5.6 5.6 0 0 1 10 3.8C80 190 70 196 70 196z"/%3E %3Ccircle cx="214" cy="92" r="3" fill="%2393c5fd"/%3E%3Ccircle cx="24" cy="132" r="2.5" fill="%23c4b5fd"/%3E%3Ccircle cx="140" cy="214" r="2" fill="%23f9a8d4"/%3E %3Cpath fill="%2393c5fd" d="M30 222c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/%3E %3Cpath fill="%23c4b5fd" d="M96 40c.8 3 1.6 3.8 4.6 4.6-3 .8-3.8 1.6-4.6 4.6-.8-3-1.6-3.8-4.6-4.6 3-.8 3.8-1.6 4.6-4.6z"/%3E %3C/g%3E%3C/svg%3E");--blob1:rgba(196,181,253,.45);--blob2:rgba(251,207,232,.55)}
+.main{position:relative;isolation:isolate;overflow:hidden}
+.main::before{content:"";position:absolute;inset:-240px;z-index:-1;background-image:var(--tile);background-size:240px 240px;animation:ccDrift 70s linear infinite;pointer-events:none}
+.main::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(360px 300px at 15% 25%,var(--blob1),transparent 70%),radial-gradient(420px 340px at 85% 75%,var(--blob2),transparent 70%);background-size:200% 200%;animation:ccBlob 22s ease-in-out infinite alternate}
+@keyframes ccDrift{to{transform:translate(240px,-240px)}}
+@keyframes ccBlob{0%{background-position:0% 0%}50%{background-position:60% 40%}100%{background-position:100% 100%}}
+.side{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.main::before,.main::after{animation:none}}
+/* nút Sáng / Tối */
+.modebtn{position:relative;width:62px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--field);flex:0 0 auto;padding:0;display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:0 8px}
+.modebtn i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--grad);box-shadow:0 3px 10px -3px var(--pink);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+html[data-kvmode=dark] .modebtn i{transform:translateX(28px)}
+.modebtn span{position:relative;z-index:1;width:18px;text-align:center}
+.day{align-self:center;font-size:12px;font-weight:700;color:var(--mut);background:var(--barbg);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin:14px 0 6px;flex:none}
+.mav{cursor:pointer}.mav:hover{transform:scale(1.08)}
+.ibox{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-bottom:10px;background:var(--field)}
+.ik{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.ik:last-child{border-bottom:0}.ik span{color:var(--mut)}.ik b{text-align:right}
+.m img{max-width:100%;border-radius:12px;display:block;margin:2px 0}
+.file{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent);color:inherit;padding:8px 10px;border-radius:12px;border:none;width:100%;text-align:left}
+.file .fi{font-size:26px}
+.file b{display:block;font-size:13.5px;word-break:break-all}
+.file small{opacity:.7;font-size:12px}
+.rq{border-left:3px solid var(--pink);background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:8px;padding:4px 8px;margin:2px 0 4px;font-size:12.5px;cursor:pointer;max-height:54px;overflow:hidden}
+.rq b{display:block;font-size:11.5px;color:var(--pink)}.m.me .rq{border-color:#fff}.m.me .rq b{color:#fff}
+.m{transition:transform .15s}.m.hl{animation:hl 1.2s}@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--pur)}}
+.swr{position:absolute;left:-30px;top:50%;transform:translateY(-50%);opacity:0;font-size:18px}
+.replybar{display:none;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line);background:var(--compbg)}
+.replybar.on{display:flex}.replybar div{flex:1;min-width:0;border-left:3px solid var(--pink);padding-left:8px;font-size:13px}
+.replybar b{display:block;color:var(--pink);font-size:12px}.replybar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:var(--barbg);border:1px solid var(--line);padding:5px 12px;border-radius:99px;margin:8px 0;text-align:center;max-width:90%}
+.comp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + var(--sb));border-top:1px solid var(--line);background:var(--compbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.comp .ib{border-radius:50%;width:44px;height:44px;background:var(--field)}
+.comp textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:22px;padding:11px 16px;max-height:140px;outline:none;line-height:1.35;min-height:44px}
+.comp textarea::placeholder{color:var(--mut)}
+.comp textarea:focus{border-color:var(--pur);box-shadow:0 0 0 3px color-mix(in srgb,var(--pur) 18%,transparent)}
+.send{border:none;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-size:19px;font-weight:900;flex:0 0 auto;box-shadow:0 8px 20px -10px var(--pink);transition:transform .15s}
+.send:active{transform:scale(.92)}
+.mode{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);padding:7px 14px;background:var(--barbg);border-bottom:1px solid var(--line);position:relative;z-index:1}
+.mode button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.mode button.anon{border-color:var(--pink);color:var(--pink)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet.open{display:flex}
+.sheet .box{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + var(--sb));max-height:88dvh;overflow-y:auto;animation:up .2s}
+@media(min-width:761px){.sheet{align-items:center}.sheet .box{border-radius:24px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.box h3{font-size:18px;margin-bottom:6px}
+.box p{color:var(--mut);font-size:13.5px;margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:14px;margin-bottom:10px}
+.opt .e{font-size:24px}.opt b{display:block}.opt small{color:var(--mut)}
+.in{width:100%;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:10px;outline:none}
+.in:focus{border-color:var(--pur)}
+.btn{border:none;border-radius:14px;padding:13px 16px;font-weight:800;background:var(--grad);color:#fff;width:100%}
+.btn.g{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.code{font:600 13px ui-monospace,Menlo,monospace;background:var(--field);padding:10px 12px;border-radius:12px;word-break:break-all;margin-bottom:10px;user-select:all}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%) translateY(20px);background:#000c;color:#fff;padding:10px 16px;border-radius:99px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.menu{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:190px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none}
+.menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:10px 12px;border-radius:10px;font-size:14px}
+.menu button:hover,.menu button:active{background:var(--hover)}
+.menu .rxbar{display:flex;gap:2px;padding:2px 2px 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.menu .rxbar button{width:auto;flex:1;padding:6px 0;text-align:center;font-size:22px;line-height:1;border-radius:10px;transition:transform .12s}
+.menu .rxbar button:hover{transform:scale(1.25);background:none}.menu .rxbar button.on{background:var(--hover)}
+.menu.only .rxbar{border:0;margin:0;padding:2px}
+.m.has-rx{margin-bottom:16px}
+.rx{position:absolute;bottom:-15px;left:10px;display:flex;gap:3px;z-index:2;white-space:nowrap}
+.m.me .rx{left:auto;right:10px}
+.rx button{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:1px 7px 1px 5px;font-size:13px;line-height:1.35;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;animation:rxpop .25s cubic-bezier(.22,1.4,.36,1)}
+.rx button b{font-size:11.5px;font-weight:800}.rx button.mine{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 16%,var(--card))}
+.rx .em{letter-spacing:-3px;margin-right:3px}.rx .nm{display:none;font-size:11.5px;color:var(--mut);max-width:150px;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
+.m.has-rx:not(.me) .rx .nm,.m.me.has-rx .rx .nm{display:inline}
+@media (max-width:480px){.rx .nm{max-width:90px}}
+.rxtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rxtabs button{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700}
+.rxtabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.rxlist{max-height:50vh;overflow-y:auto;margin-top:6px}
+.rxrow{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}.rxrow:last-child{border-bottom:0}
+.rxrow .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+.rxrow .t{flex:1;min-width:0}.rxrow .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rxrow .t small{color:var(--mut);font-size:12.5px}
+.rxrow .e{font-size:24px}.rxrow .btn{width:auto;padding:6px 12px}
+@keyframes rxpop{from{transform:scale(.4)}}
+.rxb{display:none}
+@media (hover:hover){.rxb{display:grid;place-items:center;position:absolute;top:50%;right:-34px;width:28px;height:28px;margin-top:-14px;border:none;border-radius:50%;background:var(--card2,var(--hover));color:var(--mut);font-size:15px;opacity:0;transition:opacity .15s;cursor:pointer}
+.m.me .rxb{right:auto;left:-34px}.m:hover .rxb,.rxb:focus-visible{opacity:1}}
+.welcome{flex:1;display:grid;place-items:center;text-align:center;color:var(--mut);padding:30px}
+.welcome b{display:block;font-size:20px;color:var(--ink);margin:10px 0 6px}
+.prog{height:4px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--grad);width:0}
+.net{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px}.net:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}.net.off:before{background:var(--bad)}
+.rndbtn{margin:0 12px 6px;display:flex;align-items:center;gap:10px;width:calc(100% - 24px);border:0;border-radius:16px;padding:12px 14px;background:var(--grad);color:#fff;box-shadow:0 10px 24px -14px var(--pink);font-weight:800;font-size:14.5px;text-align:left;cursor:pointer}
+.rndbtn small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.rndwait{align-self:center;text-align:center;color:var(--mut);margin:auto;padding:20px}
+.rndwait .sp{width:42px;height:42px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pink);margin:0 auto 12px;animation:rsp 1s linear infinite}
+@keyframes rsp{to{transform:rotate(360deg)}}
+.likec{align-self:center;background:var(--card);border:1px solid rgba(244,114,182,.45);border-radius:18px;padding:14px 16px;text-align:center;margin:10px 0;max-width:300px}
+.likec b{display:block;margin-bottom:10px}
+.likec .row{display:flex;gap:8px}
+.likec button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.likec .y{background:var(--grad);color:#fff}.likec .n{background:var(--line);color:inherit}
+.rswap{border:0;border-radius:99px;padding:8px 14px;font-weight:800;background:var(--grad);color:#fff;cursor:pointer}
+</style>
+<script src="/theme.js" data-nobtn></script>
+<script>
+/* TGU Chat chỉ có 2 chế độ: Sáng / Tối (không có "tự động") */
+(function () {
+  var r = document.documentElement;
+  function cur() { var m = ''; try { m = localStorage.getItem('cfs-theme') || ''; } catch (e) {} if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; return m; }
+  function set(m, save) {
+    r.setAttribute('data-kvmode', m); r.style.colorScheme = m;
+    if (save) try { localStorage.setItem('cfs-theme', m); } catch (e) {}
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m === 'light' ? '#ffffff' : '#120c1d';
+  }
+  set(cur(), false);
+  addEventListener('storage', function (e) { if (e.key === 'cfs-theme') set(cur(), false); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#bMode2')) set(r.getAttribute('data-kvmode') === 'light' ? 'dark' : 'light', true); });
+  // theme.js có thể đặt lại data-kvmode khi hệ điều hành đổi giao diện → giữ đúng lựa chọn của người dùng
+  new MutationObserver(function () { var m = cur(); if (r.getAttribute('data-kvmode') !== m) set(m, false); }).observe(r, { attributes: true, attributeFilter: ['data-kvmode'] });
+})();
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="bar">
+      <div class="logo">T</div>
+      <div style="flex:1"><h1>TGU Chat</h1><div class="net" id="net">Đang kết nối…</div></div>
+      <button class="modebtn" id="bMode2" type="button" title="Chuyển Sáng / Tối" aria-label="Chuyển chế độ sáng hoặc tối"><i></i><span>☀️</span><span>🌙</span></button>
+      <a class="ib" href="/" id="bHome" title="Về trang chủ TGU Confessions" aria-label="Về trang chủ" style="text-decoration:none;display:grid;place-items:center">🏠</a>
+      <button class="ib" id="bMe" title="Tài khoản của tôi">👤</button>
+    </div>
+    <div class="tabs"><button class="on" data-f="all">Tất cả</button><button data-f="d">Cá nhân</button><button data-f="g">Nhóm</button></div>
+    <button class="rndbtn" id="bRnd"><span style="font-size:24px">🎲</span><span>Chat ngẫu nhiên<small>Ghép ngẫu nhiên với một bạn TGU đang online</small></span></button>
+    <div class="list" id="list"></div>
+    <button class="fab" id="bNew" aria-label="Cuộc trò chuyện mới">＋</button>
+  </aside>
+  <main class="main" id="main">
+    <div class="welcome" id="welcome"><div><div style="font-size:46px">💬</div><b>TGU Chat</b>Nhắn tin ẩn danh hoặc công khai, nhắn nhóm, gửi ảnh, video và tài liệu.</div></div>
+  </main>
+</div>
+
+<div class="sheet" id="sh"><div class="box" id="shb"></div></div>
+<div class="menu" id="menu"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.jpg,.jpeg,.png,.gif,.webp,.heic,.mp4,.mov,.m4v,.webm,.3gp,.mkv,.avi,video/*,image/*">
+
+<script>
+'use strict';
+const API = '/api';
+const ALLOW = ['pdf','doc','docx','ppt','pptx','xls','xlsx','txt','zip','rar','jpg','jpeg','png','gif','webp','heic','mp4','mov','m4v','webm','3gp','mkv','avi'];
+const MAXF = 50 * 1024 * 1024, CH = 1024 * 1024;
+const PUBLIC_ROOM = { key: 'VEdVLUNIQVQtUEhPTkctQ0hVTkctVklTSUJMRS0yMDI2', name: 'Phòng chung TGU' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const enc = new TextEncoder(), dec = new TextDecoder();
+const sha = async s => b64u(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const toast = (t, ms = 2200) => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), ms); };
+const fmtT = ts => { const d = new Date(ts), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString('vi', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('vi', { day: '2-digit', month: '2-digit' }); };
+const fmtS = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB';
+const COLORS = ['#a78bfa', '#f472b6', '#fbbf24', '#34d399', '#60a5fa', '#fb923c', '#c084fc', '#2dd4bf'];
+const colorOf = s => COLORS[[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+const anonName = uid => 'Ẩn danh #' + uid.slice(0, 4).toUpperCase();
+
+// ---------- IndexedDB (mọi tin nhắn lưu cục bộ) ----------
+let DB;
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('tgu-chat', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('convs', { keyPath: 'id' }); const m = d.createObjectStore('msgs', { keyPath: 'k', autoIncrement: true }); m.createIndex('conv', 'conv'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+const tx = (st, mode, fn) => new Promise((res, rej) => { const t = DB.transaction(st, mode); const out = fn(t.objectStore(st)); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error); });
+const kvGet = k => tx('kv', 'readonly', s => s.get(k));
+const kvSet = (k, v) => tx('kv', 'readwrite', s => s.put(v, k));
+const convGet = id => tx('convs', 'readonly', s => s.get(id));
+const convPut = c => tx('convs', 'readwrite', s => s.put(c));
+const convAll = () => tx('convs', 'readonly', s => s.getAll());
+const msgAdd = m => tx('msgs', 'readwrite', s => s.add(m));
+const msgPut = m => tx('msgs', 'readwrite', s => s.put(m));
+const msgsOf = id => tx('msgs', 'readonly', s => s.index('conv').getAll(id));
+async function convDel(id) { const ms = await msgsOf(id); await tx('msgs', 'readwrite', s => ms.forEach(m => s.delete(m.k))); await tx('convs', 'readwrite', s => s.delete(id)); }
+
+// ---------- API ----------
+async function api(path, body, method) {
+  const r = await fetch(API + path, { method: method || (body ? 'POST' : 'GET'), headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({ ok: false, error: 'Mạng lỗi' }));
+  if (!j.ok) throw new Error(j.error || 'Lỗi');
+  return j;
+}
+
+// ---------- Danh tính (persona) ----------
+// me: danh tính chính (có thể đặt tên). Mỗi cuộc trò chuyện ẩn danh dùng 1 persona riêng → người nhận không thể liên hệ ngược về bạn.
+let ME, PERS = {}, KEYCACHE = {}, PEERPUB = {};
+async function newPersona() {
+  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+  const pub = b64u(await crypto.subtle.exportKey('raw', kp.publicKey));
+  const priv = await crypto.subtle.exportKey('jwk', kp.privateKey);
+  const tok = b64u(rnd(32));
+  const r = await api('/register', { encPub: pub, readToken: tok });
+  const p = { uid: r.id, pub, priv, tok };
+  PERS[p.uid] = p; await kvSet('pers', PERS);
+  return p;
+}
+async function privKey(p) { if (!p._k) p._k = await crypto.subtle.importKey('jwk', p.priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']); return p._k; }
+async function peerPub(uid) {
+  if (PEERPUB[uid]) return PEERPUB[uid];
+  const r = await api('/user/' + uid); PEERPUB[uid] = r.encPub; kvSet('peers', PEERPUB); return r.encPub;
+}
+async function dmKey(myUid, peerUid) {
+  const ck = myUid + '|' + peerUid; if (KEYCACHE[ck]) return KEYCACHE[ck];
+  const pub = await crypto.subtle.importKey('raw', ub64(await peerPub(peerUid)), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  return KEYCACHE[ck] = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, await privKey(PERS[myUid]), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function grpKey(k) { if (KEYCACHE['g' + k]) return KEYCACHE['g' + k]; return KEYCACHE['g' + k] = await crypto.subtle.importKey('raw', ub64(k).slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']); }
+const gidOf = async k => (await sha('gid:' + k)).slice(0, 22);
+async function seal(key, obj) { return JSON.stringify({ v: 0, d: obj }); }
+async function sealOld(key, obj) { const iv = rnd(12); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj))); return JSON.stringify({ v: 1, iv: b64u(iv), ct: b64u(ct) }); }
+async function open_(key, body) { const o = JSON.parse(body); if (o.v === 0) return o.d; return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(o.iv) }, key, ub64(o.ct)))); }
+
+// ---------- Gửi ----------
+let SETTINGS = { name: '', notify: false };
+function displayName(c) { return c.asAnon ? null : (SETTINGS.name || null); }
+async function sendPayload(c, payload) {
+  payload.ts = Date.now(); payload.mid = b64u(rnd(9));
+  const asUid = c.type === 'g' ? (c.asAnon ? c.anonUid : ME.uid) : c.me;
+  payload.n = c.type === 'g' ? displayName(c) : (c.asAnon ? null : (SETTINGS.name || null));
+  let key, to;
+  if (c.type === 'd') { key = await dmKey(c.me, c.peer); to = 'u:' + c.peer; }
+  else { key = await grpKey(c.key); to = 'g:' + c.gid; payload.gn = c.name; }
+  const body = await seal(key, payload);
+  const r = await api('/send', { to, from: asUid, body });
+  if (c.type === 'g') { c.seenMine = c.seenMine || []; c.seenMine.push(r.id); c.seenMine = c.seenMine.slice(-200); }
+  const m = { conv: c.id, mine: true, from: asUid, p: payload, ts: payload.ts, sid: r.id };
+  m.k = await msgAdd(m);
+  c.last = payload.ts; c.preview = preview(payload); await convPut(c);
+  return m;
+}
+const RX = ['👍', '❤️', '😂', '😮', '😢', '😡'], RXN = { '👍': 'Thích', '❤️': 'Tim', '😂': 'Haha', '😮': 'Wow', '😢': 'Buồn', '😡': 'Phẫn nộ' };
+function myIdIn(c) { return c.type === 'g' ? (c.asAnon ? c.anonUid : ME.uid) : c.me; }
+function applyReact(m, uid, e, n) { m.re = m.re || {}; if (!e) delete m.re[uid]; else m.re[uid] = { e: String(e).slice(0, 16), n: n ? String(n).slice(0, 40) : null }; }
+async function sendReact(c, m, e) {
+  const asUid = myIdIn(c), cur = (m.re || {})[asUid], val = cur && cur.e === e ? '' : e;
+  const payload = { t: 'r', ref: m.p.mid, rf: m.from, e: val, ts: Date.now(), mid: b64u(rnd(9)) };
+  payload.n = c.type === 'g' ? displayName(c) : (c.asAnon ? null : (SETTINGS.name || null));
+  let key, to;
+  if (c.type === 'd') { key = await dmKey(c.me, c.peer); to = 'u:' + c.peer; }
+  else { key = await grpKey(c.key); to = 'g:' + c.gid; payload.gn = c.name; }
+  applyReact(m, asUid, val, payload.n); await msgPut(m); renderChat(true);
+  if (navigator.vibrate) navigator.vibrate(12);
+  try {
+    const r = await api('/send', { to, from: asUid, body: await seal(key, payload) });
+    if (c.type === 'g') { c.seenMine = (c.seenMine || []).concat(r.id).slice(-200); await convPut(c); }
+  } catch (err) { applyReact(m, asUid, cur ? cur.e : '', cur && cur.n); await msgPut(m); renderChat(true); toast(err.message); }
+}
+function reactList(c, m, tab) {
+  const myId = myIdIn(c), rows = Object.entries(m.re || {}).map(([u, r]) => ({ u, e: r.e, n: u === myId ? 'Bạn' : (r.n || (c.type === 'g' ? anonName(u) : convTitle(c))) }));
+  if (!rows.length) return closeSheet();
+  const cnt = {}; rows.forEach(r => cnt[r.e] = (cnt[r.e] || 0) + 1);
+  const tabs = [['', 'Tất cả ' + rows.length]].concat(Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(e => [e, e + ' ' + cnt[e]]));
+  tab = tab && cnt[tab] ? tab : '';
+  const list = rows.filter(r => !tab || r.e === tab).sort((a, b) => (b.u === myId) - (a.u === myId));
+  sheet(`<h3 style="margin:0 0 10px">Cảm xúc về tin nhắn</h3>
+    <div class="rxtabs">${tabs.map(t => `<button data-t="${esc(t[0])}" class="${t[0] === tab ? 'on' : ''}">${esc(t[1])}</button>`).join('')}</div>
+    <div class="rxlist">${list.map(r => `<div class="rxrow"><span class="av" style="background:${colorOf(r.u)}">${esc(avChar(r.n))}</span><span class="t"><b>${esc(r.n)}</b>${r.u === myId ? '<small>Bấm để gỡ cảm xúc</small>' : `<small>${esc(RXN[r.e] || '')}</small>`}</span><span class="e">${esc(r.e)}</span>${r.u === myId ? '<button class="btn g sm" data-un="1">Gỡ</button>' : ''}</div>`).join('')}</div>
+    <button class="btn g" onclick="closeSheet()" style="margin-top:12px">Đóng</button>`);
+  document.querySelectorAll('.rxtabs [data-t]').forEach(b => b.onclick = () => reactList(c, m, b.dataset.t));
+  const un = document.querySelector('.rxlist [data-un]'); if (un) un.onclick = () => { closeSheet(); sendReact(c, m, (m.re[myId] || {}).e); };
+}
+async function reactPicker(k, e, only) {
+  const m = (await msgsOf(OPEN)).find(x => x.k === k); if (!m || !m.p || !m.p.mid) return;
+  const c = await convGet(OPEN), mine = ((m.re || {})[myIdIn(c)] || {}).e, M = $('#menu');
+  M.classList.add('only');
+  M.innerHTML = `<div class="rxbar">${RX.map(x => `<button data-rx="${x}" title="${RXN[x]}" aria-label="${RXN[x]}" class="${x === mine ? 'on' : ''}">${x}</button>`).join('')}</div>`;
+  M.style.display = 'block';
+  M.style.left = Math.max(6, Math.min(e.clientX - 140, innerWidth - M.offsetWidth - 6)) + 'px'; M.style.top = Math.max(6, Math.min(e.clientY - 60, innerHeight - M.offsetHeight - 10)) + 'px';
+  M.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => { M.style.display = 'none'; sendReact(c, m, b.dataset.rx); });
+}
+const preview = p => p.t === 'f' ? '📎 ' + (p.f && p.f.n || 'Tệp') : String(p.text || '').slice(0, 80);
+
+// ---------- Nhận ----------
+let polling = false, online = true;
+async function poll() {
+  if (polling || !ME) return; polling = true;
+  try {
+    const convs = await convAll();
+    const cur = (await kvGet('cur')) || {};
+    const boxes = Object.values(PERS).map(p => ({ tok: p.tok, after: cur['u:' + p.uid] || 0 }));
+    for (const c of convs) if (c.type === 'g') boxes.push({ gid: c.gid, after: cur['g:' + c.gid] || 0 });
+    const r = await api('/inbox', { boxes });
+    setNet(true);
+    const tokToUid = {}; for (const p of Object.values(PERS)) tokToUid[p.tok] = p.uid;
+    let changed = false, notifyN = 0, lastTitle = '';
+    const ackMax = {};
+    for (const raw of r.msgs) {
+      cur[raw.box] = Math.max(cur[raw.box] || 0, raw.id);
+      try {
+        const res = await ingest(raw, convs);
+        if (res) { changed = true; if (!res.mine) { notifyN++; lastTitle = res.title; } }
+      } catch (e) { console.warn('bỏ qua tin không giải mã được', e); }
+      if (raw.box[0] === 'u') ackMax[raw.box] = Math.max(ackMax[raw.box] || 0, raw.id);
+    }
+    await kvSet('cur', cur);
+    for (const [box, upto] of Object.entries(ackMax)) { const p = PERS[box.slice(2)]; if (p) api('/ack', { tok: p.tok, upto }).catch(() => {}); }
+    if (changed) { renderList(); if (OPEN) renderChat(true); }
+    if (notifyN && (document.hidden || !OPEN)) notify(lastTitle, notifyN);
+  } catch (e) { setNet(false); }
+  polling = false;
+}
+async function ingest(raw, convs) {
+  let c, p, title;
+  if (raw.box[0] === 'g') {
+    const gid = raw.box.slice(2); c = convs.find(x => x.gid === gid); if (!c) return;
+    if (c.blocked && c.blocked.includes(raw.sender)) return;
+    if ((c.seenMine || []).includes(raw.id)) return;
+    p = await open_(await grpKey(c.key), raw.body);
+    title = c.name;
+  } else {
+    const myUid = raw.box.slice(2), id = 'd:' + myUid + ':' + raw.sender;
+    if (PERS[myUid] && PERS[myUid].rnd) { await rndIngest(myUid, raw); return; }
+    c = convs.find(x => x.id === id) || await convGet(id);
+    if (c && c.blocked) return;
+    p = await open_(await dmKey(myUid, raw.sender), raw.body);
+    if (!c) {
+      c = { id, type: 'd', me: myUid, peer: raw.sender, asAnon: myUid !== ME.uid, created: Date.now(), unread: 0 };
+      convs.push(c);
+    }
+    if (p.n) c.peerName = String(p.n).slice(0, 40); else if (!c.peerName) c.peerName = null;
+    title = c.peerName || anonName(raw.sender);
+  }
+  if (p.t === 'r') { // thả / bỏ cảm xúc cho một tin nhắn
+    const tg = (await msgsOf(c.id)).find(m => m.p && m.p.mid === p.ref && m.from === p.rf); if (!tg) return;
+    applyReact(tg, raw.sender, p.e, p.n); await msgPut(tg);
+    if (tg.mine && p.e) { c.preview = (p.n || (c.type === 'g' ? anonName(raw.sender) : 'Đối phương')) + ' đã thả ' + p.e + ' cho tin của bạn'; c.last = p.ts || raw.ts; await convPut(c); return { title }; }
+    return { mine: true };
+  }
+  const dup = (await msgsOf(c.id)).some(m => m.p && m.p.mid === p.mid && m.from === raw.sender);
+  if (dup) return;
+  await msgAdd({ conv: c.id, mine: false, from: raw.sender, p, ts: p.ts || raw.ts, sid: raw.id, box: raw.box });
+  c.last = p.ts || raw.ts; c.preview = (c.type === 'g' ? (p.n || anonName(raw.sender)) + ': ' : '') + preview(p);
+  if (OPEN !== c.id || document.hidden) c.unread = (c.unread || 0) + 1;
+  await convPut(c);
+  return { title };
+}
+function setNet(ok) { online = ok; const n = $('#net'); n.classList.toggle('off', !ok); n.textContent = ok ? 'Đã kết nối' : 'Mất kết nối — đang thử lại'; }
+async function notify(title, n) {
+  if (!SETTINGS.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const reg = await navigator.serviceWorker?.getRegistration();
+  const body = n > 1 ? n + ' tin nhắn mới' : 'Tin nhắn mới';
+  if (reg) reg.showNotification(title || 'TGU Chat', { body, icon: '/app/icon-192.png', tag: 'tgu-chat', renotify: true });
+  else new Notification(title || 'TGU Chat', { body });
+}
+/* Thông báo đẩy khi app đóng: đăng ký các hộp thư của mình + nhóm riêng (không gồm phòng công khai) */
+let pushSig = '';
+function b64ToU8(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const r = atob(s), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
+async function syncPush(force) {
+  try {
+    if (!SETTINGS.notify || !('PushManager' in window) || !('serviceWorker' in navigator) || Notification.permission !== 'granted') return;
+    const reg = await navigator.serviceWorker.register('/app/sw.js'); await navigator.serviceWorker.ready;
+    const toks = Object.values(PERS).map(p => p.tok).filter(Boolean);
+    const gids = (await convAll()).filter(c => c.type === 'g' && !c.pub && !c.muted).map(c => c.gid);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { const k = await (await fetch('/api/push/key')).json(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(k.pub) }); }
+    const sig = sub.endpoint + '|' + toks.join(',') + '|' + gids.sort().join(',');
+    if (!force && sig === pushSig) return; pushSig = sig;
+    await fetch('/api/push/chatdk', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sub: sub.toJSON(), toks, gids }) });
+  } catch (e) { console.warn('push', e); }
+}
+async function stopPush() { try { const reg = await navigator.serviceWorker.getRegistration('/app/'); const s = reg && await reg.pushManager.getSubscription(); if (s) { await fetch('/api/push/chathuy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) }); await s.unsubscribe(); } pushSig = ''; } catch (e) {} }
+let timer;
+function loop() { clearTimeout(timer); poll().finally(() => { timer = setTimeout(loop, document.hidden ? 15000 : 2500); }); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+
+// ---------- Danh sách ----------
+let FILTER = 'all', OPEN = null;
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); FILTER = b.dataset.f; renderList(); });
+function convTitle(c) { return c.type === 'g' ? c.name : (c.peerName || (c.label) || anonName(c.peer)); }
+async function renderList() {
+  const cs = (await convAll()).filter(c => FILTER === 'all' || c.type === FILTER).sort((a, b) => (b.pub ? 1 : 0) - (a.pub ? 1 : 0) || (b.last || b.created) - (a.last || a.created));
+  const L = $('#list');
+  if (!cs.length) { L.innerHTML = '<div class="empty">Chưa có cuộc trò chuyện.<br>Bấm <b>＋</b> để nhắn ẩn danh, nhắn công khai hoặc tạo nhóm.</div>'; return; }
+  L.innerHTML = cs.map(c => {
+    const t = convTitle(c);
+    const tag = c.type === 'g' ? (c.pub ? '<span class="tag">📌 GHIM</span>' : '<span class="tag">NHÓM</span>') : (c.asAnon ? '<span class="tag" style="color:var(--pink)">BẠN ẨN DANH</span>' : '');
+    return `<button class="conv ${OPEN === c.id ? 'sel' : ''}" style="${c.pub ? 'background:var(--card);border:1px solid rgba(167,139,250,.35);margin-bottom:6px' : ''}" data-id="${esc(c.id)}"><div class="av" style="background:${colorOf(c.id)}">${c.type === 'g' ? '👥' : esc(t.replace('Ẩn danh #', '?').slice(0, 1).toUpperCase())}</div>
+      <div class="t"><b>${esc(t)}${tag}</b><span>${esc(c.preview || 'Bắt đầu trò chuyện')}</span></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><i>${c.last ? fmtT(c.last) : ''}</i>${c.unread ? `<div class="dot">${c.unread}</div>` : ''}</div></button>`;
+  }).join('');
+  L.querySelectorAll('.conv').forEach(b => b.onclick = () => openChat(b.dataset.id));
+}
+
+// ---------- Khung chat ----------
+async function openChat(id) {
+  OPEN = id; const c = await convGet(id); if (!c) return;
+  c.unread = 0; await convPut(c);
+  $('#app').classList.add('chat-open');
+  history.pushState({ chat: id }, '', '#chat');
+  const sub = c.type === 'g' ? (c.pub ? 'Phòng công khai · ai cũng đọc được' : 'Nhóm riêng · chỉ người có link mời') : (c.asAnon ? 'Bạn đang ẩn danh với người này' : 'Bạn hiện là: ' + (SETTINGS.name || 'chưa đặt tên'));
+  $('#main').innerHTML = `<div class="bar"><button class="ib" id="bBack">‹</button><div class="av" style="width:38px;height:38px;font-size:15px;background:${colorOf(c.id)}">${c.type === 'g' ? '👥' : '?'}</div>
+    <div style="flex:1;min-width:0"><h2>${esc(convTitle(c))}</h2><small>${esc(sub)}</small></div><button class="ib" id="bInfo">⋯</button></div>
+    ${c.type === 'g' ? `<div class="mode">Gửi với tư cách: <button id="bMode" class="${c.asAnon ? 'anon' : ''}">${c.asAnon ? '🕶 Ẩn danh' : '🙂 ' + esc(SETTINGS.name || 'Tên của tôi')}</button></div>` : ''}
+    <div class="msgs" id="msgs"></div>
+    <div class="replybar" id="rbar"><div><b id="rbWho"></b><span id="rbTxt"></span></div><button class="ib" id="rbX" style="width:32px;height:32px">✕</button></div>
+    <div class="comp"><button class="ib" id="bFile" title="Gửi ảnh, video, tài liệu">📎</button><textarea id="txt" rows="1" placeholder="Nhắn tin…" maxlength="4000"></textarea><button class="send" id="bSend">➤</button></div>`;
+  $('#bBack').onclick = () => history.back();
+  $('#bInfo').onclick = () => chatInfo(c);
+  if ($('#bMode')) $('#bMode').onclick = async () => {
+    const cc = await convGet(id);
+    if (!cc.asAnon && !SETTINGS.name) { toast('Đặt tên ở 👤 để gửi công khai'); }
+    cc.asAnon = !cc.asAnon; if (cc.asAnon && !cc.anonUid) cc.anonUid = (await newPersona()).uid;
+    await convPut(cc); openChat(id);
+  };
+  const ta = $('#txt');
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); doSend(); } };
+  $('#bSend').onclick = doSend;
+  REPLY = null; $('#rbX').onclick = () => setReply(null);
+  $('#bFile').onclick = () => $('#fileIn').click();
+  renderChat(); renderList();
+}
+window.onpopstate = () => { if (RNDOPEN) { rndClose(); return; } if ($('#app').classList.contains('chat-open')) { $('#app').classList.remove('chat-open'); OPEN = null; renderList(); } };
+async function doSend() {
+  const ta = $('#txt'), t = ta.value.trim(); if (!t || !OPEN) return;
+  ta.value = ''; ta.style.height = 'auto';
+  const pl = { t: 'x', text: t }; if (REPLY) pl.r = REPLY; setReply(null);
+  try { await sendPayload(await convGet(OPEN), pl); renderChat(); renderList(); }
+  catch (e) { ta.value = t; toast(e.message); }
+}
+let REPLY = null;
+function dayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+function dayLabel(t) { const d = new Date(t), n = new Date(), y = new Date(Date.now() - 864e5); if (dayKey(t) === dayKey(n)) return 'Hôm nay'; if (dayKey(t) === dayKey(y)) return 'Hôm qua'; return d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); }
+function avChar(n) { n = String(n || '?').trim(); if (/^Ẩn danh/i.test(n)) { const m = n.match(/#(\S)/); return m ? m[1].toUpperCase() : '🕶'; } return n.charAt(0).toUpperCase(); }
+function whoOf(c, m) { return m.mine ? 'Bạn' : (c.type === 'g' ? (m.p.n || anonName(m.from)) : convTitle(c)); }
+function snippet(p) { return p.t === 'f' ? '📎 ' + (p.f && p.f.n || 'Tệp') : String(p.text || '').slice(0, 120); }
+async function startReply(k) {
+  const c = await convGet(OPEN), m = (await msgsOf(OPEN)).find(x => x.k === k); if (!m) return;
+  setReply({ mid: m.p.mid, n: whoOf(c, m), x: snippet(m.p) });
+}
+function setReply(r) {
+  REPLY = r; const b = $('#rbar'); if (!b) return;
+  b.classList.toggle('on', !!r);
+  if (r) { $('#rbWho').textContent = '↩ Trả lời ' + r.n; $('#rbTxt').textContent = r.x; $('#txt').focus(); if (navigator.vibrate) navigator.vibrate(15); }
+}
+async function renderChat(keep) {
+  const id = OPEN, c = await convGet(id), box = $('#msgs'); if (!box || !c) return;
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  const ms = (await msgsOf(id)).sort((a, b) => a.ts - b.ts);
+  let html = c.type === 'g' ? '' : (c.asAnon ? `<div class="sys">🕶 Bạn đang dùng danh tính ẩn danh riêng cho cuộc trò chuyện này.</div>` : '');
+  const sameRun = (a, b) => a && b && !!a.mine === !!b.mine && a.from === b.from && Math.abs(b.ts - a.ts) < 5 * 60000 && dayKey(a.ts) === dayKey(b.ts);
+  let lastDay = '';
+  for (let i = 0; i < ms.length; i++) {
+    const m = ms[i], prev = ms[i - 1], next = ms[i + 1];
+    const dk = dayKey(m.ts); if (dk !== lastDay) { html += `<div class="day">${dayLabel(m.ts)}</div>`; lastDay = dk; }
+    const first = !sameRun(prev, m), last = !sameRun(m, next), gc = first && last ? 'g-one g-first' : first ? 'g-first' : last ? 'g-last' : 'g-mid';
+    const p = m.p || {}, nm = p.n || anonName(m.from), who = c.type === 'g' && !m.mine && first ? `<div class="who" data-who="${esc(m.from)}" style="color:${colorOf(m.from)};cursor:pointer">${esc(nm)}</div>` : '';
+    let inner;
+    if (p.t === 'f') {
+      const f = p.f || {}, isImg = /^image\//.test(f.m || '');
+      inner = `<button class="file" data-k="${m.k}"><span class="fi">${isImg ? '🖼' : fileIcon(f.n)}</span><span><b>${esc(f.n)}</b><small>${fmtS(f.s || 0)} · bấm để ${isImg || /^video\//.test(f.m || '') ? 'xem' : 'tải'}</small></span></button>${m.img ? `<img src="${m.img}" alt="">` : ''}`;
+    } else inner = esc(p.text);
+    const rq = p.r ? `<div class="rq" data-mid="${esc(p.r.mid)}"><b>${esc(p.r.n)}</b>${esc(p.r.x)}</div>` : '';
+    const rxs = Object.entries(m.re || {}), myId = myIdIn(c);
+    let rxh = '';
+    if (rxs.length) {
+      const g = {}; rxs.forEach(([u, r]) => { (g[r.e] = g[r.e] || []).push(u === myId ? 'Bạn' : (r.n || (c.type === 'g' ? anonName(u) : convTitle(c)))); });
+      const top = Object.keys(g).sort((a, b) => g[b].length - g[a].length);
+      rxh = `<div class="rx"><button class="rxp${m.re[myId] ? ' mine' : ''}" data-rxl="1" title="Bấm để xem ai đã thả cảm xúc" aria-label="${rxs.length} lượt cảm xúc — bấm để xem"><span class="em">${top.slice(0, 3).map(esc).join('')}</span><b>${rxs.length}</b></button></div>`;
+    }
+    const bub = `<div class="m ${m.mine ? 'me' : ''} ${gc}${rxh ? ' has-rx' : ''}" data-k="${m.k}" data-mid="${esc(p.mid || '')}"><span class="swr">↩</span>${who}${rq}${inner}<span class="tm">${fmtT(m.ts)}</span>${p.mid ? '<button class="rxb" title="Thả cảm xúc" aria-label="Thả cảm xúc">☺</button>' : ''}${rxh}</div>`;
+    html += c.type === 'g' && !m.mine ? `<div class="mr ${first ? 'g-first' : ''}"><span class="mav ${last ? '' : 'hide'}" data-u="${esc(m.from)}" data-n="${esc(nm)}" title="Xem thông tin ${esc(nm)}" style="background:${colorOf(m.from)}">${esc(avChar(nm))}</span>${bub}</div>` : bub;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('.file').forEach(b => b.onclick = e => { e.stopPropagation(); getFile(+b.dataset.k); });
+  box.querySelectorAll('.rq').forEach(q => q.onclick = e => { e.stopPropagation(); const t = box.querySelector(`.m[data-mid="${CSS.escape(q.dataset.mid)}"]`); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.remove('hl'); void t.offsetWidth; t.classList.add('hl'); } else toast('Tin gốc không còn trên máy'); });
+  box.querySelectorAll('.who[data-who]').forEach(w => w.onclick = e => { e.stopPropagation(); senderInfo(c, w.dataset.who, w.textContent); });
+  box.querySelectorAll('.mav[data-u]').forEach(av => av.onclick = e => { e.stopPropagation(); senderInfo(c, av.dataset.u, av.dataset.n); });
+  box.querySelectorAll('.rx [data-rxl]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = +b.closest('.m').dataset.k, m = ms.find(x => x.k === k); if (m) reactList(c, m); });
+  box.querySelectorAll('.rxb').forEach(b => b.onclick = e => { e.stopPropagation(); reactPicker(+b.closest('.m').dataset.k, e); });
+  box.querySelectorAll('.m').forEach(el => {
+    const k = +el.dataset.k, sw = el.querySelector('.swr');
+    el.oncontextmenu = e => { e.preventDefault(); msgMenu(k, e); };
+    el.ondblclick = () => startReply(k);
+    let t, x0, y0, dx = 0, mode = null;
+    el.ontouchstart = e => { const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; dx = 0; mode = null; t = setTimeout(() => { mode = 'hold'; msgMenu(k, p); }, 500); };
+    el.ontouchmove = e => {
+      const p = e.touches[0], ddx = p.clientX - x0, ddy = p.clientY - y0;
+      if (!mode) { if (Math.abs(ddx) > 10 || Math.abs(ddy) > 10) { clearTimeout(t); mode = Math.abs(ddx) > Math.abs(ddy) && ddx > 0 ? 'swipe' : 'scroll'; } }
+      if (mode === 'swipe') { e.preventDefault(); dx = Math.min(Math.max(ddx, 0), 90); el.style.transform = `translateX(${dx}px)`; sw.style.opacity = Math.min(dx / 60, 1); }
+    };
+    el.ontouchend = () => { clearTimeout(t); if (mode === 'swipe') { el.style.transform = ''; sw.style.opacity = 0; if (dx > 55) startReply(k); } };
+  });
+  if (!keep || atBottom) box.scrollTop = box.scrollHeight;
+}
+const fileIcon = n => ({ mp4: '🎬', mov: '🎬', m4v: '🎬', webm: '🎬', '3gp': '🎬', mkv: '🎬', avi: '🎬', pdf: '📕', doc: '📘', docx: '📘', ppt: '📙', pptx: '📙', xls: '📗', xlsx: '📗', zip: '🗜', rar: '🗜', txt: '📄' })[String(n).split('.').pop().toLowerCase()] || '📎';
+
+// ---------- Menu tin nhắn: sao chép / báo cáo / chặn ----------
+async function msgMenu(k, e) {
+  const m = (await msgsOf(OPEN)).find(x => x.k === k); if (!m) return;
+  const c = await convGet(OPEN), M = $('#menu');
+  const items = [['↩ Trả lời', () => startReply(k)], ['📋 Sao chép', () => { navigator.clipboard?.writeText(m.p.text || (m.p.f && m.p.f.n) || ''); toast('Đã sao chép'); }]];
+  if (!m.mine && c.type === 'g') {
+    items.unshift(['💬 Nhắn tin riêng', () => dmFromGroup(c, m.from, m.p && m.p.n)]);
+    items.unshift(['👤 Xem thông tin', () => senderInfo(c, m.from, m.p && m.p.n)]);
+  }
+  if (!m.mine) {
+    items.push(['🚩 Báo cáo tin này', () => report(c, m)]);
+    items.push(['⛔ Chặn người gửi', () => block(c, m.from)]);
+  }
+  items.push(['🗑 Xoá trên máy tôi', async () => { await tx('msgs', 'readwrite', s => s.delete(k)); renderChat(true); }]);
+  const myE = ((m.re || {})[myIdIn(c)] || {}).e;
+  M.classList.remove('only');
+  M.innerHTML = (m.p && m.p.mid ? `<div class="rxbar">${RX.map(x => `<button data-rx="${x}" title="${RXN[x]}" aria-label="${RXN[x]}" class="${x === myE ? 'on' : ''}">${x}</button>`).join('')}</div>` : '') + items.map((it, i) => `<button data-i="${i}">${it[0]}</button>`).join('');
+  M.style.display = 'block';
+  M.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => { M.style.display = 'none'; sendReact(c, m, b.dataset.rx); });
+  const x = Math.min(e.clientX, innerWidth - 200), y = Math.min(e.clientY, innerHeight - M.offsetHeight - 10);
+  M.style.left = x + 'px'; M.style.top = y + 'px';
+  M.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { M.style.display = 'none'; items[+b.dataset.i][1](); });
+}
+document.addEventListener('click', e => { if (!e.target.closest('#menu')) $('#menu').style.display = 'none'; });
+/* Thông tin người gửi trong nhóm + nhắn tin riêng */
+async function senderInfo(c, uid, nm) {
+  const all = (await msgsOf(c.id)).filter(x => x.from === uid).sort((a, b) => a.ts - b.ts);
+  const name = nm || anonName(uid), anon = /^Ẩn danh/i.test(name);
+  const dms = (await convAll()).filter(x => x.type === 'd' && x.peer === uid);
+  const blocked = dms.some(x => x.blocked);
+  sheet(`<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="av" style="width:58px;height:58px;font-size:22px;background:${colorOf(uid)}">${esc(avChar(name))}</div>
+      <div style="min-width:0"><h3 style="margin:0">${esc(name)}</h3><p style="margin:2px 0 0">${anon ? '🕶 Đang dùng danh tính ẩn danh' : '🙂 Đang dùng tên hiển thị'}${blocked ? ' · <b style="color:var(--bad)">Bạn đã chặn</b>' : ''}</p></div></div>
+    <div class="ibox">
+      <div class="ik"><span>Mã ẩn danh</span><b>#${esc(uid.slice(0, 4).toUpperCase())}</b></div>
+      <div class="ik"><span>Mã liên hệ</span><b style="font:600 12px ui-monospace,Menlo,monospace;word-break:break-all">${esc(uid)}</b></div>
+      <div class="ik"><span>Tin nhắn trong phòng này</span><b>${all.length}</b></div>
+      ${all.length ? `<div class="ik"><span>Tin đầu tiên</span><b>${esc(new Date(all[0].ts).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</b></div>
+      <div class="ik"><span>Hoạt động gần nhất</span><b>${esc(new Date(all[all.length - 1].ts).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</b></div>` : ''}
+      <div class="ik"><span>Trò chuyện riêng</span><b>${dms.length ? '✓ Đã có' : 'Chưa có'}</b></div>
+    </div>
+    <p style="font-size:12.5px">🔒 Người này có thể là ẩn danh — TGU Chat không lưu và không thể biết họ thật sự là ai.</p>
+    ${blocked ? '' : `<button class="btn" id="dmA" style="margin-bottom:8px">🕶 Nhắn riêng (ẩn danh)</button><button class="btn g" id="dmN" style="margin-bottom:8px">🙂 Nhắn riêng bằng tên ${esc(SETTINGS.name || 'của tôi')}</button>`}
+    <div class="row"><button class="btn g" id="icp">📋 Chép mã</button><button class="btn g" onclick="closeSheet()">Đóng</button></div>`);
+  if ($('#dmA')) $('#dmA').onclick = () => openOrStartDM(uid, true, name);
+  if ($('#dmN')) $('#dmN').onclick = () => { if (!SETTINGS.name) return toast('Đặt tên ở 👤 trước để nhắn bằng tên'); openOrStartDM(uid, false, name); };
+  $('#icp').onclick = () => { navigator.clipboard?.writeText(uid); toast('Đã chép mã liên hệ'); };
+}
+async function openOrStartDM(uid, anon, label) {
+  const ex = (await convAll()).find(x => x.type === 'd' && x.peer === uid && !!x.asAnon === !!anon && !x.blocked);
+  if (ex) { closeSheet(); return openChat(ex.id); }
+  return startDM(uid, anon, label && !/^Ẩn danh/i.test(label) ? label : '');
+}
+function dmFromGroup(c, uid, nm) { // mặc định: nhắn riêng theo đúng danh tính mình đang dùng trong nhóm
+  return openOrStartDM(uid, !!c.asAnon, nm || anonName(uid));
+}
+async function report(c, m) {
+  if (!confirm('Gửi tin nhắn này cho quản trị viên xem xét? Chỉ nội dung tin này được gửi.')) return;
+  try {
+    await api('/report', { reporter: c.type === 'g' ? (c.asAnon ? c.anonUid : ME.uid) : c.me, sender: m.from, box: c.type === 'g' ? 'g:' + c.gid : 'dm', content: m.p.t === 'f' ? '[Tệp] ' + (m.p.f && m.p.f.n) + ' #fid:' + (m.p.f && m.p.f.id) : m.p.text });
+    toast('Đã gửi báo cáo. Cảm ơn bạn!');
+  } catch (e) { toast(e.message); }
+}
+async function block(c, uid) {
+  if (!confirm('Chặn người này? Bạn sẽ không nhận tin của họ nữa.')) return;
+  if (c.type === 'd') { c.blocked = true; try { await api('/block', { tok: PERS[c.me].tok, id: uid, on: true }); } catch (e) {} }
+  else { c.blocked = c.blocked || []; c.blocked.push(uid); const ms = await msgsOf(c.id); await tx('msgs', 'readwrite', s => ms.filter(m => m.from === uid).forEach(m => s.delete(m.k))); }
+  await convPut(c); toast('Đã chặn'); renderChat(); renderList();
+}
+
+// ---------- Tệp: ảnh, video, tài liệu (tối đa 50 MB) ----------
+$('#fileIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !OPEN) return;
+  const ext = f.name.split('.').pop().toLowerCase();
+  if (!ALLOW.includes(ext)) return toast('Chỉ gửi tài liệu, ảnh & video: ' + ALLOW.join(', '), 3500);
+  if (f.size > MAXF) return toast('Tệp tối đa 50 MB');
+  const c = await convGet(OPEN);
+  const bar = document.createElement('div'); bar.className = 'sys'; bar.innerHTML = 'Đang gửi ' + esc(f.name) + '<div class="prog"><i></i></div>'; $('#msgs').appendChild(bar); $('#msgs').scrollTop = 1e9;
+  try {
+    const n = Math.ceil(f.size / CH) || 1;
+    const init = await api('/file/init', { size: f.size, chunks: n, name: f.name.slice(0, 120), mime: f.type || '' });
+    for (let i = 0; i < n; i++) {
+      const out = await f.slice(i * CH, (i + 1) * CH).arrayBuffer();
+      const r = await fetch(API + '/file/' + init.id + '/' + i, { method: 'PUT', body: out }); const j = await r.json(); if (!j.ok) throw new Error(j.error);
+      bar.querySelector('i').style.width = ((i + 1) / n * 100) + '%';
+    }
+    await sendPayload(c, { t: 'f', f: { id: init.id, n: f.name.slice(0, 120), s: f.size, m: f.type, c: n } });
+    renderChat(); renderList();
+  } catch (err) { bar.remove(); toast('Gửi tệp lỗi: ' + err.message, 3500); }
+};
+async function getFile(k) {
+  const m = (await msgsOf(OPEN)).find(x => x.k === k), f = m && m.p.f; if (!f) return;
+  toast('Đang tải ' + f.n + '…', 6000);
+  try {
+    const key = f.k ? await crypto.subtle.importKey('raw', ub64(f.k), 'AES-GCM', false, ['decrypt']) : null, parts = [];
+    for (let i = 0; i < f.c; i++) {
+      const r = await fetch(API + '/file/' + f.id + '/' + i); if (!r.ok) throw new Error((await r.json()).error);
+      const b = new Uint8Array(await r.arrayBuffer());
+      parts.push(key ? await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12)) : b);
+    }
+    const blob = new Blob(parts, { type: f.m || 'application/octet-stream' });
+    if (/^image\//.test(f.m) && blob.size < 8e6) {
+      m.img = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      await msgPut(m); renderChat(true); toast('Đã tải ảnh');
+    } else if (/^video\//.test(f.m) || /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.n)) {
+      const u = URL.createObjectURL(blob);
+      sheet(`<h3>🎬 ${esc(f.n)}</h3><video src="${u}" controls playsinline autoplay style="width:100%;max-height:60dvh;border-radius:14px;background:#000"></video><div class="row" style="margin-top:10px"><a class="btn g" href="${u}" download="${esc(f.n)}" style="text-align:center;text-decoration:none">⬇ Lưu video</a><button class="btn" onclick="closeSheet()">Đóng</button></div>`);
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.n; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000); toast('Đã tải ' + f.n);
+    }
+  } catch (e) { toast('Không tải được: ' + e.message + ' (tệp chỉ giữ 7 ngày trên máy chủ)', 4000); }
+}
+
+// ---------- Bảng chọn ----------
+const sheet = html => { $('#shb').innerHTML = html; $('#sh').classList.add('open'); };
+const closeSheet = () => $('#sh').classList.remove('open');
+$('#sh').onclick = e => { if (e.target.id === 'sh') closeSheet(); };
+$('#bNew').onclick = () => sheet(`<h3>Bắt đầu trò chuyện</h3>
+  <button class="opt" id="o1"><span class="e">🕶</span><span><b>Nhắn ẩn danh</b><small>Người nhận không biết bạn là ai. Dùng mã/link của họ.</small></span></button>
+  <button class="opt" id="o2"><span class="e">🙂</span><span><b>Nhắn công khai</b><small>Hiện tên của bạn (${esc(SETTINGS.name || 'chưa đặt tên')}).</small></span></button>
+  <button class="opt" id="o3"><span class="e">👥</span><span><b>Tạo nhóm</b><small>Nhiều người, vào bằng link mời. Gửi tài liệu cho cả nhóm.</small></span></button>
+  <button class="opt" id="o5"><span class="e">🎲</span><span><b>Chat ngẫu nhiên</b><small>Ghép với một bạn đang online, không ai thì trò chuyện với Bot.</small></span></button>
+  <button class="opt" id="o4"><span class="e">🔗</span><span><b>Vào nhóm bằng link mời</b><small>Dán link mời bạn nhận được.</small></span></button>
+  `) ||
+  ($('#o1').onclick = () => askPeer(true), $('#o2').onclick = () => askPeer(false), $('#o3').onclick = createGroup, $('#o4').onclick = askJoin, $('#o5').onclick = () => { closeSheet(); rndOpen(); });
+function askPeer(anon) {
+  if (!anon && !SETTINGS.name) { toast('Hãy đặt tên của bạn trước'); return meSheet(); }
+  sheet(`<h3>${anon ? '🕶 Nhắn ẩn danh' : '🙂 Nhắn công khai'}</h3><p>Dán <b>mã</b> hoặc <b>link</b> người kia gửi cho bạn (họ lấy ở mục 👤 trong app).</p>
+    <input class="in" id="peer" placeholder="Mã hoặc link…" autocomplete="off"><input class="in" id="lbl" placeholder="Đặt tên gợi nhớ (chỉ bạn thấy, tuỳ chọn)" maxlength="40">
+    <div class="row"><button class="btn g" onclick="closeSheet()">Huỷ</button><button class="btn" id="go">Bắt đầu</button></div>`);
+  $('#go').onclick = async () => {
+    const v = $('#peer').value.trim(), m = v.match(/to=([A-Za-z0-9_-]{16,44})/) || v.match(/^([A-Za-z0-9_-]{16,44})$/);
+    if (!m) return toast('Mã không hợp lệ');
+    startDM(m[1], anon, $('#lbl').value.trim());
+  };
+}
+async function startDM(peer, anon, label) {
+  try {
+    if (peer === ME.uid) return toast('Đây là mã của chính bạn');
+    await peerPub(peer);
+    const me = anon ? (await newPersona()).uid : ME.uid;
+    const id = 'd:' + me + ':' + peer;
+    const c = (await convGet(id)) || { id, type: 'd', me, peer, asAnon: anon, created: Date.now(), unread: 0 };
+    if (label) c.label = label;
+    await convPut(c); closeSheet(); openChat(id);
+  } catch (e) { toast(e.message); }
+}
+function createGroup() {
+  sheet(`<h3>👥 Tạo nhóm</h3><p>Chỉ người có link mời mới vào được. Không ai tìm thấy nhóm bằng cách tìm kiếm.</p>
+    <input class="in" id="gname" placeholder="Tên nhóm, VD: Nhóm đồ án CNTT" maxlength="50">
+    <div class="row"><button class="btn g" onclick="closeSheet()">Huỷ</button><button class="btn" id="go">Tạo nhóm</button></div>`);
+  $('#go').onclick = async () => { const n = $('#gname').value.trim(); if (!n) return toast('Nhập tên nhóm'); const id = await joinGroup(b64u(rnd(32)), n, false, true); inviteSheet(await convGet(id)); };
+}
+function askJoin() {
+  sheet(`<h3>🔗 Vào nhóm</h3><p>Dán link mời (dạng …/app/#join=…).</p><input class="in" id="lnk" placeholder="Link mời…" autocomplete="off">
+    <div class="row"><button class="btn g" onclick="closeSheet()">Huỷ</button><button class="btn" id="go">Vào nhóm</button></div>`);
+  $('#go').onclick = () => { const v = $('#lnk').value.trim(); const m = v.match(/join=([A-Za-z0-9_-]{40,50})~?([^&\s]*)/); if (!m) return toast('Link không hợp lệ'); joinGroup(m[1], decodeURIComponent(m[2] || 'Nhóm')); };
+}
+async function joinGroup(key, name, pub, quiet) {
+  const gid = await gidOf(key), id = 'g:' + gid;
+  let c = await convGet(id);
+  if (!c) { c = { id, type: 'g', gid, key, name: String(name).slice(0, 50), pub: !!pub, asAnon: true, created: Date.now(), unread: 0 }; c.anonUid = (await newPersona()).uid; await convPut(c); }
+  closeSheet(); if (!quiet) { openChat(id); toast('Đã vào ' + c.name + ' (mặc định ẩn danh)'); }
+  loop(); return id;
+}
+function inviteSheet(c) {
+  const link = location.origin + '/app/#join=' + c.key + '~' + encodeURIComponent(c.name);
+  sheet(`<h3>Mời vào “${esc(c.name)}”</h3><p>Gửi link này cho bạn bè. Ai có link đều đọc được tin trong nhóm, chỉ chia sẻ cho người tin cậy.</p><div class="code">${esc(link)}</div>
+    <div class="row"><button class="btn g" id="cp">Sao chép</button>${navigator.share ? '<button class="btn" id="shr">Chia sẻ…</button>' : '<button class="btn" onclick="closeSheet()">Xong</button>'}</div>`);
+  $('#cp').onclick = () => { navigator.clipboard?.writeText(link); toast('Đã sao chép link mời'); };
+  if ($('#shr')) $('#shr').onclick = () => navigator.share({ title: 'Vào nhóm ' + c.name + ' trên TGU Chat', url: link }).catch(() => {});
+  openChat(c.id);
+}
+function chatInfo(c) {
+  const items = [];
+  if (c.type === 'g' && !c.pub) items.push(['🔗 Link mời', () => inviteSheet(c)]);
+  if (c.type === 'd') items.push(['✏️ Đặt tên gợi nhớ', async () => { const v = prompt('Tên gợi nhớ (chỉ bạn thấy):', c.label || ''); if (v != null) { c.label = v.trim(); c.peerName = c.peerName; await convPut(c); openChat(c.id); } }]);
+  if (c.type === 'd' && !c.blocked) items.push(['⛔ Chặn', () => block(c, c.peer)]);
+  if (!c.pub) items.push([c.type === 'g' ? '🚪 Rời nhóm & xoá trên máy' : '🗑 Xoá cuộc trò chuyện', async () => { if (!confirm('Xoá toàn bộ tin nhắn của cuộc trò chuyện này trên máy bạn?')) return; await convDel(c.id); closeSheet(); history.back(); renderList(); }]);
+  sheet(`<h3>${esc(convTitle(c))}</h3><p>${c.type === 'g' ? 'Nhóm' : 'Trò chuyện riêng'}</p>` + items.map((it, i) => `<button class="opt" data-i="${i}"><span>${it[0]}</span></button>`).join('') + '<button class="btn g" onclick="closeSheet()">Đóng</button>');
+  $('#shb').querySelectorAll('.opt').forEach(b => b.onclick = () => items[+b.dataset.i][1]());
+}
+$('#bMe').onclick = meSheet;
+function meSheet() {
+  const link = location.origin + '/app/#to=' + ME.uid;
+  sheet(`<h3>👤 Tài khoản của tôi</h3><p>Không cần email hay số điện thoại. Danh tính là cặp khoá nằm trên máy này.</p>
+    <label style="font-size:13px;font-weight:700">Tên hiển thị (khi nhắn công khai)</label><input class="in" id="nm" maxlength="30" value="${esc(SETTINGS.name)}" placeholder="VD: Minh K47">
+    <label style="font-size:13px;font-weight:700">Link nhận tin của tôi</label><div class="code">${esc(link)}</div>
+    <p>Gửi link này để người khác nhắn cho bạn — họ có thể chọn ẩn danh.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn g" id="cp">Sao chép link</button><button class="btn g" id="nt">${SETTINGS.notify ? '🔔 Thông báo: Bật (bấm để tắt)' : '🔕 Bật thông báo'}</button></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn g" id="bk">💾 Sao lưu</button><button class="btn g" id="rs">📂 Khôi phục</button></div>
+    <button class="btn" id="sv">Lưu</button>
+    <p style="margin-top:12px;font-size:12px">ℹ️ Tin nhắn và tệp được lưu trên máy chủ tối đa 7 ngày; quản trị viên có thể xem để kiểm duyệt nội dung vi phạm.</p>
+    <p style="margin-top:6px;font-size:12px">⚠️ Xoá app hoặc dữ liệu trình duyệt sẽ mất tin nhắn và danh tính. Hãy “Sao lưu” để chuyển sang máy khác.</p>`);
+  $('#cp').onclick = () => { navigator.clipboard?.writeText(link); toast('Đã sao chép'); };
+  $('#sv').onclick = async () => { SETTINGS.name = $('#nm').value.trim().slice(0, 30); await kvSet('settings', SETTINGS); closeSheet(); toast('Đã lưu'); };
+  $('#nt').onclick = async () => {
+    if (!('Notification' in window)) return toast('Thiết bị chưa hỗ trợ — trên iPhone hãy cài app ra màn hình chính trước');
+    if (SETTINGS.notify && Notification.permission === 'granted') { SETTINGS.notify = false; await kvSet('settings', SETTINGS); await stopPush(); toast('Đã tắt thông báo'); meSheet(); return; }
+    const p = await Notification.requestPermission(); SETTINGS.notify = p === 'granted'; await kvSet('settings', SETTINGS);
+    if (SETTINGS.notify) { await syncPush(true); toast('🔔 Đã bật — có tin nhắn mới sẽ báo kể cả khi đóng app'); } else toast('Bạn chưa cho phép thông báo');
+    meSheet();
+  };
+  $('#bk').onclick = backup; $('#rs').onclick = restore;
+}
+async function backup() {
+  const data = { v: 1, meUid: ME.uid, pers: PERS, settings: SETTINGS, convs: await convAll(), msgs: await tx('msgs', 'readonly', s => s.getAll()), cur: await kvGet('cur') };
+  for (const p of Object.values(data.pers)) delete p._k;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = 'tgu-chat-saoluu-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+  toast('Đã tạo tệp sao lưu — giữ kín tệp này, ai có nó sẽ đọc được tin của bạn', 4000);
+}
+function restore() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json';
+  i.onchange = async () => {
+    try {
+      const d = JSON.parse(await i.files[0].text()); if (d.v !== 1) throw 0;
+      if (!confirm('Khôi phục sẽ thay toàn bộ dữ liệu trên máy này. Tiếp tục?')) return;
+      await tx('convs', 'readwrite', s => s.clear()); await tx('msgs', 'readwrite', s => s.clear());
+      for (const c of d.convs) await convPut(c); for (const m of d.msgs) await msgPut(m);
+      await kvSet('pers', d.pers); await kvSet('settings', d.settings); await kvSet('cur', d.cur || {});
+      const meUid = d.meUid || Object.keys(d.pers)[0]; await kvSet('meUid', meUid);
+      location.reload();
+    } catch (e) { toast('Tệp sao lưu không hợp lệ'); }
+  };
+  i.click();
+}
+
+
+// ---------- Chat ngẫu nhiên ----------
+// Ghép 2 người đang chờ; không có ai thì trò chuyện với Bot. Sau ~90s hỏi "thích" — cả 2 thích → thành chat riêng.
+// Tin nhắn với người thật dùng 1 danh tính ẩn danh riêng (không lộ mã chính của bạn).
+const RND_BOT_AFTER = 12000, RND_ASK_AFTER = 90000;
+let RNDOPEN = false, RNDP = null, RND = { mode: 'idle' }, rndT = null, rndBusy = false;
+async function rndPersona() {
+  if (RNDP && PERS[RNDP.uid] && PERS[RNDP.uid].rnd) return RNDP;
+  const id = await kvGet('rndP');
+  if (id && PERS[id] && PERS[id].rnd) return RNDP = PERS[id];
+  const p = await newPersona(); p.rnd = true; await kvSet('pers', PERS); await kvSet('rndP', p.uid); return RNDP = p;
+}
+function rndOpen() {
+  RNDOPEN = true; OPEN = null;
+  $('#app').classList.add('chat-open');
+  history.pushState({ rnd: 1 }, '', '#random');
+  $('#main').innerHTML = `<div class="bar"><button class="ib" id="bBack">‹</button><div class="av" style="width:38px;height:38px;font-size:18px;background:var(--grad)" id="rAv">🎲</div>
+    <div style="flex:1;min-width:0"><h2 id="rTitle">Chat ngẫu nhiên</h2><small id="rSub">Đang tìm người…</small></div><button class="rswap" id="bSwap">🔄 Đổi</button></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="comp"><textarea id="txt" rows="1" placeholder="Nhắn tin…" maxlength="2000"></textarea><button class="send" id="bSend">➤</button></div>`;
+  $('#bBack').onclick = () => history.back();
+  $('#bSwap').onclick = () => { if (RND.mode === 'human') rndSys('Bạn đã đổi người.'); rndJoin(); };
+  const ta = $('#txt');
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); rndSend(); } };
+  $('#bSend').onclick = rndSend;
+  renderList(); rndJoin();
+}
+function rndClose() {
+  RNDOPEN = false; clearTimeout(rndT); $('#app').classList.remove('chat-open');
+  if (RND.mode === 'human' && RND.sid) api('/rnd/leave', { tok: ME.tok, sid: RND.sid }).catch(() => {});
+  else api('/rnd/quit', { tok: ME.tok }).catch(() => {});
+  RND = { mode: 'idle' }; renderList();
+}
+function rndSys(t) { (RND.log = RND.log || []).push({ sys: t }); }
+async function rndJoin() {
+  clearTimeout(rndT);
+  const keepLog = (RND.log || []).filter(x => x.sys).slice(-1);
+  RND = { mode: 'wait', waitStart: Date.now(), log: keepLog, bot: [] };
+  rndRender();
+  try {
+    const p = await rndPersona();
+    const r = await api('/rnd/join', { tok: ME.tok, pid: p.uid });
+    if (r.sid) rndHuman(r);
+  } catch (e) { toast(e.message); }
+  rndSchedule();
+}
+function rndSchedule() { clearTimeout(rndT); if (RNDOPEN) rndT = setTimeout(rndTick, 2500); }
+function rndHuman(r) {
+  const fromBot = RND.mode === 'bot';
+  RND = { mode: 'human', sid: r.sid, peer: r.peer, since: Date.now() - Math.max(0, r.now - r.since), log: [], my: 0, their: 0, asked: false };
+  rndSys(fromBot ? '🎉 Đã có một bạn thật vào! Chuyển từ Bot sang người thật.' : '🎉 Đã ghép với một bạn ẩn danh. Chào nhau đi nào!');
+  peerPub(r.peer).catch(() => {});
+  rndRender();
+}
+async function rndTick() {
+  if (!RNDOPEN || rndBusy) return rndSchedule();
+  rndBusy = true;
+  try {
+    const r = await api('/rnd/st', { tok: ME.tok, sid: RND.mode === 'human' ? RND.sid : 0 });
+    if (RND.mode !== 'human') {
+      if (r.sid && !r.ended) rndHuman(r);
+      else {
+        if (!r.wait) { const p = await rndPersona(); const j = await api('/rnd/join', { tok: ME.tok, pid: p.uid }); if (j.sid) rndHuman(j); }
+        if (RND.mode === 'wait' && Date.now() - RND.waitStart > RND_BOT_AFTER) {
+          RND.mode = 'bot'; RND.bot = [{ me: false, text: 'Chào bạn 👋 Hiện chưa có ai online nên mình (Bot TGU 🤖) nói chuyện với bạn trước nha. Có người vào là mình chuyển ngay!' }];
+          rndRender();
+        }
+      }
+    } else if (r.sid === RND.sid) {
+      RND.my = r.my; RND.their = r.their;
+      if (r.ended) { rndBusy = false; return rndEnded(r.ended); }
+      if (!RND.asked && Date.now() - RND.since > RND_ASK_AFTER) { RND.asked = true; rndRender(); }
+      else rndRenderMsgs(true);
+    }
+  } catch (e) {}
+  rndBusy = false; rndSchedule();
+}
+async function rndEnded(code) {
+  clearTimeout(rndT);
+  if (code === 9) return rndMatch();
+  const msg = code === 3 ? (RND.my === -1 ? 'Bạn đã chọn không thích — đang tìm người khác…' : 'Đối phương muốn đổi người — đang tìm người khác…') : 'Đối phương đã rời cuộc trò chuyện — đang tìm người khác…';
+  toast(msg, 2600);
+  RND.log.push({ sys: msg }); rndRenderMsgs();
+  setTimeout(() => { if (RNDOPEN) { RND.log = [{ sys: msg }]; rndJoin(); } }, 1500);
+}
+async function rndMatch() {
+  const me = RNDP.uid, peer = RND.peer, id = 'd:' + me + ':' + peer;
+  const c = (await convGet(id)) || { id, type: 'd', me, peer, asAnon: true, created: Date.now(), unread: 0 };
+  c.label = c.label || 'Bạn hợp cạ 💞'; c.fromRandom = true;
+  for (const m of RND.log) if (m.p) { await msgAdd({ conv: id, mine: m.mine, from: m.mine ? me : peer, p: m.p, ts: m.p.ts }); c.last = m.p.ts; c.preview = preview(m.p); }
+  await convPut(c);
+  PERS[me].rnd = false; await kvSet('pers', PERS); RNDP = null; await kvSet('rndP', null);
+  RNDOPEN = false; RND = { mode: 'idle' };
+  toast('💞 Cả hai đã thích nhau! Đã tạo đoạn chat riêng.', 3500);
+  history.replaceState(null, '', location.pathname);
+  openChat(id);
+}
+async function rndIngest(myUid, raw) {
+  if (!RNDOPEN || RND.mode !== 'human' || raw.sender !== RND.peer || myUid !== (RNDP && RNDP.uid)) return;
+  const p = await open_(await dmKey(myUid, raw.sender), raw.body);
+  if (p.rc !== RND.sid || RND.log.some(m => m.p && m.p.mid === p.mid)) return;
+  RND.log.push({ mine: false, p }); rndRenderMsgs();
+  if (document.hidden) notify('Chat ngẫu nhiên', 1);
+}
+async function rndSend() {
+  const ta = $('#txt'), t = ta.value.trim(); if (!t) return;
+  ta.value = ''; ta.style.height = 'auto';
+  if (RND.mode === 'human') {
+    const p = { t: 'x', text: t, ts: Date.now(), mid: b64u(rnd(9)), rc: RND.sid, n: null }, sid = RND.sid;
+    RND.log.push({ mine: true, p }); rndRenderMsgs();
+    try { await api('/send', { to: 'u:' + RND.peer, from: RNDP.uid, body: await seal(await dmKey(RNDP.uid, RND.peer), p) }); }
+    catch (e) { if (RND.sid === sid) { RND.log = RND.log.filter(m => m.p !== p); rndRenderMsgs(); ta.value = t; } toast(e.message); }
+  } else if (RND.mode === 'bot') {
+    RND.bot.push({ me: true, text: t }); RND.typing = true; rndRenderMsgs();
+    try { const r = await api('/rndbot', { history: RND.bot, sid: RND.botSid || (RND.botSid = b64u(rnd(9))) }); if (RND.mode === 'bot') RND.bot.push({ me: false, text: r.text }); }
+    catch (e) { if (RND.mode === 'bot') RND.bot.push({ me: false, text: '⚠️ ' + e.message }); }
+    RND.typing = false; if (RND.mode === 'bot') rndRenderMsgs();
+  } else { ta.value = t; toast('Đang tìm người, chờ chút nhé…'); }
+}
+function rndRender() {
+  if (!RNDOPEN || !$('#rTitle')) return;
+  const h = RND.mode === 'human', b = RND.mode === 'bot';
+  $('#rTitle').textContent = h ? 'Bạn ẩn danh' : b ? 'Bot TGU 🤖' : 'Chat ngẫu nhiên';
+  $('#rSub').textContent = h ? '🕶 Ẩn danh · đối phương không biết bạn là ai' : b ? 'Chưa có ai online · vẫn đang tìm người cho bạn…' : 'Đang tìm người…';
+  $('#rAv').textContent = h ? '?' : b ? '🤖' : '🎲';
+  rndRenderMsgs();
+}
+function rndRenderMsgs(keep) {
+  const box = $('#msgs'); if (!box || !RNDOPEN) return;
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  let html = '';
+  for (const m of RND.log || []) if (m.sys) html += `<div class="sys">${esc(m.sys)}</div>`;
+  if (RND.mode === 'wait') html += `<div class="rndwait"><div class="sp"></div><b>Đang tìm một bạn TGU…</b><br><small>Nếu chưa có ai, Bot sẽ trò chuyện với bạn trước.</small></div>`;
+  if (RND.mode === 'bot') {
+    html += `<div class="sys">🤖 Đây là Bot, không phải người thật. Có bạn nào vào là tự chuyển.</div>`;
+    for (const m of RND.bot) html += `<div class="m ${m.me ? 'me' : ''}">${esc(m.text)}</div>`;
+    if (RND.typing) html += `<div class="m">…</div>`;
+  }
+  if (RND.mode === 'human') {
+    for (const m of RND.log) if (m.p) html += `<div class="m ${m.mine ? 'me' : ''}">${esc(m.p.text)}<div class="tm">${fmtT(m.p.ts)}</div></div>`;
+    if (RND.asked) {
+      if (!RND.my) html += `<div class="likec"><b>💞 Bạn có thích trò chuyện tiếp với người này không?</b><div class="row"><button class="n" id="lkN">👎 Không</button><button class="y" id="lkY">❤️ Thích</button></div></div>`;
+      else if (RND.my === 1) html += `<div class="likec"><b>❤️ Bạn đã thích.</b><small>Đang chờ đối phương trả lời… Nếu cả hai cùng thích sẽ tạo đoạn chat riêng.</small></div>`;
+    }
+  }
+  box.innerHTML = html;
+  const like = async v => {
+    try { const r = await api('/rnd/like', { tok: ME.tok, sid: RND.sid, v }); RND.my = r.my; RND.their = r.their; if (r.ended) return rndEnded(r.ended); rndRenderMsgs(); }
+    catch (e) { toast(e.message); }
+  };
+  if ($('#lkY')) { $('#lkY').onclick = () => like(1); $('#lkN').onclick = () => like(-1); }
+  if (!keep || atBottom) box.scrollTop = box.scrollHeight;
+}
+$('#bRnd').onclick = rndOpen;
+
+function handleHash() {
+  const h = location.hash;
+  const mj = h.match(/join=([A-Za-z0-9_-]{40,50})~?([^&]*)/), mt = h.match(/to=([A-Za-z0-9_-]{16,44})/);
+  if (!mj && !mt) return;
+  history.replaceState(null, '', location.pathname);
+  if (mj) joinGroup(mj[1], decodeURIComponent(mj[2] || 'Nhóm'));
+  else if (mt && mt[1] !== ME.uid) sheet(`<h3>Nhắn cho người này</h3><p>Chọn cách bạn xuất hiện:</p>
+      <button class="opt" id="a1"><span class="e">🕶</span><span><b>Ẩn danh</b><small>Họ không biết bạn là ai</small></span></button>
+      <button class="opt" id="a2"><span class="e">🙂</span><span><b>Công khai</b><small>Hiện tên của bạn</small></span></button>`) || ($('#a1').onclick = () => startDM(mt[1], true), $('#a2').onclick = () => SETTINGS.name ? startDM(mt[1], false) : (toast('Đặt tên trước nhé'), meSheet()));
+}
+// ---------- Khởi động ----------
+// Chiều cao thật của màn hình (app cài trên iPhone/Android hay tính sai 100vh → khung nhắn tin bị đẩy khỏi màn hình)
+(function fitVH() {
+  const set = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; document.documentElement.style.setProperty('--vh', Math.round(h) + 'px'); window.scrollTo(0, 0); };
+  set(); (window.visualViewport || window).addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300));
+})();
+(async function boot() {
+  DB = await idb();
+  SETTINGS = Object.assign(SETTINGS, await kvGet('settings') || {});
+  PERS = (await kvGet('pers')) || {}; PEERPUB = (await kvGet('peers')) || {};
+  let meUid = await kvGet('meUid');
+  try {
+    if (!meUid || !PERS[meUid]) { const p = await newPersona(); meUid = p.uid; await kvSet('meUid', meUid); }
+    ME = PERS[meUid];
+  } catch (e) { setNet(false); toast('Không kết nối được máy chủ. Kiểm tra mạng rồi mở lại.', 5000); return; }
+  if (!(await convGet('g:' + await gidOf(PUBLIC_ROOM.key)))) await joinGroup(PUBLIC_ROOM.key, PUBLIC_ROOM.name, true, true);
+  renderList();
+  handleHash();
+  window.addEventListener('hashchange', handleHash);
+  loop(); syncPush(); setInterval(syncPush, 60000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
