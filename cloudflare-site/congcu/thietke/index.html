@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiết kế đồ hoạ (DesignCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>:root{--acc:#a78bfa;--acc2:#ec4899}.tpl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tpl button{border:1px solid var(--line2);border-radius:10px;padding:10px 6px;font-size:12px;font-weight:700;color:#fff}.tpl button:hover{outline:2px solid var(--acc)}.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.sw button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line2)}</style>
+</head>
+<body>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/svged.js?v=1"></script>
+<script>
+(function(){
+var T=function(x,y,text,fs,o){return Object.assign({type:'text',x:x,y:y,w:10,h:10,text:text,fs:fs,ff:'system-ui',fw:800,fill:'#111111',align:'left',op:1},o||{});};
+var R=function(x,y,w,h,fill,o){return Object.assign({type:'rect',x:x,y:y,w:w,h:h,fill:fill,stroke:'none',sw:0,op:1,r:0},o||{});};
+var E=function(x,y,w,h,fill,o){return Object.assign({type:'ellipse',x:x,y:y,w:w,h:h,fill:fill,stroke:'none',sw:0,op:1},o||{});};
+var TPL=[
+ {n:'Poster sự kiện',c:'linear-gradient(135deg,#7c3aed,#ec4899)',doc:{w:794,h:1123,bg:'#1e1b4b',items:[E(420,-160,560,560,'#ec4899',{op:.55}),E(-200,700,600,600,'#7c3aed',{op:.6}),T(70,150,'ĐÊM NHẠC\nSINH VIÊN',96,{fill:'#ffffff',ff:'Impact',fw:400}),T(74,420,'TGU MUSIC NIGHT 2026',34,{fill:'#fde047',fw:800,ls:4}),R(74,500,200,6,'#fde047'),T(74,560,'19:30 · Thứ Bảy 20/12\nHội trường lớn — Đại học Tân Trào',30,{fill:'#e0e7ff',fw:500,lh:1.4}),R(74,900,300,80,'#fde047',{r:40}),T(118,920,'Vào cửa miễn phí',28,{fill:'#1e1b4b',fw:800})]}},
+ {n:'Bài đăng Instagram',c:'linear-gradient(135deg,#f97316,#facc15)',doc:{w:1080,h:1080,bg:'#fff7ed',items:[R(60,60,960,960,'#fb923c',{r:48}),T(130,170,'TUYỂN\nTHÀNH VIÊN',120,{fill:'#ffffff',ff:'Impact',fw:400,lh:1.05}),T(134,500,'CLB Truyền thông TGU',48,{fill:'#7c2d12',fw:800}),T(134,600,'✔ Thiết kế  ✔ Quay dựng  ✔ Viết content',36,{fill:'#431407',fw:600}),R(134,820,420,110,'#7c2d12',{r:55}),T(190,850,'Đăng ký ngay →',46,{fill:'#ffffff',fw:800})]}},
+ {n:'Thiệp chúc mừng',c:'linear-gradient(135deg,#be123c,#f472b6)',doc:{w:1050,h:600,bg:'#fff1f2',items:[R(30,30,990,540,'none',{stroke:'#be123c',sw:4,r:24,fill:'none'}),T(0,150,'Chúc Mừng',96,{fill:'#be123c',ff:'Georgia',fw:700,it:1,align:'center',w:1050}),T(0,300,'Ngày Nhà giáo Việt Nam 20/11',40,{fill:'#9f1239',fw:600,align:'center',w:1050}),T(0,400,'Kính chúc thầy cô luôn mạnh khoẻ và hạnh phúc!',28,{fill:'#4c0519',fw:400,align:'center',w:1050})]}},
+ {n:'Ảnh bìa / Banner',c:'linear-gradient(135deg,#0ea5e9,#22c55e)',doc:{w:1200,h:630,bg:'#0c4a6e',items:[E(800,-200,700,700,'#22c55e',{op:.5}),T(70,180,'TGU Confessions',90,{fill:'#ffffff',fw:900}),T(74,320,'Nơi sinh viên Tân Trào chia sẻ mọi điều',38,{fill:'#bae6fd',fw:500}),R(74,430,260,70,'#22c55e',{r:35}),T(110,446,'Ghé thăm ngay',30,{fill:'#052e16',fw:800})]}}
+];
+var PAL=['#111111','#ffffff','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#be123c','#7c2d12','#1e1b4b','#0c4a6e','#fde047','#f1f5f9'];
+SvgEd.init({key:'designcraft',name:'DesignCraft',icon:'✏️',id:'thietke',file:'thiet-ke',
+  presets:[{n:'Poster A4',w:794,h:1123},{n:'Instagram vuông',w:1080,h:1080},{n:'Instagram dọc',w:1080,h:1350},{n:'Story / TikTok',w:1080,h:1920},{n:'Bài Facebook',w:1200,h:630},{n:'Ảnh bìa Facebook',w:1640,h:624},{n:'Slide 16:9',w:1920,h:1080},{n:'Thiệp ngang',w:1050,h:600},{n:'Banner web',w:1920,h:600},{n:'Danh thiếp',w:1050,h:600}],
+  tools:['select','rect','ellipse','line','arrow','star','text','image','pen','hand'],
+  panels:function(api){return '<h4>🧩 Mẫu có sẵn</h4><div class="tpl" id="tpl">'+TPL.map(function(t,i){return '<button data-i="'+i+'" style="background:'+t.c+'">'+t.n+'</button>';}).join('')+'</div>'+
+    '<h4 style="margin-top:14px">🔤 Thêm chữ nhanh</h4><div class="btns" id="qt"><button class="btn" data-q="h">Tiêu đề lớn</button><button class="btn" data-q="s">Tiêu đề phụ</button><button class="btn" data-q="b">Đoạn văn</button></div>'+
+    '<h4 style="margin-top:14px">🎨 Màu nhanh <small style="text-transform:none;letter-spacing:0">(bấm: tô · Shift: viền)</small></h4><div class="sw" id="sw">'+PAL.map(function(c){return '<button style="background:'+c+'" data-c="'+c+'" title="'+c+'"></button>';}).join('')+'</div><div style="height:6px"></div>';},
+  onReady:function(api){
+    K.$('#tpl').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;if(api.doc().items.length&&!confirm('Dùng mẫu này? Bản hiện tại sẽ bị thay.'))return;var d=JSON.parse(JSON.stringify(TPL[+b.dataset.i].doc));d.items.forEach(function(i){i.id=K.uid();});api.setDoc(d);};
+    K.$('#qt').onclick=function(e){var b=e.target.closest('[data-q]');if(!b)return;var w=api.doc().w,q=b.dataset.q;api.add([T(0,0,q==='h'?'Tiêu đề lớn':q==='s'?'Tiêu đề phụ':'Nhập đoạn văn của bạn ở đây.\nNhấp đúp để sửa.',q==='h'?Math.round(w/9):q==='s'?Math.round(w/18):Math.round(w/34),{fw:q==='h'?900:q==='s'?700:400})],true);};
+    K.$('#sw').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;var s=api.selected();if(!s.length)return K.toast('Chọn đối tượng trước');api.push();s.forEach(function(o){if(e.shiftKey){o.stroke=b.dataset.c;if(!o.sw)o.sw=3;}else o.fill=b.dataset.c;});api.render();};
+  }});
+})();
+</script>
+</body>
+</html>
