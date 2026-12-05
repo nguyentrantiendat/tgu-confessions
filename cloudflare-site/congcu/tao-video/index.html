@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo video AI — Công cụ TGU</title>
+<meta name="description" content="Dựng prompt video tối ưu cho Veo 3, Kling, Sora, Runway, Hailuo, Pika: nhân vật, bối cảnh, góc máy, lời thoại. Clip TikTok/Reels.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0}
+.hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#8b5cf6,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.tabsx{max-width:1180px;margin:16px auto 0;padding:0 16px;display:flex;gap:8px}
+.tabsx button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800}
+.tabsx button.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent}
+.tabsx small{font-size:10px;background:#f59e0b;color:#fff;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.wrapx{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}
+@media (max-width:960px){.wrapx{grid-template-columns:1fr}}
+.sec{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.sec h3{margin:0 0 4px;font-size:15.5px}
+.sec .hint{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.chips button.on{border-color:#8b5cf6;background:linear-gradient(135deg,#8b5cf633,#ec489933);box-shadow:0 0 0 1.5px #8b5cf6 inset}
+textarea,.inp{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:10px 12px;font:14px/1.5 system-ui,sans-serif;margin-top:8px}
+textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.char{border:1px dashed #8b5cf6;border-radius:14px;padding:12px;margin-top:10px;position:relative}
+.char .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.char b{font-size:13px}
+.side{position:sticky;top:14px}
+.outbox{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px}
+.outbox h3{margin:0 0 6px}
+.outbox pre{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font:13.5px/1.6 system-ui,sans-serif;max-height:340px;overflow:auto;margin:8px 0}
+.outbox .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spin{width:40px;height:40px;border-radius:50%;border:4px solid var(--line2);border-top-color:#8b5cf6;animation:sp 1s linear infinite;margin:10px auto}@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--bad);font-weight:700}.small{font-size:12.5px;color:var(--muted)}
+[hidden]{display:none!important}
+.soon{max-width:760px;margin:20px auto 60px;padding:0 16px;text-align:center}
+.soon .card{padding:34px 20px}.soon b{font-size:54px;display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i>🎬</i><span>Tạo video AI<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero"><h1>Dựng video ngắn với <span>AI</span></h1><p>Chọn nhanh bằng nút hoặc gõ yêu cầu của bạn → web ghép thành prompt chuẩn cho từng model (Veo 3, Kling, Sora…), clip TikTok/Reels.</p></section>
+<nav class="tabsx" id="tabs"><button data-t="prompt" class="on">① Tạo prompt video</button><button data-t="video">② Tạo video<small>SẮP CÓ</small></button></nav>
+
+<main id="pPrompt" class="wrapx">
+  <div>
+    <div class="sec"><h3>🤖 Model AI sẽ dùng</h3><p class="hint">Prompt được tối ưu riêng theo từng model.</p>
+      <div class="chips one" data-k="model"><button class="on" data-en="Veo 3">Veo 3 (Google)</button><button data-en="Kling">Kling</button><button data-en="Sora">Sora</button><button data-en="Runway Gen-4">Runway</button><button data-en="Hailuo MiniMax">Hailuo</button><button data-en="Pika">Pika</button></div></div>
+
+    <div class="sec"><h3>🎯 Bạn muốn làm video gì?</h3>
+      <div class="chips one" data-k="muc"><button data-en="short-form product advertisement">Quảng cáo sản phẩm</button><button data-en="product review with a presenter talking to camera">Review sản phẩm</button><button data-en="daily-life vlog">Vlog đời sống</button><button data-en="short story with emotional arc">Kể chuyện</button><button data-en="campus / event introduction">Giới thiệu trường, sự kiện</button><button data-en="music video clip">MV âm nhạc</button><button data-en="funny meme-style skit">Hài, meme</button><button data-en="educational explainer">Giải thích kiến thức</button></div>
+      <div class="chips one" data-k="nguon" style="margin-top:8px"><button class="on" data-en="text-to-video">✍️ Chữ ➔ Video</button><button data-en="image-to-video: use the uploaded image as the first frame, keep the product/character 100% identical">🖼️ Ảnh gốc ➔ Video</button></div>
+      <textarea id="y" placeholder="Mô tả ý tưởng bằng lời của bạn (không bắt buộc). Ví dụ: video quảng cáo ly trà sữa mới của quán gần trường, vui tươi, mùa hè…"></textarea></div>
+
+    <div class="sec"><h3>🧑 Nhân vật</h3><p class="hint">Tạo nhân vật để AI giữ đúng ngoại hình trong mọi cảnh.</p>
+      <div class="chips" id="preset"><button data-p="nu">👩‍🎓 Nữ sinh viên</button><button data-p="nam">👨‍🎓 Nam sinh viên</button><button data-p="me">👩‍👧 Mẹ bỉm sữa</button><button data-p="gv">👨‍🏫 Giảng viên</button><button data-p="meo">🐱 Mèo hoạt hình</button><button data-p="sp">📦 Chỉ sản phẩm, không người</button><button data-p="">➕ Tạo nhân vật trống</button></div>
+      <div id="chars"></div></div>
+
+    <div class="sec"><h3>🏞️ Bối cảnh</h3>
+      <div class="chips" data-k="canh"><button data-en="Vietnamese university campus with green trees">Sân trường</button><button data-en="cozy dorm room">Phòng trọ / KTX</button><button data-en="modern coffee shop">Quán cà phê</button><button data-en="minimal white studio">Studio nền trơn</button><button data-en="home kitchen">Nhà bếp</button><button data-en="busy Vietnamese street">Đường phố</button><button data-en="Mekong river and fruit orchard">Sông nước miền Tây</button><button data-en="beach at sunset">Biển</button></div>
+      <input class="inp" id="canhTxt" placeholder="Hoặc tự mô tả bối cảnh…"></div>
+
+    <div class="sec"><h3>🎬 Hành động & lời thoại</h3>
+      <textarea id="hanhdong" placeholder="Nhân vật làm gì? Ví dụ: cầm ly trà sữa lên, lắc nhẹ, uống một ngụm rồi cười với camera"></textarea>
+      <textarea id="thoai" placeholder="Lời thoại tiếng Việt (để trống nếu không nói). Ví dụ: Trà sữa mới ra mà ngon xỉu luôn mọi người ơi!"></textarea>
+      <div class="chips one" data-k="giong" style="margin-top:8px"><button data-en="Northern Vietnamese (Hanoi) accent">Giọng Bắc</button><button data-en="Central Vietnamese accent">Giọng Trung</button><button class="on" data-en="Southern Vietnamese (Mekong) accent">Giọng Nam</button></div>
+      <div class="chips one" data-k="tone" style="margin-top:6px"><button class="on" data-en="cheerful, energetic tone">Vui tươi</button><button data-en="warm, gentle tone">Ấm áp</button><button data-en="calm, professional tone">Chuyên nghiệp</button><button data-en="fast, persuasive sales tone">Chốt sale nhanh</button></div></div>
+
+    <div class="sec"><h3>🎥 Góc máy & chuyển động</h3>
+      <div class="chips" data-k="cam"><button data-en="close-up shot">Cận cảnh</button><button data-en="medium shot">Trung cảnh</button><button data-en="wide establishing shot">Toàn cảnh</button><button data-en="slow push-in">Tiến chậm vào</button><button data-en="smooth 360-degree orbit around the subject">Xoay 360°</button><button data-en="handheld selfie camera, POV">Selfie / POV</button><button data-en="drone aerial shot">Flycam</button><button data-en="static locked-off camera">Máy đứng yên</button><button data-en="slow motion">Slow motion</button></div></div>
+
+    <div class="sec"><h3>✨ Ánh sáng & phong cách</h3>
+      <div class="chips" data-k="anh"><button data-en="soft natural daylight">Nắng tự nhiên</button><button data-en="golden hour sunset light">Hoàng hôn</button><button data-en="neon night lights">Đèn neon đêm</button><button data-en="bright clean studio lighting">Studio sáng</button></div>
+      <div class="chips" data-k="style" style="margin-top:6px"><button data-en="ultra realistic, cinematic, 4K">Chân thực, điện ảnh</button><button data-en="commercial advertisement style">Quảng cáo TVC</button><button data-en="3D Pixar-style animation">Hoạt hình 3D</button><button data-en="anime style">Anime</button><button data-en="vintage film look">Phim cổ điển</button><button data-en="authentic UGC TikTok style">Kiểu TikTok tự quay</button></div></div>
+
+    <div class="sec"><h3>📐 Khung hình & thời lượng</h3>
+      <div class="chips one" data-k="tile"><button class="on" data-en="vertical 9:16">9:16 TikTok/Reels</button><button data-en="horizontal 16:9">16:9 YouTube</button><button data-en="square 1:1">1:1</button></div>
+      <div class="chips one" data-k="giay" style="margin-top:6px"><button data-en="5 seconds">5 giây</button><button class="on" data-en="8 seconds">8 giây</button><button data-en="10 seconds">10 giây</button></div>
+      <div class="chips" data-k="cam2" style="margin-top:6px"><button class="on" data-en="no subtitles, no on-screen text">Không phụ đề</button><button data-en="no logo, no watermark">Không logo</button><button data-en="no background music">Không nhạc nền</button></div>
+      <input class="inp" id="them" placeholder="Yêu cầu khác của bạn…"></div>
+  </div>
+
+  <aside class="side"><div class="outbox">
+    <h3>📜 Prompt của bạn</h3>
+    <p class="small">Tự cập nhật khi bạn chọn. Bấm <b>AI tối ưu</b> để AI viết lại chuẩn cho model đã chọn.</p>
+    <pre id="out"></pre>
+    <div class="btns"><button class="btn" id="cp1">📋 Sao chép</button><button class="btn pri" id="opt">✨ AI tối ưu</button></div>
+    <div id="optBox" hidden><h3 style="margin-top:14px">🚀 Prompt AI tối ưu</h3><div id="optRes"></div>
+      <div class="btns" id="optActs" hidden><button class="btn pri" id="cp2">📋 Sao chép</button><button class="btn" id="opt2">🔁 Tối ưu lại</button></div></div>
+    <p class="small" id="quota"></p><p id="msg"></p>
+    <p class="small">Dán prompt vào: <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini (Veo 3)</a> · <a href="https://klingai.com" target="_blank" rel="noopener">Kling</a> · <a href="https://hailuoai.video" target="_blank" rel="noopener">Hailuo</a> · <a href="/congcu/thu-vien-prompt/">Thư viện Prompt</a></p>
+  </div></aside>
+</main>
+
+<section id="pVideo" class="soon" hidden><div class="card">
+  <b>🎞️</b><h2>Tạo video ngay trên web — sắp có</h2>
+  <p class="small">Phần này đang được chuẩn bị. Trong lúc chờ, bạn dùng tab <b>① Tạo prompt video</b> rồi dán prompt vào các công cụ bên dưới.</p>
+  <div class="links"><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini · Veo 3</a><a class="btn" href="https://klingai.com" target="_blank" rel="noopener">Kling AI</a><a class="btn" href="https://hailuoai.video" target="_blank" rel="noopener">Hailuo</a><a class="btn" href="https://app.runwayml.com" target="_blank" rel="noopener">Runway</a></div>
+</div></section>
+
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PRE = {
+    nu: { ten: 'Linh', gt: 'Nữ', tuoi: '20', ngoai: 'tóc đen dài thẳng, da sáng, gương mặt tươi tắn', ao: 'áo sơ mi trắng, chân váy xanh navy, đeo balo nhỏ', tinh: 'năng động, hay cười' },
+    nam: { ten: 'Minh', gt: 'Nam', tuoi: '21', ngoai: 'tóc ngắn gọn gàng, da ngăm nhẹ, đeo kính gọng đen', ao: 'áo polo xanh dương, quần kaki be', tinh: 'thân thiện, hài hước' },
+    me: { ten: 'Chị Hoa', gt: 'Nữ', tuoi: '30', ngoai: 'tóc búi gọn, gương mặt hiền hậu', ao: 'áo thun pastel, tạp dề', tinh: 'ấm áp, chu đáo' },
+    gv: { ten: 'Thầy Nam', gt: 'Nam', tuoi: '45', ngoai: 'tóc hơi bạc hai bên, đeo kính', ao: 'áo sơ mi xanh nhạt, quần tây', tinh: 'điềm đạm, nghiêm túc' },
+    meo: { ten: 'Mochi', gt: 'Mèo', tuoi: '', ngoai: 'mèo cam mũm mĩm, mắt to tròn, phong cách hoạt hình 3D', ao: 'đội mũ tốt nghiệp nhỏ', tinh: 'tinh nghịch, đáng yêu' },
+    sp: { ten: 'Sản phẩm', gt: 'Sản phẩm', tuoi: '', ngoai: 'giữ nguyên 100% hình dáng, màu sắc, logo của sản phẩm', ao: '', tinh: '' }
+  };
+  var chars = [];
+  function fieldsHTML(c, i) {
+    return '<div class="char" data-i="' + i + '"><button class="x" data-del title="Xoá nhân vật">×</button><b>Nhân vật ' + (i + 1) + '</b>' +
+      '<div class="grid2"><input class="inp" data-f="ten" placeholder="Tên gọi" value="' + (c.ten || '') + '"><input class="inp" data-f="gt" placeholder="Giới tính / loại" value="' + (c.gt || '') + '"></div>' +
+      '<div class="grid2"><input class="inp" data-f="tuoi" placeholder="Tuổi" value="' + (c.tuoi || '') + '"><input class="inp" data-f="tinh" placeholder="Tính cách, biểu cảm" value="' + (c.tinh || '') + '"></div>' +
+      '<input class="inp" data-f="ngoai" placeholder="Ngoại hình: tóc, mặt, dáng người…" value="' + (c.ngoai || '') + '">' +
+      '<input class="inp" data-f="ao" placeholder="Trang phục, phụ kiện" value="' + (c.ao || '') + '"></div>';
+  }
+  function paintChars() { $('chars').innerHTML = chars.map(fieldsHTML).join(''); build(); }
+  $('preset').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (chars.length >= 3) { $('msg').className = 'err'; $('msg').textContent = 'Tối đa 3 nhân vật cho 1 video ngắn.'; return; } chars.push(Object.assign({}, PRE[b.dataset.p] || {})); paintChars(); };
+  $('chars').oninput = function (e) { var f = e.target.dataset.f; if (!f) return; chars[+e.target.closest('.char').dataset.i][f] = e.target.value; build(); };
+  $('chars').onclick = function (e) { if (e.target.closest('[data-del]')) { chars.splice(+e.target.closest('.char').dataset.i, 1); paintChars(); } };
+  document.querySelectorAll('.chips[data-k]').forEach(function (g) {
+    g.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
+      if (g.classList.contains('one')) g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b && !x.classList.contains('on') || (x === b && g.dataset.k === 'model')); });
+      else b.classList.toggle('on'); build(); };
+  });
+  function pick(k) { return [].map.call(document.querySelectorAll('.chips[data-k="' + k + '"] button.on'), function (b) { return b.dataset.en; }); }
+  function txt(id) { return $(id).value.trim(); }
+  function build() {
+    var L = [], model = pick('model')[0] || 'Veo 3';
+    var cam = pick('cam'), st = pick('anh').concat(pick('style'));
+    var head = [cam.join(', '), pick('muc')[0]].filter(Boolean).join(' — ');
+    if (head) L.push(head.charAt(0).toUpperCase() + head.slice(1) + '.');
+    if (pick('nguon')[0] && pick('nguon')[0] !== 'text-to-video') L.push(pick('nguon')[0].charAt(0).toUpperCase() + pick('nguon')[0].slice(1) + '.');
+    if (txt('y')) L.push('Idea: ' + txt('y'));
+    chars.forEach(function (c, i) { var d = [c.gt, c.tuoi ? c.tuoi + ' tuổi' : '', c.ngoai, c.ao ? 'mặc ' + c.ao : '', c.tinh].filter(Boolean).join(', '); if (d) L.push('Character ' + (i + 1) + (c.ten ? ' "' + c.ten + '"' : '') + ': ' + d + '. Keep this character consistent in every frame.'); });
+    var canh = pick('canh').concat(txt('canhTxt') ? [txt('canhTxt')] : []); if (canh.length) L.push('Setting: ' + canh.join(', ') + '.');
+    if (txt('hanhdong')) L.push('Action: ' + txt('hanhdong'));
+    if (txt('thoai')) L.push((model === 'Veo 3' ? 'Dialogue (spoken in Vietnamese, ' : 'Lip-sync dialogue (Vietnamese, ') + pick('giong').concat(pick('tone')).join(', ') + '): "' + txt('thoai') + '". Lip movements match the speech.');
+    if (st.length) L.push('Lighting & style: ' + st.join(', ') + '.');
+    L.push('Format: ' + pick('tile').concat(pick('giay')).join(', ') + '.');
+    var neg = pick('cam2'); if (txt('them')) neg.push(txt('them'));
+    if (neg.length) L.push('Notes: ' + neg.join(', ') + '.');
+    L.push('Negative: distorted faces, extra fingers, warped product, flickering, blurry, text artifacts.');
+    $('out').textContent = L.join('\n');
+  }
+  ['y', 'canhTxt', 'hanhdong', 'thoai', 'them'].forEach(function (id) { $(id).oninput = build; });
+  function copy(t, b) { var o = b.textContent; function ok() { b.textContent = '✅ Đã sao chép'; setTimeout(function () { b.textContent = o; }, 1300); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); }
+  $('cp1').onclick = function () { copy($('out').textContent, $('cp1')); };
+  $('cp2').onclick = function () { var t = ($('optTxt') || {}).innerText || ''; copy(t.split('\n---')[0].trim(), $('cp2')); };
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function api(path, body) { var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body) h['content-type'] = 'application/json';
+    return fetch('/api/ai/content/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; }); }
+  function quota() { api('han-muc/video-prompt').then(function (j) { $('quota').textContent = j.dang_nhap ? 'AI tối ưu: hôm nay còn ' + (j.toi_da - j.da_dung) + '/' + j.toi_da + ' lượt. Ghép prompt thường thì không giới hạn.' : 'Ghép prompt miễn phí, không cần đăng nhập. Đăng nhập tài khoản TGU để dùng AI tối ưu (' + j.toi_da + ' lượt/ngày).'; }).catch(function () {}); }
+  function optimize() {
+    if (!tok()) { if (window.CCTK) CCTK.login(); return; }
+    $('optBox').hidden = false; $('optActs').hidden = true; $('opt').disabled = true; $('msg').textContent = ''; $('optRes').innerHTML = '<div class="spin"></div><p class="small" style="text-align:center">AI đang tối ưu prompt…</p>';
+    api('video-prompt', { model: pick('model')[0], nhap: $('out').textContent }).then(function (j) {
+      $('optRes').innerHTML = '<pre id="optTxt"></pre>'; $('optTxt').textContent = j.text; $('optActs').hidden = false; quota();
+    }).catch(function (e) { $('optRes').innerHTML = ''; $('msg').className = 'err'; $('msg').textContent = e.message; }).then(function () { $('opt').disabled = false; });
+  }
+  $('opt').onclick = optimize; $('opt2').onclick = optimize;
+  $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('tabs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); $('pPrompt').hidden = b.dataset.t !== 'prompt'; $('pVideo').hidden = b.dataset.t !== 'video'; };
+  addEventListener('cc:login', quota); addEventListener('cc:logout', quota);
+  build(); setTimeout(quota, 500);
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
