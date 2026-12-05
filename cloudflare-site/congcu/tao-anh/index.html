@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo ảnh AI — Công cụ TGU</title>
+<meta name="description" content="Mô tả bằng chữ, AI vẽ ảnh cho bạn: poster, avatar, minh hoạ, ảnh chân thực.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0}
+.hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#f472b6,#f59e0b,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.wrapx{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.wrapx{grid-template-columns:1fr}}
+textarea{width:100%;min-height:150px;resize:vertical;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:12px;font:15px/1.55 system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.stage{aspect-ratio:1;border-radius:20px;background:var(--card2);display:grid;place-items:center;overflow:hidden;position:relative;border:1px solid var(--line)}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage .ph{color:var(--muted);text-align:center;padding:20px}.stage .ph b{display:block;font-size:44px;margin-bottom:6px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line2);border-top-color:#ec4899;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer;border:1px solid var(--line)}
+.err{color:var(--bad);font-weight:700}.small{font-size:12.5px;color:var(--muted)}
+.tabsx{max-width:1180px;margin:16px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tabsx button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800}
+.tabsx button.on{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;border-color:transparent}
+[hidden]{display:none!important}
+.pw{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}
+@media (max-width:960px){.pw{grid-template-columns:1fr}}
+.sec{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.sec h3{margin:0 0 4px;font-size:15.5px}.sec .hint{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.sec .chips button.on{border-color:#ec4899;background:linear-gradient(135deg,#ec489933,#f59e0b33);box-shadow:0 0 0 1.5px #ec4899 inset}
+.inp{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:10px 12px;font:14px/1.5 system-ui,sans-serif;margin-top:8px}
+.sec textarea{min-height:70px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.char{border:1px dashed #ec4899;border-radius:14px;padding:12px;margin-top:10px;position:relative}
+.char .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}.char b{font-size:13px}
+.side{position:sticky;top:14px}
+.outbox{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px}.outbox h3{margin:0 0 6px}
+.outbox pre{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font:13.5px/1.6 system-ui,sans-serif;max-height:320px;overflow:auto;margin:8px 0}
+.outbox .bb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i>🎨</i><span>Tạo ảnh AI<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero"><h1>Viết mô tả, <span>AI vẽ ảnh</span></h1><p>Gõ tiếng Việt thoải mái — web tự dịch cho AI hiểu. Cần đăng nhập tài khoản TGU.</p></section>
+<nav class="tabsx" id="tabs"><button data-t="prompt" class="on">① Tạo prompt ảnh</button><button data-t="gen">② Tạo ảnh</button></nav>
+<main id="pPrompt" class="pw">
+  <div>
+    <div class="sec"><h3>🤖 Model AI sẽ dùng</h3><p class="hint">Prompt được tối ưu riêng theo từng model. "TGU (FLUX)" là máy tạo ảnh ngay trên web này.</p>
+      <div class="chips one" data-k="model"><button class="on" data-en="FLUX">TGU (FLUX)</button><button data-en="Nano Banana (Gemini)">Nano Banana</button><button data-en="Midjourney">Midjourney</button><button data-en="ChatGPT image">ChatGPT</button><button data-en="Ideogram">Ideogram</button><button data-en="Stable Diffusion">Stable Diffusion</button></div></div>
+    <div class="sec"><h3>🎯 Bạn muốn tạo ảnh gì?</h3>
+      <div class="chips one" data-k="muc"><button data-en="event poster">Poster sự kiện</button><button data-en="profile avatar portrait">Avatar</button><button data-en="product advertising photo">Ảnh sản phẩm</button><button data-en="graduation / yearbook portrait">Ảnh kỷ yếu</button><button data-en="mascot logo">Logo, mascot</button><button data-en="illustration">Minh hoạ</button><button data-en="desktop / phone wallpaper">Hình nền</button><button data-en="sticker sheet">Sticker</button><button data-en="social media post thumbnail">Ảnh bìa, thumbnail</button></div>
+      <div class="chips one" data-k="nguon" style="margin-top:8px"><button class="on" data-en="text-to-image">✍️ Chữ ➔ Ảnh</button><button data-en="Use the uploaded reference image, keep the face / product 100% identical">🖼️ Có ảnh tham chiếu</button></div>
+      <textarea class="inp" id="y" placeholder="Mô tả ý tưởng bằng lời của bạn (không bắt buộc). Ví dụ: poster đêm nhạc chào tân sinh viên, tông tím hồng, sôi động…"></textarea></div>
+    <div class="sec"><h3>🧑 Nhân vật / chủ thể</h3><p class="hint">Tạo nhân vật để mô tả chi tiết ngoại hình.</p>
+      <div class="chips" id="preset"><button data-p="nu">👩‍🎓 Nữ sinh viên</button><button data-p="nam">👨‍🎓 Nam sinh viên</button><button data-p="gv">👨‍🏫 Giảng viên</button><button data-p="meo">🐱 Mèo hoạt hình</button><button data-p="sp">📦 Sản phẩm</button><button data-p="">➕ Tạo nhân vật trống</button></div>
+      <div id="chars"></div>
+      <textarea class="inp" id="hanhdong" placeholder="Tư thế, hành động: ví dụ đang cầm sách, cười tươi nhìn thẳng camera"></textarea></div>
+    <div class="sec"><h3>🏞️ Bối cảnh</h3>
+      <div class="chips" data-k="canh"><button data-en="Vietnamese university campus with green trees">Sân trường</button><button data-en="library">Thư viện</button><button data-en="modern coffee shop">Quán cà phê</button><button data-en="plain studio background">Nền studio</button><button data-en="city street at night">Phố đêm</button><button data-en="Mekong river and fruit orchard">Miền Tây</button><button data-en="beach">Biển</button><button data-en="outer space">Vũ trụ</button></div>
+      <input class="inp" id="canhTxt" placeholder="Hoặc tự mô tả bối cảnh…"></div>
+    <div class="sec"><h3>🎨 Phong cách</h3>
+      <div class="chips" data-k="style"><button data-en="photorealistic photo">Ảnh thật</button><button data-en="anime style">Anime</button><button data-en="Studio Ghibli inspired">Ghibli</button><button data-en="3D Pixar-style render">3D Pixar</button><button data-en="flat vector illustration">Vector phẳng</button><button data-en="watercolor painting">Màu nước</button><button data-en="cyberpunk">Cyberpunk</button><button data-en="minimalist">Tối giản</button><button data-en="kawaii chibi">Chibi</button></div></div>
+    <div class="sec"><h3>💡 Ánh sáng, màu & góc chụp</h3>
+      <div class="chips" data-k="anh"><button data-en="soft natural light">Nắng dịu</button><button data-en="golden hour">Hoàng hôn</button><button data-en="neon lights">Neon</button><button data-en="dramatic studio lighting">Studio</button></div>
+      <div class="chips" data-k="mau" style="margin-top:6px"><button data-en="pastel colors">Pastel</button><button data-en="vibrant colors">Rực rỡ</button><button data-en="purple and pink palette">Tím hồng</button><button data-en="blue and white palette">Xanh trắng</button><button data-en="black and white">Đen trắng</button></div>
+      <div class="chips" data-k="cam" style="margin-top:6px"><button data-en="close-up portrait">Cận mặt</button><button data-en="upper body shot">Nửa người</button><button data-en="full body shot">Toàn thân</button><button data-en="wide angle">Góc rộng</button><button data-en="top-down flat lay">Từ trên xuống</button><button data-en="shallow depth of field, bokeh">Xoá phông</button></div></div>
+    <div class="sec"><h3>📐 Tỉ lệ & yêu cầu thêm</h3>
+      <div class="chips one" data-k="tile"><button class="on" data-en="1:1">1:1 Vuông</button><button data-en="4:5">4:5 Facebook/IG</button><button data-en="9:16">9:16 Story</button><button data-en="16:9">16:9 Ngang</button><button data-en="3:4">3:4 Poster</button></div>
+      <input class="inp" id="chu" placeholder='Chữ cần có trong ảnh (để trống nếu không). Ví dụ: "ĐÊM NHẠC TÂN SINH VIÊN"'>
+      <input class="inp" id="them" placeholder="Yêu cầu khác của bạn…"></div>
+  </div>
+  <aside class="side"><div class="outbox">
+    <h3>📜 Prompt của bạn</h3>
+    <p class="small">Tự cập nhật khi bạn chọn. Bấm <b>AI tối ưu</b> để AI viết lại chuẩn cho model đã chọn.</p>
+    <pre id="out"></pre>
+    <div class="bb"><button class="btn" id="cp1">📋 Sao chép</button><button class="btn pri" id="opt">✨ AI tối ưu</button></div>
+    <div class="bb" style="grid-template-columns:1fr"><button class="btn" id="use1">🎨 Tạo ảnh với prompt này</button></div>
+    <div id="optBox" hidden><h3 style="margin-top:14px">🚀 Prompt AI tối ưu</h3><div id="optRes"></div>
+      <div class="bb" id="optActs" hidden><button class="btn pri" id="cp2">📋 Sao chép</button><button class="btn" id="use2">🎨 Tạo ảnh</button></div></div>
+    <p class="small" id="quota2"></p><p id="msg2"></p>
+    <p class="small">Dán prompt vào: <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> · <a href="https://www.midjourney.com" target="_blank" rel="noopener">Midjourney</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://ideogram.ai" target="_blank" rel="noopener">Ideogram</a> · <a href="/congcu/thu-vien-prompt/">Thư viện Prompt</a></p>
+  </div></aside>
+</main>
+<main class="wrapx" id="pGen" hidden>
+  <section class="card">
+    <h3>✏️ Mô tả bức ảnh</h3>
+    <textarea id="pr" maxlength="1500" placeholder="Ví dụ: một chú mèo cam đội mũ tốt nghiệp đứng trước cổng trường đại học, hoàng hôn, phong cách hoạt hình"></textarea>
+    <div class="chips" id="ideas"><button>Poster sự kiện âm nhạc sinh viên</button><button>Avatar cô gái tóc ngắn phong cách anime</button><button>Thư viện trường buổi tối, ánh đèn ấm</button><button>Logo câu lạc bộ bóng đá hình con rồng</button></div>
+    <div class="lbl">Phong cách</div>
+    <div class="seg" id="style"><button data-v="" class="on">Tự do</button><button data-v="thuc">Ảnh thật</button><button data-v="anime">Anime</button><button data-v="3d">3D</button><button data-v="tranh">Tranh vẽ</button><button data-v="logo">Logo</button></div>
+    <div class="lbl">Chất lượng</div>
+    <div class="seg" id="q"><button data-v="4">Nhanh</button><button data-v="6" class="on">Cân bằng</button><button data-v="8">Chi tiết</button></div>
+    <div class="btns" style="margin-top:14px;grid-template-columns:1fr"><button class="btn pri" id="go">✨ Tạo ảnh</button></div>
+    <p class="small" id="quota"></p><p id="msg"></p>
+  </section>
+  <section>
+    <div class="stage" id="stage"><div class="ph"><b>🖼️</b>Ảnh của bạn sẽ hiện ở đây</div></div>
+    <div class="btns" style="margin-top:10px" id="acts" hidden><a class="btn" id="dl" download="tgu-anh-ai.jpg">⬇ Tải ảnh</a><button class="btn" id="again">🔁 Tạo lại</button></div>
+    <p class="small" id="en"></p>
+    <div class="card" style="margin-top:12px"><h3>🗂️ Ảnh vừa tạo (lưu trên máy bạn)</h3><div class="gal" id="gal"><p class="small">Chưa có ảnh nào.</p></div></div>
+  </section>
+</main>
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, style = '', steps = 6, GK = 'tgu-anh-ai';
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function api(path, body) {
+    var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body) h['content-type'] = 'application/json';
+    return fetch('/api/ai/anh/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi (HTTP ' + r.status + ')' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; });
+  }
+  function seg(id, set) { $(id).onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); set(b.dataset.v); }; }
+  seg('style', function (v) { style = v; }); seg('q', function (v) { steps = +v; });
+  $('ideas').onclick = function (e) { var b = e.target.closest('button'); if (b) $('pr').value = b.textContent; };
+  function quota() { api('han-muc').then(function (j) { $('quota').textContent = j.dang_nhap ? 'Hôm nay còn ' + (j.toi_da - j.da_dung) + '/' + j.toi_da + ' lượt tạo ảnh.' : 'Đăng nhập tài khoản TGU để tạo ảnh (miễn phí ' + j.toi_da + ' ảnh/ngày).'; }).catch(function () {}); }
+  function gal() { var g = []; try { g = JSON.parse(localStorage.getItem(GK) || '[]'); } catch (e) {} return g; }
+  function paintGal() { var g = gal(); $('gal').innerHTML = g.length ? g.map(function (x, i) { return '<img src="' + x.i + '" alt="" data-i="' + i + '" title="' + x.p.replace(/"/g, '&quot;') + '">'; }).join('') : '<p class="small">Chưa có ảnh nào.</p>'; }
+  function showImg(src) { $('stage').innerHTML = '<img src="' + src + '" alt="Ảnh AI">'; $('dl').href = src; $('acts').hidden = false; }
+  $('gal').onclick = function (e) { var im = e.target.closest('img'); if (im) showImg(im.src); };
+  function make() {
+    if (!tok()) { if (window.CCTK) CCTK.login(); return; }
+    var p = $('pr').value.trim(); if (p.length < 3) { $('msg').className = 'err'; $('msg').textContent = 'Mô tả bức ảnh bạn muốn tạo nhé.'; return; }
+    $('go').disabled = true; $('msg').textContent = ''; $('stage').innerHTML = '<div class="ph"><div class="spin" style="margin:0 auto 10px"></div>AI đang vẽ… (khoảng 5–15 giây)</div>';
+    api('tao', { prompt: p, style: style, steps: steps }).then(function (j) {
+      showImg(j.image); $('en').textContent = j.en !== p ? 'AI hiểu là: “' + j.en + '”' : '';
+      // lưu bản thu nhỏ vào máy để xem lại
+      var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(im, 0, 0, 512, 512);
+        var g = gal(); g.unshift({ i: c.toDataURL('image/jpeg', .8), p: p }); try { localStorage.setItem(GK, JSON.stringify(g.slice(0, 12))); } catch (e) { localStorage.setItem(GK, JSON.stringify(g.slice(0, 4))); } paintGal(); }; im.src = j.image;
+      quota();
+    }).catch(function (e) { $('stage').innerHTML = '<div class="ph"><b>😵</b>Chưa tạo được ảnh</div>'; $('msg').className = 'err'; $('msg').textContent = e.message; })
+      .then(function () { $('go').disabled = false; });
+  }
+  $('go').onclick = make; $('again').onclick = make;
+  addEventListener('cc:login', quota); addEventListener('cc:logout', quota);
+  paintGal(); setTimeout(quota, 500);
+  var qp = new URLSearchParams(location.search).get('p'); if (qp) $('pr').value = qp.slice(0, 1500);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PRE = { nu: { ten: 'Linh', gt: 'nữ sinh viên Việt Nam', tuoi: '20', ngoai: 'tóc đen dài thẳng, da sáng, gương mặt tươi tắn', ao: 'áo sơ mi trắng' },
+    nam: { ten: 'Minh', gt: 'nam sinh viên Việt Nam', tuoi: '21', ngoai: 'tóc ngắn gọn gàng, đeo kính gọng đen', ao: 'áo polo xanh dương' },
+    gv: { ten: 'Thầy Nam', gt: 'giảng viên nam', tuoi: '45', ngoai: 'tóc hơi bạc, đeo kính, điềm đạm', ao: 'áo sơ mi xanh nhạt' },
+    meo: { ten: 'Mochi', gt: 'mèo hoạt hình', tuoi: '', ngoai: 'mèo cam mũm mĩm, mắt to tròn', ao: 'đội mũ tốt nghiệp nhỏ' },
+    sp: { ten: 'Sản phẩm', gt: 'sản phẩm', tuoi: '', ngoai: 'mô tả hình dáng, màu sắc sản phẩm', ao: '' } };
+  var chars = [];
+  function fh(c, i) { function v(k) { return String(c[k] || '').replace(/"/g, '&quot;'); }
+    return '<div class="char" data-i="' + i + '"><button class="x" data-del title="Xoá">×</button><b>Nhân vật ' + (i + 1) + '</b>' +
+      '<div class="grid2"><input class="inp" data-f="ten" placeholder="Tên gọi" value="' + v('ten') + '"><input class="inp" data-f="gt" placeholder="Là ai / loại gì" value="' + v('gt') + '"></div>' +
+      '<div class="grid2"><input class="inp" data-f="tuoi" placeholder="Tuổi" value="' + v('tuoi') + '"><input class="inp" data-f="ao" placeholder="Trang phục, phụ kiện" value="' + v('ao') + '"></div>' +
+      '<input class="inp" data-f="ngoai" placeholder="Ngoại hình: tóc, mặt, dáng người…" value="' + v('ngoai') + '"></div>'; }
+  function paint() { $('chars').innerHTML = chars.map(fh).join(''); build(); }
+  $('preset').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (chars.length >= 3) return; chars.push(Object.assign({}, PRE[b.dataset.p] || {})); paint(); };
+  $('chars').oninput = function (e) { var f = e.target.dataset.f; if (f) { chars[+e.target.closest('.char').dataset.i][f] = e.target.value; build(); } };
+  $('chars').onclick = function (e) { if (e.target.closest('[data-del]')) { chars.splice(+e.target.closest('.char').dataset.i, 1); paint(); } };
+  document.querySelectorAll('#pPrompt .chips[data-k]').forEach(function (g) {
+    g.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
+      if (g.classList.contains('one')) { var was = b.classList.contains('on'); g.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); if (!was || g.dataset.k === 'model' || g.dataset.k === 'tile' || g.dataset.k === 'nguon') b.classList.add('on'); }
+      else b.classList.toggle('on'); build(); };
+  });
+  function pick(k) { return [].map.call(document.querySelectorAll('#pPrompt .chips[data-k="' + k + '"] button.on'), function (b) { return b.dataset.en; }); }
+  function t(id) { return $(id).value.trim(); }
+  function build() {
+    var L = [], model = pick('model')[0];
+    if (pick('muc')[0]) L.push('Type: ' + pick('muc')[0] + '.');
+    if (pick('nguon')[0] !== 'text-to-image') L.push(pick('nguon')[0] + '.');
+    if (t('y')) L.push('Idea: ' + t('y'));
+    chars.forEach(function (c, i) { var d = [c.gt, c.tuoi ? c.tuoi + ' tuổi' : '', c.ngoai, c.ao ? 'mặc ' + c.ao : ''].filter(Boolean).join(', '); if (d) L.push('Subject ' + (i + 1) + (c.ten ? ' "' + c.ten + '"' : '') + ': ' + d + '.'); });
+    if (t('hanhdong')) L.push('Pose / action: ' + t('hanhdong'));
+    var canh = pick('canh').concat(t('canhTxt') ? [t('canhTxt')] : []); if (canh.length) L.push('Setting: ' + canh.join(', ') + '.');
+    var st = pick('style').concat(pick('anh'), pick('mau'), pick('cam')); if (st.length) L.push('Style: ' + st.join(', ') + ', highly detailed, high quality.');
+    if (t('chu')) L.push('Text in the image: "' + t('chu').replace(/^"|"$/g, '') + '".');
+    if (t('them')) L.push('Notes: ' + t('them'));
+    L.push(model === 'Midjourney' ? '--ar ' + pick('tile')[0] + ' --v 7' : 'Aspect ratio ' + pick('tile')[0] + '.');
+    L.push('Negative: blurry, distorted face, extra fingers, watermark, low quality.');
+    $('out').textContent = L.join('\n');
+  }
+  ['y', 'canhTxt', 'hanhdong', 'chu', 'them'].forEach(function (id) { $(id).oninput = build; });
+  function copy(s, b) { var o = b.textContent; if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { b.textContent = '✅ Đã sao chép'; setTimeout(function () { b.textContent = o; }, 1300); }); }
+  function optText() { return (($('optTxt') || {}).innerText || '').split('\n---')[0].trim(); }
+  $('cp1').onclick = function () { copy($('out').textContent, $('cp1')); };
+  $('cp2').onclick = function () { copy(optText(), $('cp2')); };
+  function tab(n) { $('tabs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.t === n); }); $('pPrompt').hidden = n !== 'prompt'; $('pGen').hidden = n !== 'gen'; }
+  $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) tab(b.dataset.t); };
+  function use(s) { $('pr').value = s.replace(/\nNegative:.*$/s, '').replace(/\n--ar .*$/m, '').slice(0, 1500); tab('gen'); scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('use1').onclick = function () { use($('out').textContent); }; $('use2').onclick = function () { use(optText()); };
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function api(path, body) { var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body) h['content-type'] = 'application/json';
+    return fetch('/api/ai/content/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; }); }
+  function q2() { api('han-muc/anh-prompt').then(function (j) { $('quota2').textContent = j.dang_nhap ? 'AI tối ưu: hôm nay còn ' + (j.toi_da - j.da_dung) + '/' + j.toi_da + ' lượt tối ưu prompt.' : 'Ghép prompt miễn phí. Đăng nhập tài khoản TGU để dùng AI tối ưu.'; }).catch(function () {}); }
+  $('opt').onclick = function () {
+    if (!tok()) { if (window.CCTK) CCTK.login(); return; }
+    $('optBox').hidden = false; $('optActs').hidden = true; $('opt').disabled = true; $('msg2').textContent = ''; $('optRes').innerHTML = '<div class="spin" style="margin:10px auto"></div>';
+    api('anh-prompt', { model: pick('model')[0], nhap: $('out').textContent }).then(function (j) { $('optRes').innerHTML = '<pre id="optTxt"></pre>'; $('optTxt').textContent = j.text; $('optActs').hidden = false; q2(); })
+      .catch(function (e) { $('optRes').innerHTML = ''; $('msg2').className = 'err'; $('msg2').textContent = e.message; }).then(function () { $('opt').disabled = false; });
+  };
+  addEventListener('cc:login', q2); addEventListener('cc:logout', q2);
+  if (new URLSearchParams(location.search).get('p')) tab('gen');
+  build(); setTimeout(q2, 600);
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
