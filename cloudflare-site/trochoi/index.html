@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trò chơi — TGU Confessions</title>
+<meta name="description" content="Góc trò chơi của TGU: cờ vua và cờ tướng 2D, chơi với máy hoặc 2 người, miễn phí ngay trên web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:34px 16px 8px;text-align:center}
+.hero h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(120deg,#ef4444,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:8px auto 0;max-width:560px;color:var(--muted)}
+.grid{max-width:1180px;margin:0 auto;padding:22px 16px 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+a.gc:hover{transform:translateY(-4px);border-color:var(--c1)}
+.gc .art{height:160px;display:grid;place-items:center;font-size:84px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.3)}
+.gc .art.cn{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-weight:900}
+.gc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gc h2{margin:0;font-size:19px}.gc p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.gc .go{margin-top:10px;text-align:center;font-weight:800;padding:10px;border-radius:12px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2))}
+.gc.soon{opacity:.7}.gc.soon .art{filter:grayscale(.6)}
+.gc.soon .go{background:var(--card2);color:var(--muted)}
+.resume{font-size:12.5px;font-weight:800;color:var(--ok)}
+.bxh{max-width:1180px;margin:0 auto;padding:0 16px 60px;scroll-margin-top:70px}
+.bxh-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.bxh-h h2{margin:0;font-size:26px}.bxh-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.bxh-f{display:flex;flex-wrap:wrap;gap:8px}.bxh-f .seg{min-width:220px}
+.bxh-box{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:860px){.bxh-box{grid-template-columns:1fr}}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.rw{display:grid;grid-template-columns:52px minmax(0,1fr) 64px 150px;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.rw:first-child{border-top:0}.rw.hd{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.rw .no{font-weight:900;font-size:17px;text-align:center}.rw .nm{display:flex;align-items:center;gap:10px;min-width:0;font-weight:700}
+.rw .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;background-size:cover;background-position:center}
+.rw .pt{font-weight:900;text-align:right}.rw .wdl{font-size:12.5px;color:var(--muted);text-align:right}
+.rw.pv{grid-template-columns:52px minmax(0,1fr) 150px 120px}.rw .bar{display:flex;height:6px;border-radius:9px;overflow:hidden;background:var(--card2);margin-top:4px}.rw .bar i{display:block}.rw .rt{text-align:right;font-size:12.5px;color:var(--muted)}.rw .rt b{color:var(--ink);font-size:15px}
+@media (max-width:520px){.rw.pv{grid-template-columns:40px minmax(0,1fr) 110px}.rw.pv .wdl{display:none}}
+.rw.me{background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.rw.top1 .no{font-size:22px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted)}
+.side .card+.card{margin-top:12px}.side ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}.side li{margin:4px 0}.side b{color:var(--ink)}
+.mine{display:flex;align-items:center;gap:12px}.mine .big2{font-size:30px;font-weight:900;min-width:64px;text-align:center}.mine small{display:block;color:var(--muted)}
+@media (max-width:520px){.rw{grid-template-columns:40px minmax(0,1fr) 58px}.rw .wdl{display:none}}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/trochoi/"><i>🎮</i><span>Trò chơi<small>TGU CONFESSIONS</small></span></a>
+  <a class="back" href="/" target="_top">← Trang chủ</a>
+</div></header>
+<section class="hero">
+  <h1>Góc <span>Trò chơi</span> TGU</h1>
+  <p>Giải trí nhẹ nhàng giữa giờ học: chơi với máy 3 mức độ hoặc rủ bạn bè chơi 2 người trên cùng một máy. Miễn phí, không cần đăng nhập.</p>
+</section>
+<main class="grid">
+  <a class="gc" href="/trochoi/covua/" style="--c1:#6366f1;--c2:#0ea5e9">
+    <div class="art">♞</div>
+    <div class="bd"><h2>Cờ vua</h2><p>Đủ luật quốc tế: nhập thành, bắt tốt qua đường, phong cấp, chiếu hết, hoà cờ.</p>
+      <div class="tags"><span>🤖 Với máy</span><span>👥 2 người</span><span>💡 Gợi ý</span></div>
+      <span class="resume" id="rCovua" hidden>● Có ván đang chơi dở</span>
+      <span class="go">Chơi ngay →</span></div>
+  </a>
+  <a class="gc" href="/trochoi/cotuong/" style="--c1:#dc2626;--c2:#f59e0b">
+    <div class="art cn">帥</div>
+    <div class="bd"><h2>Cờ tướng</h2><p>Đủ luật cờ tướng: cản mã, cản tượng, pháo cách ngòi, lộ mặt tướng, ký hiệu nước đi kiểu Việt.</p>
+      <div class="tags"><span>🤖 Với máy</span><span>👥 2 người</span><span>💡 Gợi ý</span></div>
+      <span class="resume" id="rCotuong" hidden>● Có ván đang chơi dở</span>
+      <span class="go">Chơi ngay →</span></div>
+  </a>
+  <div class="gc soon" style="--c1:#10b981;--c2:#84cc16">
+    <div class="art">🧩</div>
+    <div class="bd"><h2>Sắp có thêm</h2><p>Cờ caro, cờ cá ngựa, đố vui… sẽ được thêm dần. Bạn muốn trò nào? Nhắn cho ban quản trị nhé!</p>
+      <span class="go">Đang phát triển</span></div>
+  </div>
+</main>
+<section class="bxh" id="bxh">
+  <div class="bxh-h"><div><h2>🏆 Bảng xếp hạng</h2><p>Chỉ tài khoản TGU đã đăng nhập mới có tên trên bảng. Khách vẫn chơi được bình thường.</p></div>
+    <div class="bxh-f"><div class="seg" id="fKind"><button data-v="ai" class="on">🤖 Với máy</button><button data-v="pv">🌐 Online</button></div><div class="seg" id="fGame"><button data-v="all" class="on">Tổng</button><button data-v="covua">Cờ vua</button><button data-v="cotuong">Cờ tướng</button></div>
+      <div class="seg" id="fKy"><button data-v="all" class="on">Mọi lúc</button><button data-v="thang">Tháng này</button><button data-v="tuan">7 ngày</button></div></div></div>
+  <div class="bxh-box">
+    <div class="tbl" id="tbl"><div class="empty">Đang tải…</div></div>
+    <div class="side">
+      <div class="card" id="mine"></div>
+      <div class="card"><h3>📐 Cách tính điểm</h3><ul>
+        <li><b>Với máy:</b> chỉ tính ván chơi với máy khi đã đăng nhập.</li>
+        <li>Thắng: Dễ <b>+1</b> · Vừa <b>+3</b> · Khó <b>+6</b>.</li>
+        <li>Hoà: Vừa <b>+1</b> · Khó <b>+2</b>.</li>
+        <li>Dùng <b>Gợi ý</b> hoặc <b>Đi lại</b> thì ván đó không tính điểm.</li>
+        <li>Máy chủ đánh lại toàn bộ ván để kiểm tra trước khi cộng điểm.</li>
+        <li><b>Online:</b> xếp theo <b>tỷ lệ thắng</b>, bằng nhau thì xét tỷ lệ hoà, rồi số ván. Cần ít nhất <b>3 ván</b> để có tên.</li>
+        <li>Ván online bỏ dở sẽ bị xử thua khi hết giờ.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  function has(k) { try { var s = JSON.parse(localStorage.getItem(k) || 'null'); return s && s.moves && s.moves.length; } catch (e) { return false; } }
+  if (has('tgu-covua')) document.getElementById('rCovua').hidden = false;
+  if (has('tgu-cotuong')) document.getElementById('rCotuong').hidden = false;
+
+  var kind = 'ai', game = 'all', ky = 'all', $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function av(x) {
+    var a = x.avatar || '', bg = /^(data:image\/|https:\/\/)/.test(a) ? 'background-image:url(&quot;' + esc(a) + '&quot;)' : 'background:' + esc(x.mau || '#8b5cf6');
+    var t = /^(data:image\/|https:\/\/)/.test(a) ? '' : (a ? esc(a) : esc((x.ten || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase()));
+    return '<span class="av" style="' + bg + '">' + t + '</span>';
+  }
+  function load() {
+    var h = {}; if (tok()) h.authorization = 'Bearer ' + tok();
+    $('tbl').innerHTML = '<div class="empty">Đang tải…</div>';
+    fetch('/api/trochoi/' + (kind === 'pv' ? 'bxhpv' : 'bxh') + '?game=' + game + '&ky=' + ky, { headers: h }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      if (kind === 'pv') return paintPv(j);
+      var medal = ['🥇', '🥈', '🥉'], rows = '<div class="rw hd"><span>Hạng</span><span>Người chơi</span><span style="text-align:right">Điểm</span><span class="wdl">Thắng · Hoà · Thua</span></div>';
+      j.top.forEach(function (x) {
+        rows += '<div class="rw' + (x.toi ? ' me' : '') + (x.hang === 1 ? ' top1' : '') + '"><span class="no">' + (medal[x.hang - 1] || x.hang) + '</span><span class="nm">' + av(x) + '<span>' + esc(x.ten) + (x.toi ? ' (bạn)' : '') + '</span></span><span class="pt">' + x.diem + '</span><span class="wdl">' + x.thang + ' · ' + x.hoa + ' · ' + x.thua + '</span></div>';
+      });
+      $('tbl').innerHTML = j.top.length ? rows : '<div class="empty">Chưa có ai trên bảng xếp hạng.<br>Đăng nhập và thắng máy để là người đầu tiên! 🏁</div>';
+      var m = j.toi;
+      $('mine').innerHTML = !tok() ? '<h3>👤 Thành tích của bạn</h3><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Bạn đang xem với tư cách khách. Đăng nhập để kết quả các ván thắng máy được ghi lên bảng.</p><button class="btn pri" style="width:100%" type="button" id="bLogin">Đăng nhập / Đăng ký</button>'
+        : '<h3>👤 Thành tích của bạn</h3><div class="mine"><span class="big2">' + (m && m.hang ? '#' + m.hang : '—') + '</span><span><b>' + (m ? m.diem : 0) + ' điểm</b><small>' + (m ? m.thang + ' thắng · ' + m.hoa + ' hoà · ' + m.thua + ' thua' : '') + '</small>' + (m && !m.hang ? '<small>Thắng máy để có hạng</small>' : '') + '</span></div>';
+    }).catch(function (e) { $('tbl').innerHTML = '<div class="empty">Không tải được bảng xếp hạng. ' + esc(e.message || '') + '</div>'; });
+  }
+  function paintPv(j) {
+    var medal = ['🥇', '🥈', '🥉'], rows = '<div class="rw pv hd"><span>Hạng</span><span>Người chơi</span><span style="text-align:right">Tỷ lệ thắng · hoà · thua</span><span class="wdl">Thắng · Hoà · Thua</span></div>';
+    j.top.forEach(function (x) {
+      rows += '<div class="rw pv' + (x.toi ? ' me' : '') + (x.hang === 1 ? ' top1' : '') + '"><span class="no">' + (medal[x.hang - 1] || x.hang) + '</span><span class="nm">' + av(x) + '<span>' + esc(x.ten) + (x.toi ? ' (bạn)' : '') + '</span></span>' +
+        '<span class="rt"><b>' + x.tl_thang + '%</b> · ' + x.tl_hoa + '% · ' + x.tl_thua + '%<span class="bar"><i style="width:' + x.tl_thang + '%;background:var(--ok)"></i><i style="width:' + x.tl_hoa + '%;background:var(--warn)"></i><i style="width:' + x.tl_thua + '%;background:var(--bad)"></i></span></span>' +
+        '<span class="wdl">' + x.thang + ' · ' + x.hoa + ' · ' + x.thua + ' (' + x.van + ' ván)</span></div>';
+    });
+    $('tbl').innerHTML = j.top.length ? rows : '<div class="empty">Chưa ai đủ ' + j.min + ' ván online.<br>Vào Cờ vua / Cờ tướng → chọn <b>🌐 Online</b> để đấu với người khác!</div>';
+    var m = j.toi;
+    $('mine').innerHTML = !tok() ? '<h3>👤 Thành tích online</h3><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Cần đăng nhập để đấu với người khác và có tên trên bảng.</p><button class="btn pri" style="width:100%" type="button" id="bLogin">Đăng nhập / Đăng ký</button>'
+      : '<h3>👤 Thành tích online</h3><div class="mine"><span class="big2">' + (m && m.hang ? '#' + m.hang : '—') + '</span><span><b>' + (m ? m.tl_thang : 0) + '% thắng</b><small>' + (m ? m.thang + ' thắng · ' + m.hoa + ' hoà · ' + m.thua + ' thua (' + m.van + ' ván)' : '') + '</small>' + (m && m.can ? '<small>Đấu thêm ' + m.can + ' ván để có hạng</small>' : '') + '</span></div>';
+  }
+  function seg(id, set) { $(id).onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b) return; $(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); set(b.dataset.v); load(); }; }
+  seg('fKind', function (v) { kind = v; }); seg('fGame', function (v) { game = v; }); seg('fKy', function (v) { ky = v; });
+  document.addEventListener('click', function (e) { if (e.target.id === 'bLogin' && window.CCTK) CCTK.login(); });
+  addEventListener('cc:login', load); addEventListener('cc:logout', load);
+  load();
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
