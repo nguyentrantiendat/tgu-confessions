@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư viện Prompt AI — Công cụ TGU</title>
+<meta name="description" content="Kho prompt AI miễn phí cho sinh viên: học tập, việc làm, mạng xã hội, tạo ảnh, tạo video. Sao chép 1 chạm.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0;text-align:center}
+.hero small{display:inline-block;font-weight:800;letter-spacing:.12em;font-size:11.5px;color:#a78bfa;margin-bottom:6px}
+.hero h1{margin:0;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#8b5cf6,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:8px auto 0;color:var(--muted);max-width:640px}
+.bar{max-width:1180px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar .seg{margin:0}
+.bar input,.bar select{border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:10px 12px;font:14px system-ui,sans-serif}
+.bar input{flex:1 1 220px}
+.grid{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;gap:8px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px;cursor:pointer;transition:transform .15s,border-color .15s}
+.pc:hover{transform:translateY(-2px);border-color:#a78bfa}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tg{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.tg.t-van-ban{background:#0ea5e922;color:#38bdf8}.tg.t-hinh-anh{background:#ec489922;color:#f472b6}.tg.t-video{background:#8b5cf622;color:#a78bfa}
+.cnt{margin-left:auto;font-size:12px;color:var(--muted)}
+.pc h3{margin:0;font-size:16px}
+.pc .pv{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.pc .ft{display:flex;gap:8px;margin-top:auto}
+.pc .ft .btn{flex:1;padding:8px 10px;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.pov{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:16px}.pov.open{display:grid}
+.pdlg{max-width:680px;width:100%;max-height:88vh;overflow:auto;border-radius:20px;background:#fff;color:#1f1633;border:1px solid var(--line);padding:18px;box-shadow:0 20px 60px #0006}html.dark .pdlg,[data-mode=dark] .pdlg{background:#1b1530;color:#eee}
+.pdlg h2{margin:8px 0}
+.pdlg pre{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;font:14px/1.6 system-ui,sans-serif;margin:10px 0}
+.pdlg mark{background:#f59e0b33;color:inherit;border-radius:4px;padding:0 2px}
+.pdlg .btns{display:flex;flex-wrap:wrap;gap:8px}
+.pdlg .btns .btn{flex:1 1 140px}
+.note{font-size:12.5px;color:var(--muted)}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i>💡</i><span>Thư viện Prompt<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero">
+  <small>KHO PROMPT AI MIỄN PHÍ</small>
+  <h1>Thư viện <span>Prompt AI</span></h1>
+  <p>Prompt mẫu cho ChatGPT, Gemini, Claude, FLUX, Nano Banana, Veo, Kling… Bấm để xem, sao chép 1 chạm rồi thay phần trong [NGOẶC VUÔNG] bằng thông tin của bạn.</p>
+</section>
+<div class="bar">
+  <div class="seg" id="loai"><button data-v="" class="on">Tất cả</button><button data-v="van-ban">Văn bản</button><button data-v="hinh-anh">Hình ảnh</button><button data-v="video">Video AI</button></div>
+  <select id="cm" aria-label="Chuyên mục"><option value="">📂 Tất cả chuyên mục</option></select>
+  <input id="q" type="search" placeholder="🔍 Tìm prompt…" aria-label="Tìm prompt">
+</div>
+<main class="grid" id="grid"><p class="empty">Đang tải…</p></main>
+
+<div class="pov" id="ov"><div class="pdlg" role="dialog" aria-modal="true">
+  <div class="tags" id="dTags"></div>
+  <h2 id="dTen"></h2>
+  <pre id="dP"></pre>
+  <div class="btns">
+    <button class="btn pri" id="dCopy">📋 Sao chép prompt</button>
+    <a class="btn" id="dUse" hidden>🎨 Dùng ngay với Tạo ảnh AI</a>
+    <button class="btn" id="dClose">Đóng</button>
+  </div>
+  <p class="note">Phần <mark>[NGOẶC VUÔNG]</mark> là chỗ bạn cần thay. Prompt ảnh/video bằng tiếng Anh thường cho kết quả ổn định hơn.</p>
+</div></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DATA = [], loai = '', LOAI = { 'van-ban': 'VĂN BẢN', 'hinh-anh': 'HÌNH ẢNH', 'video': 'VIDEO' }, CK = 'tgu-prompt-copy', cur = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function counts() { try { return JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) { return {}; } }
+  function tags(x) { var n = counts()[x.id] || 0; return '<span class="tg t-' + x.loai + '">' + LOAI[x.loai] + '</span><span class="tg">' + esc(x.ai) + '</span><span class="tg">' + esc(x.cm) + '</span><span class="cnt" title="Số lần bạn đã sao chép">📋 ' + n + '</span>'; }
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
+  function paint() {
+    var q = norm($('q').value.trim()), cm = $('cm').value;
+    var L = DATA.filter(function (x) { return (!loai || x.loai === loai) && (!cm || x.cm === cm) && (!q || norm(x.ten + ' ' + x.p + ' ' + x.ai + ' ' + x.cm).indexOf(q) >= 0); });
+    $('grid').innerHTML = L.length ? L.map(function (x) {
+      return '<article class="pc" data-id="' + x.id + '"><div class="tags">' + tags(x) + '</div><h3>' + esc(x.ten) + '</h3><p class="pv">' + esc(x.p) + '</p>' +
+        '<div class="ft"><button class="btn pri" data-copy>📋 Sao chép</button><button class="btn" data-open>Chi tiết ➔</button></div></article>';
+    }).join('') : '<p class="empty">Không tìm thấy prompt phù hợp.</p>';
+  }
+  function copy(x, btn) {
+    function ok() { var c = counts(); c[x.id] = (c[x.id] || 0) + 1; localStorage.setItem(CK, JSON.stringify(c)); var t = btn.textContent; btn.textContent = '✅ Đã sao chép'; setTimeout(function () { btn.textContent = t; paint(); if (cur) $('dTags').innerHTML = tags(cur); }, 1200); }
+    function fb() { var a = document.createElement('textarea'); a.value = x.p; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); }
+    if (navigator.clipboard) navigator.clipboard.writeText(x.p).then(ok, fb); else fb();
+  }
+  function open(x) {
+    cur = x; $('dTags').innerHTML = tags(x); $('dTen').textContent = x.ten;
+    $('dP').innerHTML = esc(x.p).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; });
+    var u = x.loai === 'hinh-anh' && !/ảnh tôi gửi/.test(x.p); $('dUse').hidden = !u; if (u) $('dUse').href = '/congcu/tao-anh/?p=' + encodeURIComponent(x.p);
+    $('ov').classList.add('open');
+  }
+  function close() { cur = null; $('ov').classList.remove('open'); }
+  $('grid').onclick = function (e) {
+    var card = e.target.closest('.pc'); if (!card) return;
+    var x = DATA.filter(function (d) { return d.id === card.dataset.id; })[0];
+    if (e.target.closest('[data-copy]')) copy(x, e.target.closest('[data-copy]')); else open(x);
+  };
+  $('dCopy').onclick = function () { if (cur) copy(cur, $('dCopy')); };
+  $('dClose').onclick = close; $('ov').onclick = function (e) { if (e.target === $('ov')) close(); };
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  $('loai').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('loai').querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); }); loai = b.dataset.v; paint(); };
+  $('cm').onchange = paint; $('q').oninput = paint;
+  fetch('prompts.json').then(function (r) { return r.json(); }).then(function (d) {
+    DATA = d;
+    var cms = []; d.forEach(function (x) { if (cms.indexOf(x.cm) < 0) cms.push(x.cm); });
+    $('cm').innerHTML += cms.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    var n = { '': d.length }; d.forEach(function (x) { n[x.loai] = (n[x.loai] || 0) + 1; });
+    $('loai').querySelectorAll('button').forEach(function (b) { b.textContent += ' (' + (n[b.dataset.v] || 0) + ')'; });
+    paint();
+  }).catch(function () { $('grid').innerHTML = '<p class="empty">Không tải được thư viện, thử tải lại trang.</p>'; });
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
