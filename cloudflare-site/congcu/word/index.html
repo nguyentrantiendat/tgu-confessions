@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soạn thảo (WordCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>
+:root{--acc:#3b82f6;--acc2:#1d4ed8}
+body{grid-template-rows:auto auto 1fr auto}
+.ribbon{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;background:var(--panel2);border-bottom:1px solid var(--line);user-select:none}
+.ribbon .tb{padding:5px 8px;min-width:30px;justify-content:center}
+.ribbon select{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:4px 6px;font-size:12.5px}
+.ribbon label.clr{position:relative;display:inline-flex;align-items:center;gap:2px;padding:5px 8px;border-radius:9px;cursor:pointer}
+.ribbon label.clr:hover{background:var(--panel)}.ribbon label.clr input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer}
+.ribbon label.clr i{display:block;width:16px;height:4px;border-radius:2px;margin-top:14px;margin-left:-14px}
+.desk{overflow:auto;background:#2a2738;padding:28px 12px 60px}
+.paper{background:#fff;color:#111;width:794px;max-width:100%;min-height:1123px;margin:0 auto;padding:96px 90px;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:2px;outline:none;font:16px/1.5 "Times New Roman",Times,serif;color-scheme:light;caret-color:#1d4ed8}
+.paper:empty:before{content:'Bắt đầu soạn thảo tại đây…';color:#9ca3af}
+.paper h1{font-size:28px;margin:.6em 0 .3em}.paper h2{font-size:22px;margin:.6em 0 .3em}.paper h3{font-size:18px;margin:.6em 0 .3em}
+.paper p,.paper div{margin:0 0 .35em}.paper blockquote{margin:.4em 0 .4em 2em;padding-left:12px;border-left:3px solid #cbd5e1;color:#374151}
+.paper table{border-collapse:collapse;width:100%;margin:.5em 0}.paper td,.paper th{border:1px solid #9ca3af;padding:5px 8px;min-width:40px;vertical-align:top}
+.paper img{max-width:100%;height:auto}.paper a{color:#1d4ed8}
+.paper .pb{border:0;border-top:2px dashed #93c5fd;margin:18px 0;height:0;position:relative}
+.paper .pb:after{content:'Ngắt trang';position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:#fff;color:#60a5fa;font:11px system-ui;padding:0 6px}
+.paper hr{border:0;border-top:1px solid #9ca3af;margin:12px 0}
+.find{position:absolute;right:20px;top:8px;z-index:20;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px;display:grid;gap:6px;width:270px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.wrap{position:relative;min-height:0;display:grid}
+@media (max-width:820px){.paper{padding:40px 22px;min-height:70vh}}
+@media print{
+  @page{size:A4;margin:18mm}
+  .top,.ribbon,.bot,.find,#toast{display:none!important}
+  .mid.print,.wrap,.desk{display:block!important;overflow:visible!important;background:#fff!important;padding:0!important;height:auto!important}
+  .paper{box-shadow:none;padding:0;width:auto;min-height:0}
+  .paper .pb{border:0;break-after:page;margin:0}.paper .pb:after{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>📝</i>WordCraft</span>
+  <button class="tb" id="bNew" title="Văn bản mới">📄 <span class="t">Mới</span></button>
+  <button class="tb" id="bOpen" title="Mở DOCX / HTML / TXT (Ctrl+O)">📂 <span class="t">Mở</span></button>
+  <button class="tb pri" id="bDocx" title="Lưu file Word (Ctrl+S)">💾 <span class="t">Lưu DOCX</span></button>
+  <button class="tb" id="bPdf" title="In / Xuất PDF (Ctrl+P)">🖨️ <span class="t">PDF</span></button>
+  <button class="tb" id="bHtml" title="Lưu HTML">🌐 <span class="t">HTML</span></button>
+  <button class="tb" id="bTxt" title="Lưu văn bản thuần">🔤 <span class="t">TXT</span></button>
+  <button class="tb" id="bFind" title="Tìm & thay thế (Ctrl+F)">🔎 <span class="t">Tìm</span></button>
+  <input class="fld" id="title" style="margin-left:auto;max-width:220px" value="Văn bản" title="Tên file">
+</header>
+<div class="ribbon" id="rb">
+  <button class="tb" data-c="undo" title="Hoàn tác (Ctrl+Z)">↶</button>
+  <button class="tb" data-c="redo" title="Làm lại (Ctrl+Y)">↷</button>
+  <span class="sep"></span>
+  <select id="sStyle" title="Kiểu đoạn"><option value="p">Đoạn thường</option><option value="h1">Tiêu đề 1</option><option value="h2">Tiêu đề 2</option><option value="h3">Tiêu đề 3</option><option value="blockquote">Trích dẫn</option></select>
+  <select id="sFont" title="Phông chữ"><option>Times New Roman</option><option>Arial</option><option>Calibri</option><option>Cambria</option><option>Georgia</option><option>Roboto</option><option>Tahoma</option><option>Verdana</option><option>Courier New</option></select>
+  <select id="sSize" title="Cỡ chữ (pt)"><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option><option>48</option><option>72</option></select>
+  <span class="sep"></span>
+  <button class="tb" data-c="bold" title="Đậm (Ctrl+B)"><b>B</b></button>
+  <button class="tb" data-c="italic" title="Nghiêng (Ctrl+I)"><i>I</i></button>
+  <button class="tb" data-c="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+  <button class="tb" data-c="strikeThrough" title="Gạch ngang"><s>S</s></button>
+  <button class="tb" data-c="superscript" title="Chỉ số trên">x²</button>
+  <button class="tb" data-c="subscript" title="Chỉ số dưới">x₂</button>
+  <label class="clr" title="Màu chữ">A<i id="fcI" style="background:#dc2626"></i><input type="color" id="fc" value="#dc2626"></label>
+  <label class="clr" title="Tô nền chữ">🖍<i id="hcI" style="background:#fde047"></i><input type="color" id="hc" value="#fde047"></label>
+  <button class="tb" data-c="removeFormat" title="Xoá định dạng">⌫</button>
+  <span class="sep"></span>
+  <button class="tb" data-c="justifyLeft" title="Căn trái">⯇</button>
+  <button class="tb" data-c="justifyCenter" title="Căn giữa">≡</button>
+  <button class="tb" data-c="justifyRight" title="Căn phải">⯈</button>
+  <button class="tb" data-c="justifyFull" title="Căn đều">☰</button>
+  <button class="tb" data-c="insertUnorderedList" title="Danh sách chấm">•</button>
+  <button class="tb" data-c="insertOrderedList" title="Danh sách số">1.</button>
+  <button class="tb" data-c="outdent" title="Giảm thụt lề">⇤</button>
+  <button class="tb" data-c="indent" title="Tăng thụt lề">⇥</button>
+  <span class="sep"></span>
+  <button class="tb" id="iTable" title="Chèn bảng">▦ <span class="t">Bảng</span></button>
+  <button class="tb" id="iImg" title="Chèn ảnh">🖼 <span class="t">Ảnh</span></button>
+  <button class="tb" id="iLink" title="Chèn liên kết">🔗</button>
+  <button class="tb" id="iHr" title="Đường kẻ ngang">―</button>
+  <button class="tb" id="iPb" title="Ngắt trang">⤓ <span class="t">Ngắt trang</span></button>
+  <button class="tb" id="iDate" title="Chèn ngày hôm nay">📅</button>
+</div>
+<div class="mid nol print" style="grid-template-columns:1fr">
+  <div class="wrap">
+    <div class="desk" id="desk"><article class="paper" id="ed" contenteditable="true" spellcheck="false"></article></div>
+    <div class="find" id="find" hidden>
+      <input class="fld" id="fQ" placeholder="Tìm…">
+      <input class="fld" id="fR" placeholder="Thay bằng…">
+      <div class="btns"><button class="btn" id="fNext">Tìm tiếp</button><button class="btn" id="fOne">Thay</button><button class="btn pri" id="fAll">Thay tất cả</button><button class="btn" id="fX">✕</button></div>
+    </div>
+  </div>
+</div>
+<footer class="bot"><span id="wc">0 từ</span><span id="saved"></span><span class="r">💻 Bản đầy đủ (theo dõi thay đổi, trộn thư…) — chọn “Tải về máy tính” ở trang Công cụ</span></footer>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/zip.js?v=1"></script>
+<script>
+(function(){
+var $=K.$, ed=$('#ed');
+document.execCommand('styleWithCSS',false,true);
+var DEF='<h1 style="text-align:center">Tiêu đề văn bản</h1><p style="text-align:center"><i>Họ tên — Lớp — Trường Đại học Tân Trào</i></p><p><br></p><h2>1. Mở đầu</h2><p>Gõ nội dung vào đây. Dùng thanh công cụ phía trên để định dạng chữ, chèn bảng, ảnh, danh sách… rồi bấm <b>💾 Lưu DOCX</b> để mở bằng Microsoft Word, Google Docs hoặc WPS.</p>';
+var st=K.load('word',null);ed.innerHTML=st&&st.html?st.html:DEF;if(st&&st.title)$('#title').value=st.title;
+var saveT=0;function changed(){clearTimeout(saveT);saveT=setTimeout(function(){K.save('word',{html:ed.innerHTML,title:$('#title').value});$('#saved').textContent='· Đã tự lưu trên máy '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});},600);count();}
+function count(){var t=ed.innerText.trim(),w=t?t.split(/\s+/).length:0;$('#wc').textContent=w+' từ · '+t.replace(/\s/g,'').length+' ký tự';}
+ed.addEventListener('input',changed);$('#title').oninput=changed;count();
+// ---------- lệnh
+var range=null;document.addEventListener('selectionchange',function(){var s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode)){range=s.getRangeAt(0).cloneRange();syncUI();}});
+function restore(){ed.focus();if(range){var s=getSelection();s.removeAllRanges();s.addRange(range);}}
+function cmd(c,v){restore();document.execCommand(c,false,v==null?null:v);changed();syncUI();}
+$('#rb').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault();});
+$('#rb').onclick=function(e){var b=e.target.closest('[data-c]');if(b)cmd(b.dataset.c);};
+function syncUI(){['bold','italic','underline','strikeThrough','justifyLeft','justifyCenter','justifyRight','justifyFull','insertUnorderedList','insertOrderedList'].forEach(function(c){var b=$('[data-c="'+c+'"]');try{b.classList.toggle('on',document.queryCommandState(c));}catch(e){}});
+  var s=getSelection();if(!s.rangeCount)return;var n=s.anchorNode;n=n&&n.nodeType===3?n.parentNode:n;if(!n||!ed.contains(n))return;var cs=getComputedStyle(n);$('#sSize').value=String(Math.round(parseFloat(cs.fontSize)*.75));var f=cs.fontFamily.split(',')[0].replace(/["']/g,'');if([].some.call($('#sFont').options,function(o){return o.value===f;}))$('#sFont').value=f;
+  var bl=n.closest('h1,h2,h3,blockquote,p,div,li');$('#sStyle').value=bl&&/^(H1|H2|H3|BLOCKQUOTE)$/.test(bl.tagName)?bl.tagName.toLowerCase():'p';}
+$('#sStyle').onchange=function(){cmd('formatBlock','<'+this.value+'>');};
+$('#sFont').onchange=function(){cmd('fontName',this.value);};
+$('#sSize').onchange=function(){var pt=this.value;restore();document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,7);document.execCommand('styleWithCSS',false,true);K.$$('font[size="7"]',ed).forEach(function(f){var s=document.createElement('span');s.style.fontSize=pt+'pt';while(f.firstChild)s.appendChild(f.firstChild);f.replaceWith(s);});changed();};
+$('#fc').oninput=function(){$('#fcI').style.background=this.value;cmd('foreColor',this.value);};
+$('#hc').oninput=function(){$('#hcI').style.background=this.value;cmd('hiliteColor',this.value);};
+function ins(html){restore();document.execCommand('insertHTML',false,html);changed();}
+$('#iTable').onclick=function(){var r=+prompt('Số hàng?','3')||0,c=+prompt('Số cột?','3')||0;if(r<1||c<1)return;var h='<table><tbody>';for(var i=0;i<r;i++){h+='<tr>';for(var j=0;j<c;j++)h+='<td><br></td>';h+='</tr>';}ins(h+'</tbody></table><p><br></p>');};
+$('#iImg').onclick=function(){var keep=range;K.pick('image/*').then(function(f){if(!f[0])return;return K.readURL(f[0]).then(function(u){range=keep;ins('<img src="'+u+'" alt="">');});});};
+$('#iLink').onclick=function(){var u=prompt('Địa chỉ liên kết (https://…)','https://');if(u&&/^https?:\/\//.test(u))cmd('createLink',u);};
+$('#iHr').onclick=function(){ins('<hr><p><br></p>');};
+$('#iPb').onclick=function(){ins('<div class="pb" contenteditable="false"></div><p><br></p>');};
+$('#iDate').onclick=function(){ins(new Date().toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}));};
+ed.addEventListener('paste',function(e){var f=[].slice.call(e.clipboardData.files||[]).filter(function(f){return /image/.test(f.type);})[0];if(f){e.preventDefault();K.readURL(f).then(function(u){ins('<img src="'+u+'">');});}});
+// ---------- tệp
+$('#bNew').onclick=function(){if(ed.innerText.trim()&&!confirm('Tạo văn bản mới? Nội dung hiện tại sẽ bị thay thế (hãy lưu trước nếu cần).'))return;ed.innerHTML='<p><br></p>';$('#title').value='Văn bản';changed();ed.focus();};
+$('#bOpen').onclick=function(){K.pick('.docx,.html,.htm,.txt,.md').then(function(f){f=f[0];if(!f)return;var nm=f.name.replace(/\.[^.]+$/,'');
+  if(/\.docx$/i.test(f.name))f.arrayBuffer().then(docxToHtml).then(function(h){ed.innerHTML=h||'<p><br></p>';$('#title').value=nm;changed();K.toast('Đã mở '+f.name);}).catch(function(e){K.toast('Không đọc được file: '+e.message);});
+  else f.text().then(function(t){ed.innerHTML=/\.html?$/i.test(f.name)?sanitize(t):t.split(/\r?\n/).map(function(l){return '<p>'+(K.esc(l)||'<br>')+'</p>';}).join('');$('#title').value=nm;changed();});});};
+function sanitize(h){var d=new DOMParser().parseFromString(h,'text/html');K.$$('script,style,iframe,object,embed,link,meta',d).forEach(function(x){x.remove();});K.$$('*',d.body).forEach(function(x){[].slice.call(x.attributes).forEach(function(a){if(/^on/i.test(a.name)||/javascript:/i.test(a.value))x.removeAttribute(a.name);});});return d.body.innerHTML;}
+function fn(){return ($('#title').value.trim()||'van-ban').replace(/[\\/:*?"<>|]+/g,'-');}
+$('#bHtml').onclick=function(){K.dl('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>'+K.esc(fn())+'</title><style>body{max-width:760px;margin:40px auto;font:16px/1.5 "Times New Roman",serif}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}img{max-width:100%}.pb{page-break-after:always}</style></head><body>'+ed.innerHTML+'</body></html>',fn()+'.html','text/html');};
+$('#bTxt').onclick=function(){K.dl(ed.innerText,fn()+'.txt','text/plain');};
+$('#bPdf').onclick=function(){K.toast('Chọn “Lưu dưới dạng PDF” trong hộp thoại in');setTimeout(function(){print();},300);};
+$('#bDocx').onclick=function(){htmlToDocx().then(function(b){K.dl(b,fn()+'.docx');K.toast('Đã lưu '+fn()+'.docx');}).catch(function(e){console.error(e);K.toast('Lỗi khi tạo DOCX: '+e.message);});};
+// ---------- tìm & thay
+$('#bFind').onclick=function(){var f=$('#find');f.hidden=!f.hidden;if(!f.hidden)$('#fQ').focus();};$('#fX').onclick=function(){$('#find').hidden=true;};
+$('#fNext').onclick=function(){var q=$('#fQ').value;if(!q)return;ed.focus();if(!window.find(q,false,false,true))K.toast('Không tìm thấy');};
+$('#fOne').onclick=function(){var s=getSelection(),q=$('#fQ').value;if(q&&s.toString().toLowerCase()===q.toLowerCase()&&ed.contains(s.anchorNode)){document.execCommand('insertText',false,$('#fR').value);changed();}$('#fNext').click();};
+$('#fAll').onclick=function(){var q=$('#fQ').value,r=$('#fR').value;if(!q)return;var n=0,w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),t;while((t=w.nextNode())){var v=t.nodeValue.replace(re,function(){n++;return r;});if(v!==t.nodeValue)t.nodeValue=v;}changed();K.toast('Đã thay '+n+' chỗ');};
+addEventListener('keydown',function(e){var c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();if(!c)return;if(k==='s'){e.preventDefault();$('#bDocx').click();}else if(k==='o'){e.preventDefault();$('#bOpen').click();}else if(k==='f'){e.preventDefault();$('#find').hidden=false;$('#fQ').focus();}else if(k==='p'){e.preventDefault();$('#bPdf').click();}});
+
+// =========================== HTML → DOCX ===========================
+var X=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function hex(c){var m=String(c).match(/\d+(\.\d+)?/g);if(!m||m.length<3)return null;if(m.length>3&&+m[3]===0)return null;return m.slice(0,3).map(function(v){return ('0'+(+v|0).toString(16)).slice(-2);}).join('').toUpperCase();}
+function htmlToDocx(){
+  var media=[],rels=[],body=[],imgJobs=[];
+  function runProps(el){var cs=getComputedStyle(el),p='';var f=cs.fontFamily.split(',')[0].replace(/["']/g,'').trim();if(f)p+='<w:rFonts w:ascii="'+X(f)+'" w:hAnsi="'+X(f)+'" w:cs="'+X(f)+'"/>';
+    if(+cs.fontWeight>=600)p+='<w:b/>';if(cs.fontStyle==='italic')p+='<w:i/>';
+    var u=false,s=false,bg=null,va=null;for(var a=el;a&&a!==ed;a=a.parentElement){var c=getComputedStyle(a);if(/underline/.test(c.textDecorationLine))u=true;if(/line-through/.test(c.textDecorationLine))s=true;if(!bg&&!/^(H\d|P|DIV|LI|TD|TH|BLOCKQUOTE|TABLE|TR|TBODY|UL|OL)$/.test(a.tagName))bg=hex(c.backgroundColor);if(!va&&(c.verticalAlign==='super'||c.verticalAlign==='sub'))va=c.verticalAlign;}
+    if(s)p+='<w:strike/>';var col=hex(cs.color);if(col&&col!=='111111')p+='<w:color w:val="'+col+'"/>';
+    p+='<w:sz w:val="'+Math.round(parseFloat(cs.fontSize)*1.5)+'"/>';if(bg)p+='<w:shd w:val="clear" w:color="auto" w:fill="'+bg+'"/>';if(u)p+='<w:u w:val="single"/>';if(va)p+='<w:vertAlign w:val="'+(va==='super'?'superscript':'subscript')+'"/>';
+    return p?'<w:rPr>'+p+'</w:rPr>':'';}
+  function img(el){var i=media.length+1,id='rIdImg'+i,w=el.naturalWidth||el.width||300,h=el.naturalHeight||el.height||200,dw=el.width||w,dh=el.height||h;if(dw>600){dh=dh*600/dw;dw=600;}
+    imgJobs.push(new Promise(function(res){var c=document.createElement('canvas');c.width=w;c.height=h;try{c.getContext('2d').drawImage(el,0,0);c.toBlob(function(b){b.arrayBuffer().then(function(a){media[i-1]={name:'word/media/image'+i+'.png',data:new Uint8Array(a)};res();});},'image/png');}catch(e){media[i-1]={name:'word/media/image'+i+'.png',data:new Uint8Array(0)};res();}}));
+    media.push(null);rels.push('<Relationship Id="'+id+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image'+i+'.png"/>');
+    var cx=Math.round(dw*9525),cy=Math.round(dh*9525);
+    return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="Picture '+i+'"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="'+i+'" name="image'+i+'.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';}
+  function runs(node){var out='';node.childNodes.forEach(function(n){
+    if(n.nodeType===3){if(!n.nodeValue)return;var t=n.nodeValue.replace(/\s+/g,' ');if(!t.trim()&&!t)return;out+='<w:r>'+runProps(n.parentElement)+'<w:t xml:space="preserve">'+X(t)+'</w:t></w:r>';}
+    else if(n.nodeType===1){var tg=n.tagName;if(n.style&&n.style.display==='none')return;if(tg==='BR')out+='<w:r><w:br/></w:r>';else if(tg==='IMG')out+=img(n);else if(/^(UL|OL|TABLE|P|DIV|H\d|BLOCKQUOTE)$/.test(tg))out+=runs(n);else out+=runs(n);}});return out;}
+  function pPr(el,extra){var cs=getComputedStyle(el),p='';var tg=el.tagName;var sty={H1:'Heading1',H2:'Heading2',H3:'Heading3',H4:'Heading3',BLOCKQUOTE:'Quote'}[tg];if(sty)p+='<w:pStyle w:val="'+sty+'"/>';p+=extra||'';
+    var al={center:'center',right:'right',end:'right',justify:'both'}[cs.textAlign];if(al)p+='<w:jc w:val="'+al+'"/>';var ml=parseFloat(cs.marginLeft)+(tg==='BLOCKQUOTE'?parseFloat(cs.paddingLeft):0);if(!extra&&ml>4&&!/^(LI|TD|TH)$/.test(tg))p+='<w:ind w:left="'+Math.round(ml*15)+'"/>';return p?'<w:pPr>'+p+'</w:pPr>':'';}
+  function para(el,extra){return '<w:p>'+pPr(el,extra)+runs(el)+'</w:p>';}
+  function list(el,lvl){K.$$(':scope>li',el).forEach(function(li){var sub=K.$$(':scope>ul,:scope>ol',li);var clone=li.cloneNode(true);K.$$(':scope>ul,:scope>ol',clone).forEach(function(x){x.remove();});
+      // dùng li thật để lấy định dạng: tạm ẩn danh sách con
+      sub.forEach(function(x){x.style.display='none';});body.push(para(li,'<w:numPr><w:ilvl w:val="'+lvl+'"/><w:numId w:val="'+(el.tagName==='OL'?2:1)+'"/></w:numPr>'));sub.forEach(function(x){x.style.display='';list(x,Math.min(lvl+1,8));});});}
+  function table(el){var rows=K.$$(':scope>tbody>tr,:scope>thead>tr,:scope>tr',el),n=0;rows.forEach(function(r){n=Math.max(n,r.children.length);});var w=Math.floor(9000/Math.max(1,n));
+    var x='<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/></w:tblPr><w:tblGrid>'+Array(n+1).join('<w:gridCol w:w="'+w+'"/>')+'</w:tblGrid>';
+    rows.forEach(function(r){x+='<w:tr>';[].forEach.call(r.children,function(c){var bg=hex(getComputedStyle(c).backgroundColor);x+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(bg?'<w:shd w:val="clear" w:color="auto" w:fill="'+bg+'"/>':'')+'</w:tcPr>';var inner=[];var save=body;body=inner;blocks(c);body=save;x+=(inner.join('')||'<w:p/>')+'</w:tc>';});x+='</w:tr>';});body.push(x+'</w:tbl><w:p/>');}
+  function blocks(root){var inline=null;function flush(){if(inline){body.push('<w:p>'+(inline.pp||'')+inline.r+'</w:p>');inline=null;}}
+    root.childNodes.forEach(function(n){
+      if(n.nodeType===3){if(!n.nodeValue.trim())return;inline=inline||{r:'',pp:pPr(root.nodeType===1&&root!==ed?root:ed)};inline.r+='<w:r>'+runProps(root)+'<w:t xml:space="preserve">'+X(n.nodeValue.replace(/\s+/g,' '))+'</w:t></w:r>';return;}
+      if(n.nodeType!==1)return;var tg=n.tagName;
+      if(tg==='UL'||tg==='OL'){flush();list(n,0);}
+      else if(tg==='TABLE'){flush();table(n);}
+      else if(tg==='HR'){flush();body.push('<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="999999"/></w:pBdr></w:pPr></w:p>');}
+      else if(n.classList.contains('pb')){flush();body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');}
+      else if(/^(P|H\d|BLOCKQUOTE|PRE)$/.test(tg)||(tg==='DIV'&&!n.querySelector('p,h1,h2,h3,table,ul,ol,div,blockquote'))){flush();if(tg==='BLOCKQUOTE'&&n.querySelector('p,div,h1,h2,h3'))blocks(n);else body.push(para(n));}
+      else if(tg==='DIV'||tg==='SECTION'||tg==='ARTICLE'){flush();blocks(n);}
+      else{inline=inline||{r:'',pp:''};inline.r+=tg==='BR'?'<w:r><w:br/></w:r>':tg==='IMG'?img(n):runs({childNodes:[n]});}
+    });flush();}
+  blocks(ed);
+  return Promise.all(imgJobs).then(function(){
+    var NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+    var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+NS+'><w:body>'+(body.join('')||'<w:p/>')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    var lvl=function(fmt,txt,i){return '<w:lvl w:ilvl="'+i+'"><w:start w:val="1"/><w:numFmt w:val="'+fmt+'"/><w:lvlText w:val="'+txt+'"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="'+(720+i*360)+'" w:hanging="360"/></w:pPr>'+(fmt==='bullet'?'<w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/></w:rPr>':'')+'</w:lvl>';};
+    var bl='',nl='';for(var i=0;i<9;i++){bl+=lvl('bullet','',i);nl+=lvl(['decimal','lowerLetter','lowerRoman'][i%3],'%'+(i+1)+'.',i);}
+    var numbering='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>'+bl+'</w:abstractNum><w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/>'+nl+'</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>';
+    var hs=function(id,name,sz){return '<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+name+'"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="'+(+id.slice(-1)-1)+'"/></w:pPr><w:rPr><w:b/><w:sz w:val="'+sz+'"/></w:rPr></w:style>';};
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+hs('Heading1','heading 1',42)+hs('Heading2','heading 2',33)+hs('Heading3','heading 3',27)+'<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="720"/></w:pPr><w:rPr><w:i/><w:color w:val="404040"/></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/></w:tblBorders></w:tblPr></w:style></w:styles>';
+    var files=[
+      {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+      {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+      {name:'docProps/core.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>'+X(fn())+'</dc:title><dc:creator>TGU WordCraft</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">'+new Date().toISOString().slice(0,19)+'Z</dcterms:created></cp:coreProperties>'},
+      {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdN" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>'+rels.join('')+'</Relationships>'},
+      {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/numbering.xml',data:numbering}
+    ].concat(media.filter(Boolean));
+    return Zip.make(files,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  });
+}
+// =========================== DOCX → HTML ===========================
+function docxToHtml(buf){return Zip.read(buf).then(function(z){
+  var dec=new TextDecoder(),P=new DOMParser(),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  if(!z['word/document.xml'])throw new Error('Thiếu word/document.xml');
+  var doc=P.parseFromString(dec.decode(z['word/document.xml']),'application/xml');
+  var rel={};if(z['word/_rels/document.xml.rels']){var rd=P.parseFromString(dec.decode(z['word/_rels/document.xml.rels']),'application/xml');[].forEach.call(rd.getElementsByTagName('Relationship'),function(r){rel[r.getAttribute('Id')]=r.getAttribute('Target');});}
+  var numFmt={};if(z['word/numbering.xml']){var nd=P.parseFromString(dec.decode(z['word/numbering.xml']),'application/xml'),abs={};[].forEach.call(nd.getElementsByTagNameNS(W,'abstractNum'),function(a){var l=a.getElementsByTagNameNS(W,'numFmt')[0];abs[a.getAttributeNS(W,'abstractNumId')]=l?l.getAttributeNS(W,'val'):'bullet';});[].forEach.call(nd.getElementsByTagNameNS(W,'num'),function(n){var a=n.getElementsByTagNameNS(W,'abstractNumId')[0];numFmt[n.getAttributeNS(W,'numId')]=a?abs[a.getAttributeNS(W,'val')]:'bullet';});}
+  var A=function(el,name){var x=el&&el.getElementsByTagNameNS(W,name)[0];return x?(x.getAttributeNS(W,'val')||'on'):null;};
+  var kids=function(el,name){return [].filter.call(el.childNodes,function(n){return n.localName===name;});};
+  var HL={yellow:'#ffff00',green:'#00ff00',cyan:'#00ffff',magenta:'#ff00ff',blue:'#0000ff',red:'#ff0000',darkBlue:'#000080',darkCyan:'#008080',darkGreen:'#008000',darkMagenta:'#800080',darkRed:'#800000',darkYellow:'#808000',lightGray:'#c0c0c0',darkGray:'#808080',black:'#000000'};
+  function media(id){var t=rel[id];if(!t)return '';var p='word/'+t.replace(/^\/?word\//,'').replace(/^\.\//,'');var d=z[p];if(!d)return '';var ext=(p.split('.').pop()||'png').toLowerCase();var mime={jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',png:'image/png',bmp:'image/bmp',svg:'image/svg+xml',webp:'image/webp'}[ext]||'image/png';var s='';for(var i=0;i<d.length;i+=8192)s+=String.fromCharCode.apply(null,d.subarray(i,i+8192));return 'data:'+mime+';base64,'+btoa(s);}
+  function run(r){var pr=kids(r,'rPr')[0],st=[],h='';
+    if(pr){var v;if((v=A(pr,'color'))&&v!=='auto')st.push('color:#'+v);if((v=A(pr,'sz')))st.push('font-size:'+(+v/2)+'pt');if((v=A(pr,'highlight'))&&HL[v])st.push('background:'+HL[v]);var sh=pr.getElementsByTagNameNS(W,'shd')[0];if(sh&&sh.getAttributeNS(W,'fill')&&sh.getAttributeNS(W,'fill')!=='auto')st.push('background:#'+sh.getAttributeNS(W,'fill'));var f=pr.getElementsByTagNameNS(W,'rFonts')[0];if(f&&f.getAttributeNS(W,'ascii'))st.push('font-family:"'+f.getAttributeNS(W,'ascii')+'"');}
+    [].forEach.call(r.childNodes,function(n){var ln=n.localName;if(ln==='t')h+=K.esc(n.textContent);else if(ln==='tab')h+='&emsp;';else if(ln==='br')h+=n.getAttributeNS(W,'type')==='page'?'</p><div class="pb" contenteditable="false"></div><p>':'<br>';else if(ln==='drawing'||ln==='pict'){var b=n.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')[0],id=b&&b.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');var ext=n.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing','extent')[0];var src=id?media(id):'';if(src)h+='<img src="'+src+'"'+(ext?' width="'+Math.round(ext.getAttribute('cx')/9525)+'"':'')+'>';}});
+    if(!h)return '';
+    if(pr){var b=A(pr,'b'),i=A(pr,'i'),u=A(pr,'u'),s=A(pr,'strike'),va=A(pr,'vertAlign');if(b&&b!=='0'&&b!=='false')h='<b>'+h+'</b>';if(i&&i!=='0'&&i!=='false')h='<i>'+h+'</i>';if(u&&u!=='none')h='<u>'+h+'</u>';if(s&&s!=='0'&&s!=='false')h='<s>'+h+'</s>';if(va==='superscript')h='<sup>'+h+'</sup>';if(va==='subscript')h='<sub>'+h+'</sub>';}
+    return st.length?'<span style=\''+st.join(';')+'\'>'+h+'</span>':h;}
+  function inl(p){var h='';[].forEach.call(p.childNodes,function(n){if(n.localName==='r')h+=run(n);else if(n.localName==='hyperlink'){var id=n.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),u=rel[id]||'#';h+='<a href="'+K.esc(/^https?:/.test(u)?u:'#')+'">'+inl(n)+'</a>';}else if(n.localName==='ins'||n.localName==='smartTag'||n.localName==='sdt'||n.localName==='sdtContent')h+=inl(n);});return h;}
+  var out='',lst=null;
+  function closeL(){if(lst){out+='</'+lst+'>';lst=null;}}
+  function para(p){var pr=kids(p,'pPr')[0],sty=(A(pr,'pStyle')||'').toLowerCase(),jc=A(pr,'jc'),np=pr&&pr.getElementsByTagNameNS(W,'numPr')[0];
+    var tag=/^(heading1|title|1)$/.test(sty)?'h1':/heading2|subtitle/.test(sty)?'h2':/heading[3-9]/.test(sty)?'h3':/quote/.test(sty)?'blockquote':'p';
+    var style=jc&&jc!=='left'&&jc!=='start'?' style="text-align:'+({both:'justify',end:'right'}[jc]||jc)+'"':'';var c=inl(p)||'<br>';
+    if(np){var id=A(np,'numId'),t=numFmt[id]&&numFmt[id]!=='bullet'?'ol':'ul';if(lst!==t){closeL();out+='<'+t+'>';lst=t;}out+='<li'+style+'>'+c+'</li>';return;}
+    closeL();out+='<'+tag+style+'>'+c+'</'+tag+'>';}
+  function tbl(t){closeL();out+='<table><tbody>';kids(t,'tr').forEach(function(r){out+='<tr>';kids(r,'tc').forEach(function(c){var save=out;out='';kids(c,'p').forEach(para);closeL();var inner=out;out=save+'<td>'+(inner||'<br>')+'</td>';});out+='</tr>';});out+='</tbody></table>';}
+  var body=doc.getElementsByTagNameNS(W,'body')[0];
+  [].forEach.call(body.childNodes,function(n){if(n.localName==='p')para(n);else if(n.localName==='tbl')tbl(n);else if(n.localName==='sdt'){var c=n.getElementsByTagNameNS(W,'sdtContent')[0];if(c)[].forEach.call(c.childNodes,function(m){if(m.localName==='p')para(m);else if(m.localName==='tbl')tbl(m);});}});
+  closeL();return out.replace(/<p><\/p>/g,'');
+});}
+window.__word={htmlToDocx:htmlToDocx,docxToHtml:docxToHtml};
+})();
+</script>
+</body>
+</html>
