@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo content AI — Công cụ TGU</title>
+<meta name="description" content="AI viết caption, bài đăng, kịch bản video, email, bài thuyết trình bằng tiếng Việt.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0}
+.hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#0ea5e9,#8b5cf6,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.wrapx{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.wrapx{grid-template-columns:1fr}}
+textarea,.inp{width:100%;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:12px;font:15px/1.55 system-ui,sans-serif;box-sizing:border-box}
+textarea{min-height:120px;resize:vertical}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:6px}
+.types button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:14px;padding:10px 8px;font-weight:800;font-size:13px;text-align:left}
+.types button b{display:block;font-size:20px;margin-bottom:2px}
+.types button.on{border-color:#8b5cf6;background:linear-gradient(135deg,#8b5cf622,#ec489922);box-shadow:0 0 0 2px #8b5cf655 inset}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.out{min-height:360px;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:18px;position:relative}
+.out .txt{white-space:pre-wrap;word-break:break-word;font:15px/1.7 system-ui,sans-serif;outline:none;min-height:300px}
+.out .ph{color:var(--muted);text-align:center;padding:90px 20px}.out .ph b{display:block;font-size:44px;margin-bottom:6px}
+.spin{width:48px;height:48px;border-radius:50%;border:5px solid var(--line2);border-top-color:#8b5cf6;animation:sp 1s linear infinite;margin:0 auto 10px}@keyframes sp{to{transform:rotate(360deg)}}
+.hist{display:flex;flex-direction:column;gap:6px;margin-top:8px}.hist button{text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.err{color:var(--bad);font-weight:700}.small{font-size:12.5px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i>📝</i><span>Tạo content AI<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero"><h1>Nhập ý tưởng, <span>AI viết content</span></h1><p>Caption, bài đăng, kịch bản video, email, bài thuyết trình — viết bằng tiếng Việt trong vài giây. Cần đăng nhập tài khoản TGU.</p></section>
+<main class="wrapx">
+  <section class="card">
+    <h3>1. Bạn cần viết gì?</h3>
+    <div class="types" id="loai">
+      <button data-v="caption" class="on"><b>💬</b>Caption</button>
+      <button data-v="baidang"><b>📰</b>Bài đăng</button>
+      <button data-v="kichban"><b>🎬</b>Kịch bản video</button>
+      <button data-v="email"><b>✉️</b>Email</button>
+      <button data-v="thuyettrinh"><b>📊</b>Thuyết trình</button>
+    </div>
+    <h3 style="margin-top:16px">2. Chủ đề / thông tin chính</h3>
+    <textarea id="chude" maxlength="1500" placeholder="Ví dụ: CLB Tiếng Anh tổ chức workshop luyện nói IELTS miễn phí, 19h thứ 6 tuần này tại hội trường A, đăng ký qua link trên fanpage"></textarea>
+    <div class="chips" id="ideas"></div>
+    <div class="row2" style="margin-top:12px">
+      <div><div class="lbl">Giọng văn</div><select class="inp" id="giong"><option value="thanthien">😊 Thân thiện</option><option value="chuyennghiep">💼 Chuyên nghiệp</option><option value="haihuoc">😂 Hài hước</option><option value="truyencamhung">🔥 Truyền cảm hứng</option><option value="ngangon">⚡ Ngắn gọn</option></select></div>
+      <div><div class="lbl">Độ dài</div><select class="inp" id="dai"><option value="ngan">Ngắn</option><option value="vua" selected>Vừa</option><option value="dai">Dài</option></select></div>
+    </div>
+    <div class="lbl">Số phiên bản</div>
+    <div class="seg" id="so"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+    <div class="lbl">Yêu cầu thêm (không bắt buộc)</div>
+    <input class="inp" id="them" maxlength="600" placeholder="Ví dụ: nhắm tới tân sinh viên, có câu hỏi tương tác cuối bài">
+    <div class="btns" style="margin-top:14px;grid-template-columns:1fr"><button class="btn pri" id="go">✨ Viết content</button></div>
+    <p class="small" id="quota"></p><p id="msg"></p>
+  </section>
+  <section>
+    <div class="out"><div id="res"><div class="ph"><b>✍️</b>Nội dung AI viết sẽ hiện ở đây.<br>Bạn có thể sửa trực tiếp trước khi sao chép.</div></div></div>
+    <div class="btns" style="margin-top:10px" id="acts" hidden><button class="btn pri" id="cp">📋 Sao chép</button><button class="btn" id="again">🔁 Viết lại</button><button class="btn" id="dl">⬇ Tải .txt</button></div>
+    <div class="card" style="margin-top:12px"><h3>🗂️ Vừa viết (lưu trên máy bạn)</h3><div class="hist" id="hist"><p class="small">Chưa có nội dung nào.</p></div></div>
+  </section>
+</main>
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, loai = 'caption', so = 1, HK = 'tgu-content-ai';
+  var IDEAS = {
+    caption: ['Check-in cổng trường ngày đầu nhập học', 'Ảnh nhóm sau buổi bảo vệ đồ án', 'Pass đồ cũ cuối kỳ giá sinh viên'],
+    baidang: ['CLB tuyển thành viên mới học kỳ này', 'Thông báo giải bóng đá sinh viên toàn trường', 'Chia sẻ kinh nghiệm săn học bổng'],
+    kichban: ['Một ngày của sinh viên TGU', 'Review căng tin trường', 'Mẹo học nhóm hiệu quả'],
+    email: ['Xin giảng viên phúc khảo điểm', 'Xin thực tập tại một công ty', 'Xin nộp bài trễ vì lý do sức khỏe'],
+    thuyettrinh: ['Tác hại của mạng xã hội với sinh viên', 'Kế hoạch khởi nghiệp quán cà phê sách', 'Chuyển đổi số trong nông nghiệp Tiền Giang']
+  };
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function api(path, body) {
+    var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body) h['content-type'] = 'application/json';
+    return fetch('/api/ai/content/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi (HTTP ' + r.status + ')' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; });
+  }
+  function ideas() { $('ideas').innerHTML = IDEAS[loai].map(function (t) { return '<button>' + t + '</button>'; }).join(''); }
+  $('loai').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('loai').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); loai = b.dataset.v; ideas(); };
+  $('so').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('so').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); so = +b.dataset.v; };
+  $('ideas').onclick = function (e) { var b = e.target.closest('button'); if (b) $('chude').value = b.textContent; };
+  function quota() { api('han-muc').then(function (j) { $('quota').textContent = j.dang_nhap ? 'Hôm nay còn ' + (j.toi_da - j.da_dung) + '/' + j.toi_da + ' lượt.' : 'Đăng nhập tài khoản TGU để dùng (miễn phí ' + j.toi_da + ' lượt/ngày).'; }).catch(function () {}); }
+  function hist() { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } }
+  function paintHist() { var h = hist(); $('hist').innerHTML = h.length ? h.map(function (x, i) { return '<button data-i="' + i + '">' + x.n + ' · ' + x.c.replace(/</g, '&lt;') + '</button>'; }).join('') : '<p class="small">Chưa có nội dung nào.</p>'; }
+  function show(t) { $('res').innerHTML = '<div class="txt" id="txt" contenteditable="true" spellcheck="false"></div>'; $('txt').textContent = t; $('acts').hidden = false; }
+  $('hist').onclick = function (e) { var b = e.target.closest('button'); if (b) show(hist()[+b.dataset.i].t); };
+  var NAME = { caption: 'Caption', baidang: 'Bài đăng', kichban: 'Kịch bản', email: 'Email', thuyettrinh: 'Thuyết trình' };
+  function make() {
+    if (!tok()) { if (window.CCTK) CCTK.login(); return; }
+    var c = $('chude').value.trim(); if (c.length < 4) { $('msg').className = 'err'; $('msg').textContent = 'Nhập chủ đề hoặc thông tin chính nhé.'; return; }
+    $('go').disabled = true; $('msg').textContent = ''; $('res').innerHTML = '<div class="ph"><div class="spin"></div>AI đang viết… (khoảng 5–20 giây)</div>';
+    api('tao', { loai: loai, chude: c, them: $('them').value.trim(), giong: $('giong').value, dai: $('dai').value, so: so }).then(function (j) {
+      show(j.text);
+      var h = hist(); h.unshift({ n: NAME[loai], c: c.slice(0, 80), t: j.text }); try { localStorage.setItem(HK, JSON.stringify(h.slice(0, 15))); } catch (e) {} paintHist(); quota();
+    }).catch(function (e) { $('res').innerHTML = '<div class="ph"><b>😵</b>Chưa viết được</div>'; $('msg').className = 'err'; $('msg').textContent = e.message; })
+      .then(function () { $('go').disabled = false; });
+  }
+  $('go').onclick = make; $('again').onclick = make;
+  $('cp').onclick = function () {
+    var t = $('txt') ? $('txt').innerText : ''; function ok() { $('cp').textContent = '✅ Đã sao chép'; setTimeout(function () { $('cp').textContent = '📋 Sao chép'; }, 1400); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  };
+  $('dl').onclick = function () { var t = $('txt') ? $('txt').innerText : ''; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'content-' + loai + '.txt'; a.click(); };
+  addEventListener('cc:login', quota); addEventListener('cc:logout', quota);
+  ideas(); paintHist(); setTimeout(quota, 500);
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
