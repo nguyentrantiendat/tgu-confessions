@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Craft Anything — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<style>
+:root{color-scheme:dark;--bg:#0b0912;--card:#15121f;--line:rgba(255,255,255,.09);--ink:#ece8f7;--muted:#9a93b3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#3b1d6b55,transparent),radial-gradient(900px 500px at 110% 10%,#0e749055,transparent),var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px;letter-spacing:-.02em}h1 b{background:linear-gradient(90deg,#f472b6,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:680px;margin:0 0 18px}
+.q{display:flex;gap:8px;margin:0 0 22px}.q input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;font:inherit;outline:none}.q input:focus{border-color:#a78bfa}
+.sec{margin:22px 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+a.app{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .15s,border-color .15s}
+a.app:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.6)}
+.ic{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:24px}
+.app b{display:block;font-size:15px}.app small{display:block;color:#c4b5fd;font-weight:700;font-size:11px;margin:1px 0 3px}.app p{margin:0;color:var(--muted);font-size:12.5px}
+.tags{display:flex;gap:4px;margin-top:6px}.tags i{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(34,211,238,.15);color:#67e8f9}.tags i.m{background:rgba(244,114,182,.15);color:#f9a8d4}
+.note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--muted);font-size:13px}.note b{color:var(--ink)}
+.idea{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.idea button{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}.idea button:hover{border-color:#22d3ee}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✨ <b>Craft Anything</b></h1>
+  <p class="sub">Bộ xưởng sáng tạo trọn gói: ảnh, chữ, PDF, âm thanh, thiết kế, giao diện, vector, hoạt hình, hiệu ứng, vật liệu & texture 3D. Mọi ứng dụng chạy ngay trên trình duyệt — file của bạn được xử lý trên máy, không tải lên máy chủ.</p>
+  <div class="q"><input id="q" placeholder="Bạn muốn làm gì? VD: poster, gộp pdf, cắt nhạc, logo, gif…" autocomplete="off"></div>
+  <div id="list"></div>
+  <div class="sec">💡 Gợi ý nhanh</div>
+  <div class="idea" id="idea"></div>
+  <div class="note">💻 <b>Muốn bản cài đặt đầy đủ trên máy?</b> Mỗi ứng dụng đều có bản macOS (ArtCraft — mã nguồn mở MIT/Apache-2.0). Ở trang Công cụ, bấm vào ứng dụng → chọn <b>Tải về máy tính</b>. Bản Craft Anything cho macOS gom tất cả trong một.</div>
+</div>
+<script>
+var APPS=[
+ {g:'Ảnh & thiết kế',id:'anh',n:'Chỉnh sửa ảnh',c:'PhotoCraft',i:'🖼️',d:'Cắt, xoay, bộ lọc, chỉnh màu, thêm chữ & sticker.',k:'ảnh photo filter crop sticker chỉnh sửa',a:'#fb7185',b:'#f472b6'},
+ {g:'Ảnh & thiết kế',id:'thietke',n:'Thiết kế đồ hoạ',c:'DesignCraft',i:'✏️',d:'Poster, banner, thiệp, bài đăng mạng xã hội theo mẫu.',k:'poster banner thiệp canva instagram facebook dàn trang',a:'#a78bfa',b:'#ec4899'},
+ {g:'Ảnh & thiết kế',id:'uiux',n:'Thiết kế UI/UX',c:'FigCraft',i:'🧩',d:'Dựng giao diện app/web với thành phần có sẵn, xuất CSS.',k:'figma ui ux giao diện app web wireframe mockup',a:'#a259ff',b:'#0acf83'},
+ {g:'Ảnh & thiết kế',id:'vector',n:'Vẽ vector',c:'VectorCraft',i:'✒️',d:'Bút vẽ đường cong, hình khối, logo, icon — xuất SVG.',k:'vector svg logo icon illustrator bút pen',a:'#e8573f',b:'#f59e0b'},
+ {g:'Chuyển động',id:'hoathinh',n:'Hoạt hình 2D',c:'AniCraft',i:'🎞️',d:'Vẽ từng khung hình, giấy can, xuất GIF / video.',k:'hoạt hình animation gif flash frame sticker',a:'#f59e0b',b:'#ef4444'},
+ {g:'Chuyển động',id:'hieuung',n:'Hiệu ứng chuyển động',c:'EffectCraft',i:'✨',d:'Intro, lower third, chữ chuyển động, hạt bay — xuất video.',k:'hiệu ứng motion intro after effects video chữ chạy',a:'#22d3ee',b:'#a855f7'},
+ {g:'Chuyển động',id:'amthanh',n:'Âm thanh',c:'SoundCraft',i:'🎧',d:'Cắt ghép, fade, chuẩn hoá, lọc tạp âm, ghi âm.',k:'âm thanh nhạc mp3 wav cắt ghép ghi âm audio',a:'#facc15',b:'#f97316'},
+ {g:'3D',id:'vatlieu',n:'Vật liệu 3D',c:'MaterialCraft',i:'🧱',d:'Tạo vật liệu thủ tục: gạch, gỗ, đá, kim loại… xuất bộ PBR.',k:'vật liệu material texture pbr 3d blender unity gạch gỗ',a:'#178a9c',b:'#2dd4bf'},
+ {g:'3D',id:'texture',n:'Vẽ texture 3D',c:'TextureCraft',i:'🖌️',d:'Vẽ trực tiếp lên mô hình 3D, mở OBJ/GLB, xuất GLB.',k:'texture vẽ 3d mô hình obj glb painting substance',a:'#c2672b',b:'#f59e0b'},
+ {g:'Văn phòng',id:'word',n:'Soạn thảo (Word)',c:'WordCraft',i:'📝',d:'Soạn văn bản, mở & lưu DOCX, xuất PDF.',k:'word docx văn bản tiểu luận báo cáo soạn thảo',a:'#3b82f6',b:'#1d4ed8'},
+ {g:'Văn phòng',id:'pdf',n:'Công cụ PDF',c:'PdfCraft',i:'📑',d:'Gộp, tách, xoay, sắp xếp trang, nén, PDF ⇄ ảnh.',k:'pdf gộp tách nén chuyển ảnh merge split',a:'#f43f5e',b:'#be123c'}
+];
+var IDEAS=[['🎉 Làm poster sự kiện','thietke'],['📑 Gộp nhiều file PDF','pdf'],['✂️ Cắt đoạn nhạc chuông','amthanh'],['🎞️ Vẽ sticker GIF','hoathinh'],['🎬 Intro video YouTube','hieuung'],['🖼️ Ghép chữ lên ảnh','anh'],['✒️ Vẽ logo câu lạc bộ','vector'],['📱 Mockup app đồ án','uiux'],['📝 Soạn tiểu luận DOCX','word'],['🧱 Texture gạch cho Blender','vatlieu']];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');}
+function url(id){return '/congcu/?mo='+id;}
+function render(q){var n=norm(q||''),groups={};APPS.filter(function(a){return !n||norm(a.n+' '+a.c+' '+a.d+' '+a.k).indexOf(n)>=0||n.split(/\s+/).every(function(w){return norm(a.n+' '+a.c+' '+a.k).indexOf(w)>=0;});}).forEach(function(a){(groups[a.g]=groups[a.g]||[]).push(a);});
+  var h='';Object.keys(groups).forEach(function(g){h+='<div class="sec">'+esc(g)+'</div><div class="grid">'+groups[g].map(function(a){return '<a class="app" target="_top" href="'+url(a.id)+'"><span class="ic" style="background:linear-gradient(135deg,'+a.a+','+a.b+')">'+a.i+'</span><span><b>'+esc(a.n)+'</b><small>'+esc(a.c)+'</small><p>'+esc(a.d)+'</p><span class="tags"><i>WEB</i><i class="m">macOS</i></span></span></a>';}).join('')+'</div>';});
+  document.getElementById('list').innerHTML=h||'<p class="sub">Không tìm thấy — thử từ khoá khác nhé.</p>';}
+document.getElementById('q').oninput=function(){render(this.value);};
+document.getElementById('idea').innerHTML=IDEAS.map(function(i){return '<button data-id="'+i[1]+'">'+esc(i[0])+'</button>';}).join('');
+document.getElementById('idea').onclick=function(e){var b=e.target.closest('[data-id]');if(b)(window.top||window).location.href=url(b.dataset.id);};
+render('');
+</script>
+</body>
+</html>
