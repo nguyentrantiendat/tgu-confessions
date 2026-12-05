@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giọng nói AI — Công cụ TGU</title>
+<meta name="description" content="Đọc văn bản, hội thoại nhiều giọng, đổi giọng, chuyển giọng nói thành chữ và lồng tiếng video bằng AI.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0}
+.hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#8b5cf6,#ec4899,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.tabs{max-width:1180px;margin:16px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto}
+.tabs button{flex:none;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.tabs button.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,#8b5cf6,#ec4899)}
+.wrapx{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media (max-width:900px){.wrapx{grid-template-columns:1fr}}
+textarea,input[type=text],select{width:100%;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:12px;font:15px/1.55 system-ui,sans-serif}
+textarea{min-height:200px;resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.voices{display:grid;gap:8px;max-height:460px;overflow:auto;padding-right:4px}
+.vc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);cursor:pointer;color:var(--ink)}
+.vc.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.vc img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.vc b{display:block;font-size:14px}.vc small{color:var(--muted);font-size:12px}.vc span.t{flex:1;min-width:0}
+.vc .pl{flex:none;border:0;background:var(--card);border-radius:50%;width:32px;height:32px;color:var(--ink)}
+.sl{display:grid;grid-template-columns:90px 1fr 46px;align-items:center;gap:8px;font-size:13px;margin-top:8px}
+input[type=range]{width:100%;accent-color:#8b5cf6}
+.out audio,.out video{width:100%;margin-top:8px;border-radius:12px}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .4s}
+.err{color:var(--bad);font-weight:700}
+.drop{border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;display:block}
+.drop b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.spk{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-top:8px}
+pre.tx{white-space:pre-wrap;background:var(--card2);border-radius:12px;padding:12px;max-height:300px;overflow:auto;font:14px/1.6 system-ui}
+.quota{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.hidden{display:none!important}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i>🎙️</i><span>Giọng nói AI<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero"><h1>Studio <span>giọng nói AI</span></h1><p>Đọc văn bản, hội thoại nhiều giọng, đổi giọng, chuyển giọng nói thành chữ và lồng tiếng — cần đăng nhập tài khoản TGU.</p></section>
+<nav class="tabs" id="tabs">
+  <button data-t="doc" class="on">📝 Đọc văn bản</button><button data-t="hoithoai">💬 Hội thoại</button><button data-t="doigiong">🔄 Đổi giọng</button><button data-t="chuchu">📄 Giọng nói → chữ</button><button data-t="longtieng">🎬 Lồng tiếng</button>
+</nav>
+<main class="wrapx">
+  <section>
+    <div class="card">
+      <!-- Đọc văn bản -->
+      <div data-p="doc">
+        <h3>📝 Văn bản cần đọc</h3>
+        <textarea id="txt" maxlength="1500" placeholder="Nhập hoặc dán đoạn văn… (tối đa 1.500 ký tự mỗi lần)"></textarea>
+        <div class="row"><span id="cnt">0 / 1.500 ký tự</span><label><input type="checkbox" id="srt"> Kèm phụ đề SRT</label></div>
+      </div>
+      <!-- Hội thoại -->
+      <div data-p="hoithoai" class="hidden">
+        <h3>💬 Kịch bản hội thoại</h3>
+        <p class="hint">Mỗi dòng bắt đầu bằng <b>Tên:</b> rồi câu nói. Chọn giọng cho từng người ở dưới (bấm vào người rồi chọn giọng bên phải).</p>
+        <textarea id="dtxt" placeholder="Lan: Chào cậu, hôm nay đi học không?&#10;Minh: Có chứ, tiết đầu là Toán mà.&#10;Lan: Vậy đi chung nhé!"></textarea>
+        <div id="spks"></div>
+      </div>
+      <!-- Đổi giọng / chữ / lồng tiếng -->
+      <div data-p="file" class="hidden">
+        <h3 id="fT">🔄 File của bạn</h3>
+        <label class="drop" for="file"><input type="file" id="file" hidden><span id="fN"><b>Bấm để chọn file</b><br><small id="fH"></small></span></label>
+        <div class="grid2" id="optCC"><label>Ngôn ngữ trong file<select id="sttLang"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><label style="align-self:end"><input type="checkbox" id="diar"> Tách người nói</label></div>
+        <div class="grid2" id="optDG"><label style="align-self:end"><input type="checkbox" id="noise" checked> Lọc tạp âm</label><span class="hint" style="align-self:end">Chọn giọng muốn đổi sang ở bên phải.</span></div>
+        <div class="grid2" id="optLT"><label>Ngôn ngữ gốc<select id="ltSrc"><option value="vi">Tiếng Việt</option><option value="en" selected>English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><label>Lồng tiếng sang<select id="ltDst"><option value="vi" selected>Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></div>
+      </div>
+      <div id="tune">
+        <div class="sl"><span>Tốc độ</span><input type="range" id="speed" min="0.5" max="2" step="0.1" value="1"><b id="speedV">1.0x</b></div>
+        <div class="sl" id="pitchRow"><span>Cao độ</span><input type="range" id="pitch" min="-12" max="12" step="1" value="0"><b id="pitchV">0</b></div>
+      </div>
+      <div class="btns" style="margin-top:14px;grid-template-columns:1fr"><button class="btn pri" id="go">✨ Tạo</button></div>
+      <div class="out" id="out" hidden><div id="st" class="hint"></div><div class="bar"><i id="pg"></i></div><div id="res"></div></div>
+      <div class="quota" id="quota"></div>
+    </div>
+  </section>
+  <aside class="card" id="vpanel">
+    <h3>👤 <span id="vT">Chọn giọng</span></h3>
+    <div class="seg" id="prov"><button data-v="capcut" class="on">CapCut</button><button data-v="minimax">MiniMax</button><button data-v="elevenlabs">ElevenLabs</button></div>
+    <div class="seg" id="lang" style="margin-top:8px"><button data-v="vi" class="on">Tiếng Việt</button><button data-v="en">English</button></div>
+    <div class="seg" id="gt" style="margin:8px 0"><button data-v="" class="on">Tất cả</button><button data-v="Female">Nữ</button><button data-v="Male">Nam</button></div>
+    <div class="voices" id="voices"><p class="hint">Đang tải giọng…</p></div>
+  </aside>
+</main>
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var tab = 'doc', prov = 'capcut', lang = 'vi', gt = '', V = [], voice = '', spk = {}, curSpk = '', player = new Audio(), file = null, LIM = null;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function api(path, body) {
+    var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body && !(body instanceof FormData)) h['content-type'] = 'application/json';
+    return fetch('/api/ai/giong/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi (HTTP ' + r.status + ')' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; });
+  }
+  /* ---------- giọng ---------- */
+  function vname(id) { return (V.filter(function (v) { return v.id === id; })[0] || {}).ten || id; }
+  function sel() { return tab === 'hoithoai' ? (spk[curSpk] || {}).voice : voice; }
+  function paintVoices() {
+    var list = V.filter(function (v) { return !gt || v.gioitinh === gt; }), cur = sel();
+    $('voices').innerHTML = list.length ? list.map(function (v) {
+      return '<div class="vc' + (v.id === cur ? ' on' : '') + '" data-v="' + esc(v.id) + '">' + (v.anh ? '<img src="' + esc(v.anh) + '" alt="" loading="lazy">' : '<img alt="">') +
+        '<span class="t"><b>' + esc(v.ten) + '</b><small>' + (v.gioitinh === 'Female' ? 'Nữ' : v.gioitinh === 'Male' ? 'Nam' : '') + (v.the && v.the.length ? ' · ' + esc(v.the.slice(0, 2).join(', ')) : '') + '</small></span>' +
+        (v.nghe ? '<button class="pl" type="button" data-nghe="' + esc(v.nghe) + '" aria-label="Nghe thử">▶</button>' : '') + '</div>';
+    }).join('') : '<p class="hint">Không có giọng phù hợp.</p>';
+  }
+  function loadVoices() {
+    $('voices').innerHTML = '<p class="hint">Đang tải giọng…</p>';
+    api('voices?prov=' + prov + '&lang=' + lang).then(function (j) { V = j.voices; if (tab !== 'hoithoai' && !V.some(function (v) { return v.id === voice; })) voice = V[0] ? V[0].id : ''; paintVoices(); })
+      .catch(function (e) { V = []; $('voices').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+  }
+  $('voices').addEventListener('click', function (e) {
+    var pl = e.target.closest('[data-nghe]'); if (pl) { e.stopPropagation(); player.src = pl.dataset.nghe; player.play().catch(function () {}); return; }
+    var c = e.target.closest('[data-v]'); if (!c) return;
+    if (tab === 'hoithoai') { if (!curSpk) return; spk[curSpk] = { voice: c.dataset.v, prov: prov, ten: vname(c.dataset.v) }; paintSpk(); } else voice = c.dataset.v;
+    paintVoices();
+  });
+  function seg(id, set) { $(id).onclick = function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; $(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); set(b.dataset.v); }; }
+  function setProv(v) { prov = v; $$('#prov button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === v); }); $('pitchRow').hidden = prov === 'elevenlabs'; loadVoices(); }
+  seg('prov', setProv); seg('lang', function (v) { lang = v; loadVoices(); }); seg('gt', function (v) { gt = v; paintVoices(); });
+  /* ---------- hội thoại ---------- */
+  function names() { var n = []; $('dtxt').value.split('\n').forEach(function (l) { var m = l.match(/^\s*([^:\n]{1,20}):/); if (m && n.indexOf(m[1].trim()) < 0) n.push(m[1].trim()); }); return n.slice(0, 6); }
+  function paintSpk() {
+    var n = names(); if (n.indexOf(curSpk) < 0) curSpk = n[0] || '';
+    $('spks').innerHTML = n.length ? n.map(function (x) { var s = spk[x]; return '<div class="spk"><button class="btn' + (x === curSpk ? ' pri' : '') + '" type="button" data-spk="' + esc(x) + '">' + esc(x) + '</button><span class="hint">' + (s ? '🎙️ ' + esc(s.ten) + ' · ' + esc(s.prov) : 'Chưa chọn giọng — bấm tên rồi chọn giọng bên phải') + '</span></div>'; }).join('') : '<p class="hint">Chưa thấy người nói nào. Viết theo mẫu "Tên: câu nói".</p>';
+    $('vT').textContent = curSpk ? 'Giọng cho ' + curSpk : 'Chọn giọng';
+  }
+  $('dtxt').oninput = paintSpk; $('spks').onclick = function (e) { var b = e.target.closest('[data-spk]'); if (!b) return; curSpk = b.dataset.spk; paintSpk(); paintVoices(); };
+  /* ---------- tab ---------- */
+  var FILE = { doigiong: ['🔄 File giọng nói cần đổi', 'MP3/WAV/M4A, tối đa 10 MB (~1 phút)', 'audio/*'], chuchu: ['📄 File cần chuyển thành chữ', 'Âm thanh hoặc video, tối đa 20 MB', 'audio/*,video/*'], longtieng: ['🎬 Video / âm thanh cần lồng tiếng', 'MP4/MOV/MP3, tối đa 30 MB — rất tốn tín dụng, mỗi ngày 1 lượt', 'video/*,audio/*'] };
+  function setTab(t) {
+    tab = t; $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+    $$('[data-p]').forEach(function (p) { p.classList.toggle('hidden', !(p.dataset.p === t || (p.dataset.p === 'file' && FILE[t]))); });
+    $('vpanel').classList.toggle('hidden', t === 'chuchu'); $('tune').classList.toggle('hidden', !(t === 'doc' || t === 'hoithoai'));
+    $('optCC').classList.toggle('hidden', t !== 'chuchu'); $('optDG').classList.toggle('hidden', t !== 'doigiong'); $('optLT').classList.toggle('hidden', t !== 'longtieng');
+    if (FILE[t]) { $('fT').textContent = FILE[t][0]; $('fH').textContent = FILE[t][1]; $('file').accept = FILE[t][2]; }
+    $('go').textContent = { doc: '✨ Tạo giọng đọc', hoithoai: '✨ Tạo hội thoại', doigiong: '🔄 Đổi giọng', chuchu: '📄 Chuyển thành chữ', longtieng: '🎬 Lồng tiếng' }[t];
+    // Đổi giọng chỉ dùng giọng ElevenLabs; lồng tiếng không dùng ElevenLabs shared ở đây → MiniMax
+    $$('#prov button').forEach(function (b) { b.disabled = (t === 'doigiong' && b.dataset.v !== 'elevenlabs'); });
+    if (t === 'doigiong' && prov !== 'elevenlabs') setProv('elevenlabs'); else if (t === 'longtieng' && prov === 'elevenlabs') setProv('minimax'); else paintVoices();
+    if (t === 'hoithoai') paintSpk(); else $('vT').textContent = t === 'doigiong' ? 'Đổi sang giọng' : t === 'longtieng' ? 'Giọng lồng tiếng' : 'Chọn giọng';
+    $('out').hidden = true;
+  }
+  $('tabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t); };
+  $('file').onchange = function () { file = this.files[0] || null; $('fN').innerHTML = file ? '<b>' + esc(file.name) + '</b><br><small>' + (file.size / 1048576).toFixed(1) + ' MB · bấm để đổi file</small>' : '<b>Bấm để chọn file</b>'; };
+  $('txt').oninput = function () { $('cnt').textContent = $('txt').value.length.toLocaleString('vi-VN') + ' / 1.500 ký tự'; };
+  $('speed').oninput = function () { $('speedV').textContent = (+$('speed').value).toFixed(1) + 'x'; };
+  $('pitch').oninput = function () { $('pitchV').textContent = $('pitch').value; };
+  /* ---------- hạn mức ---------- */
+  function quota() {
+    if (!tok()) { $('quota').textContent = 'Đăng nhập tài khoản TGU để dùng công cụ.'; return; }
+    api('han-muc').then(function (j) { LIM = j; var u = j.da_dung, m = j.toi_da;
+      $('quota').innerHTML = 'Còn hôm nay: <b>' + ((m.tts || 0) - (u.tts || 0)) + '</b> lượt đọc (' + (m.chars - u.chars).toLocaleString('vi-VN') + ' ký tự) · <b>' + ((m.hoithoai || 0) - (u.hoithoai || 0)) + '</b> lượt hội thoại · <b>' + (m.doigiong - u.doigiong) + '</b> lượt đổi giọng · <b>' + (m.chuchu - u.chuchu) + '</b> lượt chuyển chữ · <b>' + (m.longtieng - u.longtieng) + '</b> lượt lồng tiếng'; }).catch(function () {});
+  }
+  /* ---------- chạy ---------- */
+  function show(t, cls) { $('out').hidden = false; $('st').className = cls || 'hint'; $('st').textContent = t; }
+  function done() { $('go').disabled = false; quota(); }
+  function poll(id) {
+    var n = 0;
+    (function tick() {
+      api('ket-qua/' + id).then(function (r) {
+        $('pg').style.width = Math.max(8, r.progress || 0) + '%';
+        if (r.status === 'completed') {
+          $('pg').style.width = '100%'; show('✅ Xong!'); var h = '';
+          if (r.audio) { var vid = /\.mp4(\?|$)/.test(r.audio); h += vid ? '<video controls src="' + esc(r.audio) + '"></video>' : '<audio controls autoplay src="' + esc(r.audio) + '"></audio>'; h += '<a class="btn" style="display:block;text-align:center;margin-top:8px" href="' + esc(r.audio) + '" download target="_blank" rel="noopener">⬇ Tải ' + (vid ? 'video' : 'MP3') + '</a>'; }
+          if (r.text) h += '<pre class="tx">' + esc(r.text) + '</pre><button class="btn" type="button" id="cpT" style="width:100%;margin-top:8px">📋 Sao chép chữ</button>';
+          if (r.srt) h += /^https?:/.test(r.srt) ? '<a class="btn" style="display:block;text-align:center;margin-top:8px" href="' + esc(r.srt) + '" target="_blank" rel="noopener">⬇ Tải phụ đề SRT</a>' : '<button class="btn" type="button" id="dlS" style="width:100%;margin-top:8px">⬇ Tải phụ đề SRT</button>';
+          $('res').innerHTML = h;
+          if ($('cpT')) $('cpT').onclick = function () { navigator.clipboard.writeText(r.text); this.textContent = '✅ Đã sao chép'; };
+          if ($('dlS')) $('dlS').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.srt], { type: 'text/plain' })); a.download = 'phu-de.srt'; a.click(); };
+          done();
+        } else if (r.status === 'failed') { show('Thất bại: ' + (r.error || 'không rõ lý do'), 'err'); done(); }
+        else if (++n > 300) { show('Lâu quá chưa xong, thử lại sau ít phút.', 'err'); done(); }
+        else { show('⏳ Đang xử lý… ' + (r.progress || 0) + '%'); setTimeout(tick, n < 30 ? 2000 : 5000); }
+      }).catch(function (e) { show(e.message, 'err'); done(); });
+    })();
+  }
+  $('go').onclick = function () {
+    if (!tok()) { if (window.CCTK) CCTK.login(); return; }
+    var p, s = { speed: +$('speed').value, pitch: +$('pitch').value };
+    if (tab === 'doc') {
+      var text = $('txt').value.trim(); if (text.length < 2) return show('Nhập nội dung cần đọc trước nhé.', 'err'); if (!voice) return show('Chọn một giọng ở bên phải.', 'err');
+      p = api('tao', { text: text, voice: voice, prov: prov, lang: lang, speed: s.speed, pitch: s.pitch, srt: $('srt').checked });
+    } else if (tab === 'hoithoai') {
+      var n = names(); if (n.length < 2) return show('Kịch bản cần ít nhất 2 người nói (dạng "Tên: câu nói").', 'err');
+      var sp = {}; for (var i = 0; i < n.length; i++) { if (!spk[n[i]]) return show('Chưa chọn giọng cho ' + n[i] + '.', 'err'); sp[n[i]] = { voice: spk[n[i]].voice, prov: spk[n[i]].prov, speed: s.speed, pitch: s.pitch }; }
+      p = api('hoithoai', { text: $('dtxt').value.trim(), speakers: sp, lang: lang });
+    } else {
+      if (!file) return show('Chọn file trước nhé.', 'err');
+      var fd = new FormData(); fd.append('file', file);
+      if (tab === 'chuchu') { fd.append('lang', $('sttLang').value); fd.append('nguoi', $('diar').checked ? '1' : '0'); }
+      else { if (!voice) return show('Chọn giọng ở bên phải.', 'err'); fd.append('voice', voice); fd.append('prov', prov); }
+      if (tab === 'doigiong') fd.append('noise', $('noise').checked ? '1' : '0');
+      if (tab === 'longtieng') { if (!confirm('Lồng tiếng rất tốn tín dụng và mỗi ngày bạn chỉ có 1 lượt. Tiếp tục?')) return; fd.append('src', $('ltSrc').value); fd.append('dst', $('ltDst').value); }
+      p = api(tab, fd);
+    }
+    $('go').disabled = true; $('res').innerHTML = ''; $('pg').style.width = '5%'; show('⏳ Đang gửi…');
+    p.then(function (j) { poll(j.id); }).catch(function (e) { show(e.message, 'err'); done(); $('pg').style.width = '0'; });
+  };
+  addEventListener('cc:login', quota); addEventListener('cc:logout', quota);
+  setTab('doc'); loadVoices(); setTimeout(quota, 600);
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
