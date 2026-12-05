@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cờ tướng — Trò chơi TGU</title>
+<meta name="description" content="Chơi cờ tướng 2D miễn phí: với máy (Dễ, Vừa, Khó) hoặc 2 người cùng máy. Đủ luật: tướng trong cung, cản mã, cản tượng, pháo cách ngòi, lộ mặt tướng.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f6e3bd' stroke='%23c0392b' stroke-width='6'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23c0392b'%3E%E5%B8%A5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+:root{--wood:#e9c98f;--wood2:#d9b274;--ln:#6b4321;--sel:rgba(255,214,10,.75);--last:rgba(70,160,255,.75)}
+html[data-kvmode=dark]{--wood:#d6b27a;--wood2:#c49a5c;--ln:#55331a}
+.board-wrap{position:relative;width:min(92vw,600px,calc((100dvh - 230px) * .9));min-width:270px;aspect-ratio:9/10;border-radius:12px;
+  background:linear-gradient(135deg,var(--wood),var(--wood2));box-shadow:0 0 0 6px #6b4321,0 0 0 8px #3f2511,var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (max-width:900px){.board-wrap{width:min(96vw,540px)}}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr)}
+.pt{position:relative;display:grid;place-items:center;cursor:pointer}
+.pc{position:relative;z-index:3;width:88%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  font:900 clamp(15px,4.6vw,30px)/1 "Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  background:radial-gradient(circle at 35% 30%,#fff8e6,#f3dcae 60%,#d9b67a);box-shadow:0 3px 0 #a47a3f,0 5px 8px rgba(0,0,0,.35);transition:transform .12s}
+.pc::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px solid currentColor;opacity:.75}
+.pc.r{color:#c0281f}.pc.b{color:#1d1a17}
+.pt.sel .pc{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 3px var(--sel),0 6px 0 #a47a3f,0 9px 12px rgba(0,0,0,.35)}
+.pt.last::after{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--last);z-index:2}
+.pt.chk .pc{box-shadow:0 0 0 4px #ff2d2d,0 0 18px 4px rgba(255,40,40,.8),0 3px 0 #a47a3f;animation:chk 1s infinite}
+@keyframes chk{50%{box-shadow:0 0 0 4px #ff2d2d,0 0 6px 1px rgba(255,40,40,.5),0 3px 0 #a47a3f}}
+.pt .dot{position:absolute;width:28%;aspect-ratio:1;border-radius:50%;background:rgba(30,140,60,.75);box-shadow:0 0 0 3px rgba(255,255,255,.55);z-index:4}
+.pt .ring{position:absolute;width:94%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(220,30,30,.8);z-index:4}
+.pt.hint .pc,.pt.hint .dot{outline:3px solid #22c55e;outline-offset:2px}
+.pt.hintTo::before{content:"";position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:#22c55e;opacity:.8;z-index:2}
+.cap span{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;letter-spacing:0;margin-right:1px}
+.cap .r{color:#e0453b}.cap .b{color:var(--ink)}
+.rules{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}.rules li{margin:3px 0}.rules b{color:var(--ink)}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/trochoi/"><i>帥</i><span>Cờ tướng<small>TRÒ CHƠI TGU</small></span></a>
+  <a class="back" href="/trochoi/">← Trò chơi</a>
+</div></header>
+
+<main class="game">
+  <section class="stage">
+    <div class="who" id="whoTop"><span class="dot"></span><b></b><span class="cap"></span></div>
+    <div class="board-wrap">
+      <svg class="lines" viewBox="0 0 900 1000" aria-hidden="true">
+        <g stroke="var(--ln)" stroke-width="3" fill="none" stroke-linecap="square">
+          <rect x="50" y="50" width="800" height="900" stroke-width="5"/>
+          <path id="hz" d="M50 150H850M50 250H850M50 350H850M50 450H850M50 550H850M50 650H850M50 750H850M50 850H850"/>
+          <path d="M150 50V450M250 50V450M350 50V450M450 50V450M550 50V450M650 50V450M750 50V450M150 550V950M250 550V950M350 550V950M450 550V950M550 550V950M650 550V950M750 550V950"/>
+          <path d="M350 50L550 250M550 50L350 250M350 750L550 950M550 750L350 950"/>
+          <path id="marks" stroke-width="2.5"/>
+        </g>
+        <g font-size="56" fill="var(--ln)" font-family="Kaiti SC,STKaiti,KaiTi,Songti SC,serif" font-weight="700" text-anchor="middle" opacity=".8">
+          <text x="250" y="520">楚 河</text><text x="650" y="520">漢 界</text>
+        </g>
+      </svg>
+      <div class="board" id="board" role="grid" aria-label="Bàn cờ tướng"></div>
+    </div>
+    <div class="who" id="whoBot"><span class="dot"></span><b></b><span class="cap"></span></div>
+  </section>
+  <aside class="panel">
+    <div class="card"><div class="status" id="status">Đỏ đi trước</div></div>
+    <div class="card" id="tcCard"></div>
+    <div class="card">
+      <h3>⚙️ Chế độ chơi</h3>
+      <div class="seg" id="mode"><button data-m="ai" class="on">🤖 Với máy</button><button data-m="2p">👥 2 người</button><button data-m="on">🌐 Online</button></div>
+      <div id="aiOpts">
+        <div class="lbl">Độ khó</div>
+        <div class="seg" id="lv"><button data-l="1">Dễ</button><button data-l="2" class="on">Vừa</button><button data-l="3">Khó</button></div>
+        <div class="lbl">Bạn cầm quân</div>
+        <div class="seg" id="side"><button data-s="r" class="on">🔴 Đỏ</button><button data-s="b">⚫ Đen</button></div>
+      </div>
+      <div id="onOpts" hidden></div>
+      <div class="btns" style="margin-top:12px"><button class="btn pri" id="bNew">♻️ Ván mới</button><button class="btn" id="bUndo">↶ Đi lại</button></div>
+      <div class="btns" style="margin-top:8px"><button class="btn" id="bFlip">🔄 Lật bàn</button><button class="btn" id="bHint">💡 Gợi ý</button></div>
+      <p class="hint">Bấm vào quân rồi bấm giao điểm muốn đi. Chấm xanh là nước đi được; vòng đỏ là nước ăn quân. Ván cờ tự lưu trên máy.</p>
+    </div>
+    <div class="card"><h3>📜 Nước đi</h3><div class="moves" id="moves"></div></div>
+    <div class="card"><h3>📖 Luật nhanh</h3><ul class="rules">
+      <li><b>Tướng, Sĩ</b> chỉ đi trong cung. Hai tướng không được đối mặt trên cùng cột trống.</li>
+      <li><b>Tượng</b> đi chéo 2 ô, không qua sông, bị cản nếu có quân ở "mắt".</li>
+      <li><b>Mã</b> đi chữ nhật, bị cản nếu có quân ở "chân".</li>
+      <li><b>Pháo</b> đi như xe, muốn ăn phải nhảy qua đúng 1 quân.</li>
+      <li><b>Tốt</b> qua sông được đi ngang. Hết nước đi là <b>thua</b>.</li>
+    </ul></div>
+  </aside>
+</main>
+
+<div class="ov" id="ovEnd"><div class="dlg"><div class="big" id="endIc">🏆</div><h3 id="endT"></h3><p id="endP"></p><p class="endr" id="endR"></p><div class="btns"><button class="btn" id="endClose">Xem lại bàn</button><button class="btn pri" id="endNew">Ván mới</button></div></div></div>
+
+<script src="/congcu/tai-khoan.js"></script>
+<script src="/trochoi/xephang.js"></script>
+<script src="/trochoi/online.js"></script>
+<script src="/trochoi/cotuong/engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var CH = { K: '帥', A: '仕', B: '相', N: '傌', R: '俥', C: '炮', P: '兵', k: '將', a: '士', b: '象', n: '馬', r: '車', c: '砲', p: '卒' };
+  var NAME = { r: 'Đỏ', b: 'Đen' }, KEY = 'tgu-cotuong';
+  var S, hist = [], keys = [], sel = -1, flip = false, mode = 'ai', level = 2, side = 'r', busy = false, lastM = null, over = null, hintM = null, van = null, lui = false, goiy = false, starting = false, done = '', gen = 0;
+
+  /* dấu thập ở vị trí pháo & tốt */
+  (function () {
+    var d = '', pts = [[1, 2], [7, 2], [1, 7], [7, 7], [0, 3], [2, 3], [4, 3], [6, 3], [8, 3], [0, 6], [2, 6], [4, 6], [6, 6], [8, 6]];
+    pts.forEach(function (q) { var x = 50 + q[0] * 100, y = 50 + q[1] * 100, g = 8, l = 22;
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) { if ((q[0] === 0 && s[0] < 0) || (q[0] === 8 && s[0] > 0)) return;
+        d += 'M' + (x + s[0] * (g + l)) + ' ' + (y + s[1] * g) + 'H' + (x + s[0] * g) + 'V' + (y + s[1] * (g + l)); }); });
+    $('marks').setAttribute('d', d);
+  })();
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ moves: mode === 'on' ? [] : hist.map(function (h) { return h.id; }), mode: mode, level: level, side: side, flip: flip, van: van, lui: lui, goiy: goiy, done: done })); } catch (e) {} }
+  function mid(m) { return m.f + '-' + m.t; }
+  function findMove(s, id) { return Xiangqi.legal(s).filter(function (m) { return mid(m) === id; })[0]; }
+  function reset() { van = null; lui = false; goiy = false; done = ''; starting = false; gen++; S = Xiangqi.fromFEN(Xiangqi.START); hist = []; keys = [Xiangqi.posKey(S)]; sel = -1; lastM = null; over = null; hintM = null; flip = mode === 'ai' && side === 'b'; }
+  function play(m) {
+    hist.push({ s: S, m: m, n: Xiangqi.notation(S, m), id: mid(m) });
+    S = Xiangqi.make(S, m); keys.push(Xiangqi.posKey(S)); lastM = m; sel = -1; hintM = null;
+    over = Xiangqi.result(S, keys);
+    save(); render();
+    if (mode === 'on') { TCO.send(MID(m), hist.length - 1); return; }
+    if (over) { rankEnd(); setTimeout(showEnd, 350); }
+    else if (mode === 'ai' && S.turn !== side) aiMove();
+  }
+  function aiMove() { busy = true; render(); setTimeout(function () { var m = Xiangqi.bestMove(S, level); busy = false; if (m) play(m); else render(); }, 220); }
+  function undo() {
+    if (busy || !hist.length || mode === 'on') return;
+    if (!guard('Đi lại')) return; if (mode === 'ai') lui = true;
+    var n = mode === 'ai' ? (S.turn === side ? 2 : 1) : 1;
+    while (n-- > 0 && hist.length) { var h = hist.pop(); S = h.s; keys.pop(); }
+    lastM = hist.length ? hist[hist.length - 1].m : null; over = null; sel = -1; hintM = null; save(); render();
+  }
+  function capturedBy(col) {
+    var start = { R: 2, C: 2, N: 2, B: 2, A: 2, P: 5 }, cnt = {}, opp = col === 'r' ? 'b' : 'r', out = '';
+    S.b.forEach(function (p) { if (p && Xiangqi.colorOf(p) === opp) cnt[p.toUpperCase()] = (cnt[p.toUpperCase()] || 0) + 1; });
+    'RCNBAP'.split('').forEach(function (k) { var miss = start[k] - (cnt[k] || 0), p = opp === 'r' ? k : k.toLowerCase(); for (var i = 0; i < miss; i++) out += '<span class="' + opp + '">' + CH[p] + '</span>'; });
+    return out;
+  }
+  /* ---------- Đấu online ---------- */
+  var MID = mid, ONAME = { r: 'Đỏ', b: 'Đen' }, onId = null;
+  function showOpts() { $('aiOpts').hidden = mode !== 'ai'; $('onOpts').hidden = mode !== 'on'; }
+  function enterOnline() { $('ovEnd').classList.remove('open'); reset(); onId = null; save(); render(); TCO.enter(); }
+  function onSync(v, big) {
+    if (mode !== 'on') return;
+    var keep = flip; reset();
+    if (!v) { onId = null; render(); return; }
+    if (onId !== v.id) { flip = v.ben === 'b'; onId = v.id; } else flip = keep;
+    v.moves.forEach(function (id) { var m = Xiangqi.legal(S).filter(function (x) { return MID(x) === id; })[0]; if (!m) return; hist.push({ s: S, m: m, n: Xiangqi.notation(S, m), id: mid(m) }); S = Xiangqi.make(S, m); keys.push(Xiangqi.posKey(S)); lastM = m; });
+    over = v.tt === 'xong' ? { kind: 'online', v: v } : null;
+    render();
+    if (over && big) { $('endR').textContent = v.kq === 'huy' ? '' : '📊 Kết quả đã vào bảng xếp hạng online.'; setTimeout(showEnd, 300); }
+  }
+  function onName(col) {
+    var v = TCO.view(); if (!v || v.tt === 'cho') return '👤 ' + NAME[col];
+    var idx = v.sides[0] === col ? 1 : 2, pl = idx === 1 ? v.p1 : v.p2;
+    return (v.toi === idx ? '🙂 Bạn' : '👤 ' + (pl ? pl.ten : '?')) + ' (' + NAME[col] + ')';
+  }
+  function onStatus() {
+    var v = TCO.view(); if (!v) return '🌐 Chọn cách tìm đối thủ ở bảng bên cạnh';
+    if (v.tt === 'cho') return '⏳ Đang chờ đối thủ vào…';
+    return v.ben === S.turn ? '🎯 Tới lượt bạn (' + NAME[S.turn] + ')' : '⏳ Đối thủ đang nghĩ…';
+  }
+  function onEnd(v) {
+    var R = { mate: 'Chiếu hết', stalemate: 'Hết nước đi (pat)', fifty: 'Luật 50 nước', idle: '60 nước liền không ai ăn quân', material: 'Không đủ quân chiếu hết', repeat: 'Lặp lại thế cờ 3 lần', thoathuan: 'Hai bên đồng ý hoà' };
+    if (v.kq === 'huy') return { ic: '🚫', t: 'Ván bị huỷ', p: 'Ván dừng trước khi mỗi bên đi đủ 1 nước nên không tính.' };
+    if (v.kq === 'd') return { ic: '🤝', t: 'Hoà cờ', p: R[v.lydo] || 'Hoà' };
+    var win = (v.kq === '1') === (v.toi === 1);
+    var why = v.lydo === 'hetgio' ? (win ? 'Đối thủ hết giờ' : 'Bạn hết giờ') : v.lydo === 'dauhang' ? (win ? 'Đối thủ đầu hàng' : 'Bạn đã đầu hàng') : (R[v.lydo] || '');
+    return { ic: win ? '🏆' : '😵', t: win ? 'Bạn thắng!' : 'Bạn thua', p: why + ' · sau ' + Math.ceil(v.n / 2) + ' nước' };
+  }
+  function ranked() { return mode === 'ai' && !!van && !lui && !goiy && !done; }
+  function guard(what) { return !ranked() || over || confirm('Dùng ' + what + ' thì ván này sẽ không được tính điểm xếp hạng. Tiếp tục?'); }
+  function startRank() {
+    if (mode !== 'ai' || !TCX.loggedIn()) return;
+    var g = gen; starting = true;
+    TCX.start(level, side).then(function (id) { if (g !== gen) return; starting = false; van = id; save(); TCX.paint(); });
+  }
+  function rankEnd() {
+    var r = $('endR'); r.textContent = '';
+    if (mode !== 'ai' || done) { if (done) r.textContent = done; return; }
+    if (!TCX.loggedIn()) { TCX.finish(null, []).then(function (t) { r.textContent = t; }); return; }
+    if (!ranked()) { r.textContent = 'Ván này không tính điểm xếp hạng.'; return; }
+    r.textContent = '⏳ Đang gửi kết quả lên bảng xếp hạng…';
+    TCX.finish(van, hist.map(function (h) { return h.id; })).then(function (t) { done = t; r.textContent = t; save(); TCX.paint(); });
+  }
+  function render() {
+    var legalFrom = sel >= 0 ? Xiangqi.legal(S).filter(function (m) { return m.f === sel; }) : [];
+    var chk = Xiangqi.inCheck(S) ? S.b.indexOf(S.turn === 'r' ? 'K' : 'k') : -1, h = '';
+    for (var vi = 0; vi < 90; vi++) {
+      var i = flip ? 89 - vi : vi, p = S.b[i];
+      var cls = 'pt' + (i === sel ? ' sel' : '') + (lastM && (i === lastM.f || i === lastM.t) ? ' last' : '') + (i === chk ? ' chk' : '') + (hintM && i === hintM.f ? ' sel' : '') + (hintM && i === hintM.t ? ' hintTo' : '');
+      var tgt = legalFrom.some(function (m) { return m.t === i; });
+      h += '<div class="' + cls + '" data-i="' + i + '" role="gridcell" aria-label="' + Xiangqi.sqName(i) + (p ? ' ' + CH[p] : '') + '">' +
+        (p ? '<span class="pc ' + Xiangqi.colorOf(p) + '">' + CH[p] + '</span>' : '') + (tgt ? (p ? '<span class="ring"></span>' : '<span class="dot"></span>') : '') + '</div>';
+    }
+    $('board').innerHTML = h;
+    var topCol = flip ? 'r' : 'b', botCol = flip ? 'b' : 'r';
+    [['whoTop', topCol], ['whoBot', botCol]].forEach(function (x) {
+      var el = $(x[0]), col = x[1]; el.setAttribute('data-side', mode === 'on' ? col : '');
+      el.querySelector('.dot').style.background = col === 'r' ? '#d9342b' : '#1d1a17';
+      el.querySelector('b').textContent = mode === 'on' ? onName(col) : mode === 'ai' ? (col === side ? '🙂 Bạn (' + NAME[col] + ')' : '🤖 Máy (' + NAME[col] + ' · ' + ['', 'Dễ', 'Vừa', 'Khó'][level] + ')') : '👤 Người chơi ' + NAME[col];
+      el.querySelector('.cap').innerHTML = capturedBy(col);
+      el.classList.toggle('turn', !over && S.turn === col);
+    });
+    var st = $('status');
+    if (over) { st.className = 'status win'; st.textContent = endText().t; }
+    else if (busy) { st.className = 'status'; st.innerHTML = '<span class="think">🤖 Máy đang nghĩ <i></i><i></i><i></i></span>'; }
+    else if (Xiangqi.inCheck(S)) { st.className = 'status chk'; st.textContent = '⚠️ Chiếu tướng! ' + NAME[S.turn] + ' phải đỡ'; }
+    else if (mode === 'on') { st.className = 'status'; st.textContent = onStatus(); }
+    else { st.className = 'status'; st.textContent = 'Lượt ' + NAME[S.turn] + (mode === 'ai' && S.turn === side ? ' — tới bạn' : ''); }
+    var mv = '';
+    for (var k = 0; k < hist.length; k += 2) mv += '<span class="n">' + (k / 2 + 1) + '.</span><span' + (k === hist.length - 1 ? ' class="last"' : '') + '>' + hist[k].n + '</span><span' + (k + 1 === hist.length - 1 ? ' class="last"' : '') + '>' + (hist[k + 1] ? hist[k + 1].n : '') + '</span>';
+    $('moves').innerHTML = mv || '<span style="grid-column:1/-1;color:var(--muted)">Chưa có nước nào</span>';
+    $('moves').scrollTop = 1e9;
+    $('bUndo').disabled = busy || !hist.length || mode === 'on';
+    $('bHint').disabled = busy || !!over || (mode === 'ai' && S.turn !== side) || mode === 'on';
+    TCX.paint();
+  }
+  function endText() {
+    if (!over) return {};
+    if (over.kind === 'online') return onEnd(over.v);
+    if (over.kind === 'mate') { var me = mode === 'ai' && over.winner === side, bot = mode === 'ai' && over.winner !== side;
+      return { ic: me ? '🏆' : bot ? '🤖' : '👑', t: (over.check ? 'Chiếu bí! ' : 'Hết nước đi! ') + NAME[over.winner] + ' thắng', p: me ? 'Xuất sắc, bạn đã thắng máy!' : bot ? 'Máy thắng ván này. Thử lại nhé!' : 'Ván cờ kết thúc sau ' + Math.ceil(hist.length / 2) + ' nước.' }; }
+    var D = { idle: '60 nước liền không ai ăn quân', material: 'Hai bên không còn quân tấn công', repeat: 'Lặp lại thế cờ 3 lần' };
+    return { ic: '🤝', t: 'Hoà cờ', p: D[over.kind] };
+  }
+  function showEnd() { var e = endText(); $('endIc').textContent = e.ic; $('endT').textContent = e.t; $('endP').textContent = e.p; $('ovEnd').classList.add('open'); }
+  $('board').addEventListener('click', function (e) {
+    var pt = e.target.closest('.pt'); if (!pt || busy || over) return;
+    if (mode === 'ai' && S.turn !== side) return;
+    if (mode === 'on' && !TCO.canMove(S.turn)) return;
+    var i = +pt.dataset.i, p = S.b[i];
+    if (sel >= 0) { var m = Xiangqi.legal(S).filter(function (m) { return m.f === sel && m.t === i; })[0]; if (m) { play(m); return; } }
+    sel = p && Xiangqi.colorOf(p) === S.turn && i !== sel ? i : -1; hintM = null; render();
+  });
+  function segSet(id, attr, val) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.classList.toggle('on', b.dataset[attr] === String(val)); }); }
+  $('mode').onclick = function (e) { var b = e.target.closest('[data-m]'); if (!b || b.dataset.m === mode) return; if (mode === 'on' && TCO.playing() && !confirm('Ván online vẫn đang tính giờ, rời đi có thể bị thua vì hết giờ. Tiếp tục?')) return; if (mode === 'on') TCO.leave(); mode = b.dataset.m; segSet('mode', 'm', mode); showOpts(); if (mode === 'on') enterOnline(); else newGame(); };
+  $('lv').onclick = function (e) { var b = e.target.closest('[data-l]'); if (!b) return; if (+b.dataset.l === level) return; if (hist.length && !over && !confirm('Đổi độ khó sẽ bắt đầu ván mới. Tiếp tục?')) return; level = +b.dataset.l; segSet('lv', 'l', level); newGame(); };
+  $('side').onclick = function (e) { var b = e.target.closest('[data-s]'); if (!b) return; side = b.dataset.s; segSet('side', 's', side); newGame(); };
+  function newGame() { $('ovEnd').classList.remove('open'); reset(); save(); startRank(); render(); if (mode === 'ai' && S.turn !== side) aiMove(); }
+  $('bNew').onclick = function () { if (mode === 'on') { if (TCO.playing()) return alert('Đang đấu online — bấm Đầu hàng nếu muốn kết thúc ván.'); TCO.lobby(); return; } if (hist.length && !over && !confirm('Bắt đầu ván mới? Ván đang chơi sẽ bị xoá.')) return; newGame(); };
+  $('endNew').onclick = function () { if (mode === 'on') { $('ovEnd').classList.remove('open'); TCO.find(); } else newGame(); }; $('endClose').onclick = function () { $('ovEnd').classList.remove('open'); };
+  $('bUndo').onclick = undo;
+  $('bFlip').onclick = function () { flip = !flip; save(); render(); };
+  $('bHint').onclick = function () { if (!guard('Gợi ý')) return; if (mode === 'ai') goiy = true; save(); $('bHint').disabled = true; setTimeout(function () { hintM = Xiangqi.bestMove(S, 3); render(); }, 30); };
+  addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } });
+
+  var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved) { mode = saved.mode || 'ai'; level = saved.level || 2; side = saved.side === 'b' ? 'b' : 'r'; }
+  if (/[?&]phong=/.test(location.search)) mode = 'on';
+  TCX.init({ game: 'cotuong', el: 'tcCard', state: function () { return { mode: mode, van: van, lui: lui, goiy: goiy, level: level, starting: starting, done: done }; }, onLogin: function () { if (mode === 'ai' && !van && !over && hist.length < 2) startRank(); } });
+  TCO.init({ game: 'cotuong', el: 'onOpts', names: ONAME, active: function () { return mode === 'on'; }, sync: onSync, onState: function () { render(); } });
+  segSet('mode', 'm', mode); segSet('lv', 'l', level); segSet('side', 's', side); showOpts();
+  reset();
+  if (saved && saved.moves && mode !== 'on') { flip = !!saved.flip; saved.moves.forEach(function (id) { var m = findMove(S, id); if (!m) return; hist.push({ s: S, m: m, n: Xiangqi.notation(S, m), id: id }); S = Xiangqi.make(S, m); keys.push(Xiangqi.posKey(S)); lastM = m; }); over = Xiangqi.result(S, keys); }
+  if (saved) { van = saved.van || null; lui = !!saved.lui; goiy = !!saved.goiy; done = saved.done || ''; }
+  if (mode === 'ai' && !van && !over && hist.length < 2) startRank();
+  render();
+  if (!over && mode === 'ai' && S.turn !== side) aiMove();
+  if (mode === 'on') enterOnline();
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
