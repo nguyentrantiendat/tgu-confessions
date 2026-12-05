@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiết kế UI/UX (FigCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>:root{--acc:#a259ff;--acc2:#0acf83}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cmp button{border:1px solid var(--line2);background:var(--bg);border-radius:10px;padding:8px 6px;font-size:12px;text-align:left}.cmp button:hover{border-color:var(--acc)}.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.sw button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line2)}</style>
+</head>
+<body>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/svged.js?v=1"></script>
+<script>
+(function(){
+var P='#6366f1';
+var T=function(x,y,text,fs,o){return Object.assign({type:'text',x:x,y:y,w:10,h:10,text:text,fs:fs,ff:'system-ui',fw:500,fill:'#0f172a',align:'left',op:1},o||{});};
+var R=function(x,y,w,h,fill,o){return Object.assign({type:'rect',x:x,y:y,w:w,h:h,fill:fill,stroke:'none',sw:0,op:1,r:0},o||{});};
+var E=function(x,y,w,h,fill,o){return Object.assign({type:'ellipse',x:x,y:y,w:w,h:h,fill:fill,stroke:'none',sw:0,op:1},o||{});};
+var C={
+ 'Nút chính':function(){return [R(0,0,200,52,P,{r:12,name:'Nút'}),T(48,14,'Bắt đầu ngay',18,{fill:'#ffffff',fw:700})];},
+ 'Nút viền':function(){return [R(0,0,200,52,'#ffffff',{r:12,stroke:P,sw:2}),T(62,14,'Tìm hiểu',18,{fill:P,fw:700})];},
+ 'Ô nhập':function(){return [T(0,0,'Email',14,{fill:'#334155',fw:600}),R(0,26,320,48,'#ffffff',{r:10,stroke:'#cbd5e1',sw:1.5}),T(16,40,'ban@gmail.com',16,{fill:'#94a3b8'})];},
+ 'Thanh tìm kiếm':function(){return [R(0,0,340,48,'#f1f5f9',{r:24}),T(18,13,'🔍  Tìm kiếm…',17,{fill:'#64748b'})];},
+ 'Thẻ (card)':function(){return [R(0,0,320,360,'#ffffff',{r:20,sh:true}),R(0,0,320,180,'#c7d2fe',{r:20}),R(0,160,320,20,'#c7d2fe'),T(20,200,'Tiêu đề thẻ',22,{fw:800}),T(20,238,'Mô tả ngắn gọn cho nội dung\nhiển thị trong thẻ này.',15,{fill:'#64748b',lh:1.4}),R(20,296,120,40,P,{r:10}),T(44,306,'Xem thêm',15,{fill:'#fff',fw:700})];},
+ 'Thanh điều hướng':function(){return [R(0,0,393,64,'#ffffff',{sh:true}),T(20,20,'TGU App',20,{fw:900,fill:P}),T(330,18,'☰',24)];},
+ 'Tab dưới':function(){return [R(0,0,393,80,'#ffffff',{sh:true}),T(34,14,'🏠',24),T(26,46,'Trang chủ',11,{fill:P,fw:700}),T(132,14,'🔍',24),T(127,46,'Tìm kiếm',11,{fill:'#64748b'}),T(228,14,'💬',24),T(225,46,'Tin nhắn',11,{fill:'#64748b'}),T(326,14,'👤',24),T(322,46,'Cá nhân',11,{fill:'#64748b'})];},
+ 'Avatar + tên':function(){return [E(0,0,56,56,'#fde68a'),T(16,12,'🙂',26),T(70,6,'Nguyễn Văn A',17,{fw:700}),T(70,32,'Sinh viên K18',14,{fill:'#64748b'})];},
+ 'Công tắc':function(){return [R(0,0,56,32,P,{r:16}),E(27,3,26,26,'#ffffff')];},
+ 'Hộp kiểm':function(){return [R(0,0,24,24,P,{r:6}),T(4,1,'✓',18,{fill:'#fff',fw:900}),T(36,2,'Ghi nhớ đăng nhập',16)];},
+ 'Nhãn (badge)':function(){return [R(0,0,72,28,'#dcfce7',{r:14}),T(14,5,'Mới ✨',14,{fill:'#15803d',fw:700})];},
+ 'Thông báo':function(){return [R(0,0,340,72,'#0f172a',{r:14,sh:true}),T(16,14,'✅ Đã lưu thành công',16,{fill:'#fff',fw:700}),T(16,40,'Thay đổi của bạn đã được cập nhật.',13,{fill:'#cbd5e1'})];},
+ 'Thanh trượt':function(){return [R(0,10,260,6,'#e2e8f0',{r:3}),R(0,10,150,6,P,{r:3}),E(140,3,20,20,'#ffffff',{stroke:P,sw:3})];},
+ 'Thanh tiến trình':function(){return [R(0,0,300,12,'#e2e8f0',{r:6}),R(0,0,190,12,'#22c55e',{r:6}),T(0,22,'Đang tải… 63%',13,{fill:'#64748b'})];}
+};
+var PAL=['#6366f1','#a259ff','#0acf83','#22c55e','#f24e1e','#ff7262','#facc15','#1abcfe','#0f172a','#334155','#64748b','#cbd5e1','#e2e8f0','#f1f5f9','#ffffff','#000000'];
+SvgEd.init({key:'figcraft',name:'FigCraft',icon:'🧩',id:'uiux',file:'giao-dien',fill:'#c7d2fe',radius:12,font:'system-ui',textColor:'#0f172a',bg:'#f8fafc',
+  presets:[{n:'iPhone 15',w:393,h:852},{n:'iPhone SE',w:375,h:667},{n:'Android',w:360,h:800},{n:'iPad',w:820,h:1180},{n:'Laptop',w:1280,h:800},{n:'Desktop',w:1440,h:900},{n:'Web Full HD',w:1920,h:1080},{n:'Biểu tượng app',w:1024,h:1024}],
+  tools:['select','rect','ellipse','line','arrow','text','image','pen','hand'],
+  panels:function(){return '<h4>🧱 Thành phần giao diện</h4><div class="cmp" id="cmp">'+Object.keys(C).map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join('')+'</div>'+
+    '<h4 style="margin-top:14px">🎨 Bảng màu <small style="text-transform:none;letter-spacing:0">(Shift: viền)</small></h4><div class="sw" id="sw">'+PAL.map(function(c){return '<button style="background:'+c+'" data-c="'+c+'" title="'+c+'"></button>';}).join('')+'</div>'+
+    '<h4 style="margin-top:14px">📤 Bàn giao</h4><div class="btns"><button class="btn" id="css">Chép CSS phần tử</button></div><div style="height:6px"></div>';},
+  onReady:function(api){
+    K.$('#cmp').onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;var it=C[b.dataset.k]();it.forEach(function(o){if(o.type==='text'){var ls=o.text.split('\n');o.w=Math.max.apply(null,ls.map(function(l){return l.length;}))*o.fs*.52;o.h=ls.length*o.fs*1.3;}});api.add(it,true);};
+    K.$('#sw').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;var s=api.selected();if(!s.length)return K.toast('Chọn phần tử trước');api.push();s.forEach(function(o){if(e.shiftKey){o.stroke=b.dataset.c;if(!o.sw)o.sw=2;}else o.fill=b.dataset.c;});api.render();};
+    K.$('#css').onclick=function(){var s=api.selected();if(!s.length)return K.toast('Chọn phần tử trước');var o=s[0],c=['width: '+Math.round(o.w)+'px;','height: '+Math.round(o.h)+'px;'];if(o.type==='text'){c=['font-family: '+o.ff+';','font-size: '+o.fs+'px;','font-weight: '+(o.fw||400)+';','color: '+o.fill+';','line-height: '+(o.lh||1.2)+';'];}else{if(o.fill&&o.fill!=='none')c.push('background: '+o.fill+';');if(o.r)c.push('border-radius: '+o.r+'px;');if(o.type==='ellipse')c.push('border-radius: 50%;');}if(o.sw&&o.stroke&&o.stroke!=='none')c.push('border: '+o.sw+'px '+(o.dash?'dashed':'solid')+' '+o.stroke+';');if(o.op!=null&&o.op<1)c.push('opacity: '+o.op+';');if(o.sh)c.push('box-shadow: 0 6px 16px rgba(0,0,0,.25);');if(o.rot)c.push('transform: rotate('+o.rot+'deg);');var t=c.join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){K.toast('Đã chép CSS');},function(){prompt('CSS:',t);});};
+    if(!api.doc().items.length){api.add(C['Thanh điều hướng']().concat([T(20,110,'Xin chào 👋',30,{fw:800,w:200,h:36}),T(20,152,'Bắt đầu thiết kế ứng dụng của bạn',16,{fill:'#64748b',w:300,h:20})]));K.$('#eInfo').textContent='Kéo thành phần từ bảng bên phải để dựng giao diện';}
+  }});
+})();
+</script>
+</body>
+</html>
