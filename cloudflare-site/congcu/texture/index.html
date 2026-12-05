@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vẽ texture 3D (TextureCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>
+:root{--acc:#c2672b;--acc2:#f59e0b}
+#view{position:absolute;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.vtabs{position:absolute;left:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap;z-index:2;max-width:70%}
+.uv{position:absolute;right:10px;bottom:10px;width:150px;height:150px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#222;z-index:2}
+.uv canvas{width:100%;height:100%;display:block}
+#cursor{position:absolute;pointer-events:none;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000;transform:translate(-50%,-50%);display:none;z-index:3}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.pal button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line2)}
+.smart{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.smart button{border:1px solid var(--line2);background:var(--bg);border-radius:9px;padding:7px 4px;font-size:11.5px}.smart button:hover{border-color:var(--acc)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>🖌️</i>TextureCraft</span>
+  <button class="tb" id="bModel" title="Mở mô hình OBJ / GLB / GLTF">📂 <span class="t">Mở mô hình</span></button>
+  <button class="tb" id="bTexIn" title="Nạp texture có sẵn">🖼️ <span class="t">Nạp texture</span></button>
+  <button class="tb pri" id="bPng" title="Xuất texture PNG">💾 <span class="t">Xuất texture</span></button>
+  <button class="tb" id="bGlb" title="Xuất mô hình đã tô (GLB)">🧊 <span class="t">GLB</span></button>
+  <span class="sep"></span>
+  <button class="tb" id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button>
+  <button class="tb" id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>
+  <button class="tb sideTg" id="bSide">☰</button>
+  <span class="fname" id="fname">Hình cầu</span>
+</header>
+<div class="mid">
+  <nav class="tools" id="tools">
+    <button class="tool on" data-t="brush" title="Cọ (B)">🖌️<span class="k">B</span></button>
+    <button class="tool" data-t="eraser" title="Tẩy về màu nền (E)">🧽<span class="k">E</span></button>
+    <button class="tool" data-t="pick" title="Hút màu (I)">💧<span class="k">I</span></button>
+    <button class="tool" data-t="decal" title="Dán ảnh / logo (D)">🏷️<span class="k">D</span></button>
+    <button class="tool" data-t="orbit" title="Xoay mô hình (R) — hoặc kéo chuột phải">🔄<span class="k">R</span></button>
+    <hr><button class="tool" id="bFill" title="Tô kín bằng màu đang chọn">🪣</button>
+  </nav>
+  <main class="stage"><div id="view"><div class="vtabs" id="shape"><button class="chip on" data-s="sphere">Cầu</button><button class="chip" data-s="cube">Hộp</button><button class="chip" data-s="torus">Xuyến</button><button class="chip" data-s="cyl">Trụ</button><button class="chip" data-s="knot">Nút</button><button class="chip" data-s="plane">Phẳng</button></div><div id="cursor"></div><div class="uv" title="Bản đồ UV (texture)"><canvas id="uvc"></canvas></div></div></main>
+  <aside class="side" id="side">
+    <h4>🖌️ Cọ</h4>
+    <div class="box">
+      <div class="row two"><span>Kênh vẽ</span><select class="fld" id="chan"><option value="color">Màu sắc</option><option value="rough">Độ nhám</option></select></div>
+      <div class="row two"><span>Màu</span><input type="color" id="col" value="#e11d48"></div>
+      <div class="pal" id="pal"></div>
+      <div class="row"><span>Cỡ</span><input type="range" id="sz" min="2" max="200" value="30"><output id="szo">30</output></div>
+      <div class="row"><span>Độ đậm</span><input type="range" id="op" min="5" max="100" value="80"><output id="opo">80</output></div>
+      <div class="row"><span>Độ cứng</span><input type="range" id="hd" min="0" max="100" value="40"><output id="hdo">40</output></div>
+      <div class="row"><span>Nhám (kênh nhám)</span><input type="range" id="rv" min="0" max="100" value="20"><output id="rvo">20</output></div>
+    </div>
+    <h4>🧪 Vật liệu thông minh (tô nền)</h4>
+    <div class="smart" id="smart"></div>
+    <h4 style="margin-top:14px">💡 Bề mặt</h4>
+    <div class="box">
+      <div class="row two"><span>Màu nền</span><input type="color" id="base" value="#d6d3d1"></div>
+      <div class="row"><span>Kim loại</span><input type="range" id="metal" min="0" max="100" value="0"><output id="metalo">0</output></div>
+      <div class="row"><span>Nhám chung</span><input type="range" id="rough" min="0" max="100" value="100"><output id="rougho">100</output></div>
+      <div class="row two"><span>Độ phân giải</span><select class="fld" id="res"><option>512</option><option selected>1024</option><option>2048</option></select></div>
+    </div>
+    <div class="box help">Kéo chuột trái để vẽ · kéo chuột phải (hoặc công cụ 🔄) để xoay · lăn chuột để phóng to · <kbd>[</kbd> <kbd>]</kbd> đổi cỡ cọ.<br>💻 Bản đầy đủ (lớp, mask, bake mesh map, PBR đầy đủ): chọn <b>Tải về máy tính</b> ở trang Công cụ (TextureCraft cho macOS).</div>
+  </aside>
+</div>
+<footer class="bot"><span id="info">Đang khởi động…</span><span class="r" id="ri"></span></footer>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/noise.js?v=1"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+const $=K.$;
+let S=1024,tool='brush';
+'#e11d48 #f97316 #facc15 #22c55e #06b6d4 #3b82f6 #8b5cf6 #ec4899 #ffffff #d6d3d1 #78716c #292524 #000000 #7c2d12 #14532d #1e3a8a'.split(' ').forEach(c=>$('#pal').insertAdjacentHTML('beforeend',`<button style="background:${c}" data-c="${c}"></button>`));
+$('#pal').onclick=e=>{const c=e.target.dataset.c;if(c){$('#col').value=c;if(tool!=='brush')setTool('brush');}};
+// ---------- texture
+const colC=document.createElement('canvas'),rgC=document.createElement('canvas');
+function initTex(keep){[colC,rgC].forEach(c=>{const old=keep&&c.width?(()=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);return o;})():null;c.width=c.height=S;const x=c.getContext('2d');if(old)x.drawImage(old,0,0,S,S);else{x.fillStyle=c===colC?$('#base').value:'#ffffff';x.fillRect(0,0,S,S);}});}
+initTex();
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;$('#view').appendChild(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#1a1726');scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight('#fff',1.6);sun.position.set(3,4,3);scene.add(sun);
+const cam=new THREE.PerspectiveCamera(40,1,.01,200);cam.position.set(0,.4,3.2);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+const mapT=new THREE.CanvasTexture(colC);mapT.colorSpace=THREE.SRGBColorSpace;mapT.anisotropy=8;const rgT=new THREE.CanvasTexture(rgC);
+const mat=new THREE.MeshStandardMaterial({map:mapT,roughnessMap:rgT,roughness:1,metalness:0});
+let root=new THREE.Group();scene.add(root);let meshes=[];
+const GEO={sphere:()=>new THREE.SphereGeometry(1,96,64),cube:()=>new THREE.BoxGeometry(1.4,1.4,1.4),torus:()=>new THREE.TorusGeometry(.8,.35,64,160),cyl:()=>new THREE.CylinderGeometry(.8,.8,1.7,96,1),knot:()=>new THREE.TorusKnotGeometry(.7,.24,256,48),plane:()=>new THREE.PlaneGeometry(2.4,2.4)};
+function setModel(obj,name){scene.remove(root);root=new THREE.Group();root.add(obj);scene.add(root);meshes=[];obj.traverse(o=>{if(o.isMesh){o.material=mat;meshes.push(o);}});
+  const b=new THREE.Box3().setFromObject(root),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=2/Math.max(s.x,s.y,s.z);root.scale.setScalar(k);root.position.copy(c.multiplyScalar(-k));ctl.target.set(0,0,0);cam.position.set(0,.4,3.2);
+  const noUV=meshes.some(m=>!m.geometry.attributes.uv);$('#fname').textContent=name;$('#info').textContent=noUV?'⚠️ Mô hình không có toạ độ UV — không vẽ được. Hãy UV-unwrap trong Blender trước.':'Kéo chuột trái trên mô hình để vẽ';}
+$('#shape').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;K.$$('#shape .chip').forEach(x=>x.classList.toggle('on',x===b));setModel(new THREE.Mesh(GEO[b.dataset.s](),mat),b.textContent);};
+setModel(new THREE.Mesh(GEO.sphere(),mat),'Hình cầu');
+function resize(){const r=$('#view').getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe($('#view'));
+const uvc=$('#uvc'),ux=uvc.getContext('2d');uvc.width=uvc.height=300;
+let dirty=true;function upd(){mapT.needsUpdate=true;rgT.needsUpdate=true;dirty=true;}
+R.setAnimationLoop(()=>{ctl.update();R.render(scene,cam);if(dirty){ux.drawImage($('#chan').value==='rough'?rgC:colC,0,0,300,300);dirty=false;}});
+// ---------- vẽ
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function hitAt(e){const r=R.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(meshes,false)[0];return h&&h.uv?h:null;}
+function setTool(t){tool=t;K.$$('#tools [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));ctl.mouseButtons={LEFT:t==='orbit'?THREE.MOUSE.ROTATE:null,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.touches={ONE:t==='orbit'?THREE.TOUCH.ROTATE:null,TWO:THREE.TOUCH.DOLLY_ROTATE};$('#cursor').style.display='none';}
+setTool('brush');
+$('#tools').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t);};
+const stamp=document.createElement('canvas');
+function brushTip(){const sz=+$('#sz').value*S/1024,h=+$('#hd').value/100,c=document.createElement('canvas'),d=Math.ceil(sz)*2+2;c.width=c.height=d;const x=c.getContext('2d'),g=x.createRadialGradient(d/2,d/2,0,d/2,d/2,sz);const col=tool==='eraser'?$('#base').value:$('#chan').value==='rough'?(v=>`rgb(${v},${v},${v})`)(Math.round($('#rv').value*2.55)):$('#col').value;
+  const rgb=x.fillStyle=col;g.addColorStop(0,col);g.addColorStop(Math.min(.99,h),col);g.addColorStop(1,'rgba(0,0,0,0)');
+  // màu trong suốt cùng sắc độ
+  x.fillStyle=g;x.beginPath();x.arc(d/2,d/2,sz,0,7);x.fill();if(h<.999){x.globalCompositeOperation='destination-in';const g2=x.createRadialGradient(d/2,d/2,0,d/2,d/2,sz);g2.addColorStop(0,'#000');g2.addColorStop(Math.min(.99,h),'#000');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.fillRect(0,0,d,d);}return c;}
+let tip=null,last=null,undo=[],redo=[],decalImg=null;
+function target(){return tool!=='eraser'&&$('#chan').value==='rough'?rgC:tool==='eraser'&&$('#chan').value==='rough'?rgC:colC;}
+function dab(u,v){const c=target().getContext('2d'),x=u*S,y=(1-v)*S;c.globalAlpha=+$('#op').value/100*.6;
+  const draw=(px,py)=>{c.drawImage(tip,px-tip.width/2,py-tip.height/2);if(px<tip.width)c.drawImage(tip,px+S-tip.width/2,py-tip.height/2);if(px>S-tip.width)c.drawImage(tip,px-S-tip.width/2,py-tip.height/2);};
+  if(last&&Math.hypot(last[0]-x,last[1]-y)<S*.15){const d=Math.hypot(last[0]-x,last[1]-y),st=Math.max(1,tip.width/8),n=Math.ceil(d/st);for(let i=1;i<=n;i++)draw(last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n);}else draw(x,y);
+  c.globalAlpha=1;last=[x,y];upd();}
+function snap(){const t=target();undo.push({c:t,d:t.getContext('2d').getImageData(0,0,S,S)});if(undo.length>20)undo.shift();redo=[];}
+let painting=false;
+R.domElement.addEventListener('pointerdown',e=>{if(e.button!==0||tool==='orbit')return;const h=hitAt(e);if(!h)return;
+  if(tool==='pick'){const c=($('#chan').value==='rough'?rgC:colC).getContext('2d').getImageData(Math.floor(h.uv.x*S)%S,Math.floor((1-h.uv.y)*S)%S,1,1).data;if($('#chan').value==='rough'){$('#rv').value=Math.round(c[0]/2.55);$('#rvo').textContent=$('#rv').value;}else $('#col').value='#'+[c[0],c[1],c[2]].map(v=>v.toString(16).padStart(2,'0')).join('');setTool('brush');return;}
+  if(tool==='decal'){if(!decalImg){K.pick('image/*').then(f=>f[0]&&K.readURL(f[0]).then(K.loadImg).then(im=>{decalImg=im;K.toast('Đã chọn ảnh — bấm lên mô hình để dán');}));return;}snap();const c=colC.getContext('2d'),w=+$('#sz').value*4*S/1024,hh=w*decalImg.height/decalImg.width;c.globalAlpha=+$('#op').value/100;c.drawImage(decalImg,h.uv.x*S-w/2,(1-h.uv.y)*S-hh/2,w,hh);c.globalAlpha=1;upd();return;}
+  R.domElement.setPointerCapture(e.pointerId);snap();tip=brushTip();last=null;painting=true;dab(h.uv.x,h.uv.y);});
+R.domElement.addEventListener('pointermove',e=>{const cur=$('#cursor');if(tool==='orbit'){cur.style.display='none';return;}const h=hitAt(e);if(h){const r=$('#view').getBoundingClientRect();cur.style.display='block';cur.style.left=(e.clientX-r.left)+'px';cur.style.top=(e.clientY-r.top)+'px';const ppu=R.domElement.clientHeight/(2*h.distance*Math.tan(cam.fov*Math.PI/360)),px=2*(+$('#sz').value/1024)*2*Math.PI*.55*ppu*(tool==='decal'?2:1);cur.style.width=cur.style.height=Math.max(6,Math.min(400,px))+'px';}else cur.style.display='none';
+  if(painting){if(h)dab(h.uv.x,h.uv.y);else last=null;}});
+addEventListener('pointerup',()=>{painting=false;last=null;});
+R.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+$('#bUndo').onclick=()=>{const u=undo.pop();if(!u)return;redo.push({c:u.c,d:u.c.getContext('2d').getImageData(0,0,S,S)});u.c.getContext('2d').putImageData(u.d,0,0);upd();};
+$('#bRedo').onclick=()=>{const u=redo.pop();if(!u)return;undo.push({c:u.c,d:u.c.getContext('2d').getImageData(0,0,S,S)});u.c.getContext('2d').putImageData(u.d,0,0);upd();};
+$('#bFill').onclick=()=>{snap();const c=target().getContext('2d');c.fillStyle=$('#chan').value==='rough'?(v=>`rgb(${v},${v},${v})`)(Math.round($('#rv').value*2.55)):$('#col').value;c.fillRect(0,0,S,S);upd();};
+// ---------- vật liệu thông minh
+$('#smart').innerHTML=Object.keys(Proc.TYPES).map(k=>`<button data-k="${k}">${Proc.TYPES[k].n}</button>`).join('');
+$('#smart').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const T=Proc.TYPES[b.dataset.k];$('#info').textContent='Đang tạo '+T.n+'…';setTimeout(()=>{undo.push({c:colC,d:colC.getContext('2d').getImageData(0,0,S,S)});undo.push({c:rgC,d:rgC.getContext('2d').getImageData(0,0,S,S)});const m=Proc.generate(b.dataset.k,{scale:1.5,gap:.1,turb:1,bump:3,rough:.55,ao:.5,seed:Math.floor(Math.random()*900)+1,A:T.A,B:T.B,C:T.C},Math.min(S,1024));colC.getContext('2d').drawImage(m.albedo,0,0,S,S);rgC.getContext('2d').drawImage(m.roughness,0,0,S,S);upd();$('#info').textContent='Đã tô nền '+T.n+' — vẽ thêm chi tiết lên trên';},20);};
+// ---------- thiết lập
+[['sz','szo'],['op','opo'],['hd','hdo'],['rv','rvo']].forEach(([a,b])=>$('#'+a).oninput=function(){$('#'+b).textContent=this.value;});
+$('#metal').oninput=function(){$('#metalo').textContent=this.value;mat.metalness=this.value/100;};
+$('#rough').oninput=function(){$('#rougho').textContent=this.value;mat.roughness=this.value/100;};
+$('#chan').onchange=()=>{dirty=true;$('#info').textContent=$('#chan').value==='rough'?'Đang vẽ kênh ĐỘ NHÁM: trắng = nhám, đen = bóng loáng':'Đang vẽ kênh MÀU';};
+$('#res').onchange=function(){S=+this.value;initTex(true);mapT.dispose();rgT.dispose();mapT.image=colC;rgT.image=rgC;upd();undo=[];redo=[];$('#ri').textContent=S+'×'+S;};
+$('#base').onchange=function(){if(confirm('Tô lại toàn bộ bằng màu nền mới? (Xoá nét đã vẽ)')){snap();const c=colC.getContext('2d');c.fillStyle=this.value;c.fillRect(0,0,S,S);upd();}};
+// ---------- tệp
+$('#bPng').onclick=()=>{K.dlCanvas(colC,'texture_basecolor.png');setTimeout(()=>K.dlCanvas(rgC,'texture_roughness.png'),400);K.toast('Đã xuất 2 bản đồ: màu + độ nhám');};
+$('#bGlb').onclick=()=>{new GLTFExporter().parse(root,g=>K.dl(new Blob([g],{type:'model/gltf-binary'}),'mo-hinh-da-to.glb'),()=>K.toast('Lỗi xuất GLB'),{binary:true});};
+$('#bTexIn').onclick=()=>K.pick('image/*').then(f=>f[0]&&K.readURL(f[0]).then(K.loadImg).then(im=>{snap();colC.getContext('2d').drawImage(im,0,0,S,S);upd();}));
+$('#bModel').onclick=()=>K.pick('.obj,.glb,.gltf').then(f=>{f=f[0];if(!f)return;$('#info').textContent='Đang mở '+f.name+'…';const url=URL.createObjectURL(f);
+  if(/\.obj$/i.test(f.name))new OBJLoader().load(url,o=>setModel(o,f.name),undefined,()=>K.toast('Không đọc được OBJ'));
+  else new GLTFLoader().load(url,g=>setModel(g.scene,f.name),undefined,()=>K.toast('Không đọc được GLB/GLTF (file .gltf cần đóng gói thành .glb)'));
+  K.$$('#shape .chip').forEach(x=>x.classList.remove('on'));});
+K.sideToggle($('#bSide'),$('#side'));
+addEventListener('keydown',e=>{if(K.isTyping(e))return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(c&&k==='z'){e.preventDefault();e.shiftKey?$('#bRedo').click():$('#bUndo').click();}else if(c&&k==='y'){e.preventDefault();$('#bRedo').click();}else if(k==='['){$('#sz').value=Math.max(2,+$('#sz').value-4);$('#szo').textContent=$('#sz').value;}else if(k===']'){$('#sz').value=+$('#sz').value+4;$('#szo').textContent=$('#sz').value;}else{const m={b:'brush',e:'eraser',i:'pick',d:'decal',r:'orbit'}[k];if(m&&!c)setTool(m);}});
+$('#ri').textContent=S+'×'+S;
+window.__tex={colC,hitAt,dab:(u,v)=>{tip=brushTip();last=null;dab(u,v);}};
+</script>
+</body>
+</html>
