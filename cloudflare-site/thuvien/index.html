@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TGU Library — Thư viện ảnh trường</title>
+<meta name="description" content="TGU Library: thư viện hình ảnh Trường Đại học Tiền Giang do chính sinh viên chụp và đăng tải — khuôn viên, sự kiện, lớp học, câu lạc bộ, kỷ niệm.">
+<meta name="theme-color" content="#0d0a17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d0a17;--bg2:#120e1f;--card:#17122a;--card2:#1f1836;--ink:#f4f0ff;--muted:#a9a0c4;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--soft:rgba(255,255,255,.05);
+  --brand:#d97706;--brand2:#db2777;--r:18px;color-scheme:dark}
+html[data-kvmode=light]{--bg:#faf8f4;--bg2:#f1ede6;--card:#ffffff;--card2:#f6f3ee;--ink:#1d1726;--muted:#5d5670;--line:#e8e3da;--line2:#d8d1c4;--soft:#f3efe8;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}input,textarea,select{font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px;padding-top:env(safe-area-inset-top)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;flex:1;min-width:0}
+.logo i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 22px -8px var(--brand2)}
+.logo small{display:block;font-weight:700;font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.back{font-size:14px;font-weight:700;color:var(--muted);padding:8px 12px;border-radius:12px;border:1px solid var(--line);white-space:nowrap}
+.up-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font-weight:900;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2));box-shadow:0 10px 24px -12px var(--brand2);white-space:nowrap}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:40px 0 26px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;z-index:-1;background:radial-gradient(600px 300px at 20% 30%,color-mix(in srgb,var(--brand) 28%,transparent),transparent 70%),radial-gradient(500px 300px at 80% 20%,color-mix(in srgb,var(--brand2) 24%,transparent),transparent 70%)}
+.hero h1{margin:0;font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:900}
+.hero h1 span{background:linear-gradient(110deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:10px 0 0;color:var(--muted);max-width:620px;font-size:clamp(15px,2vw,17px)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}.stats b{color:var(--ink);font-size:16px}
+.notice{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:8px 12px;border-radius:12px;font-size:13px;background:var(--soft);border:1px solid var(--line)}
+/* thanh lọc */
+.bar{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.chip small{font-weight:800;opacity:.85;margin-left:4px}
+.chip.on{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--brand),var(--brand2))}
+.srch{position:relative;width:220px}.srch input{width:100%;padding:8px 12px 8px 34px;border-radius:999px;border:1px solid var(--line2);background:var(--card);outline:none}
+.srch span{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+.seg{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--card);padding:7px 12px;font-weight:800;font-size:13px;color:var(--muted)}.seg button.on{background:var(--ink);color:var(--bg)}
+/* lưới ảnh */
+main{padding:18px 0 80px}
+.grid{columns:4 260px;column-gap:12px}
+.it{break-inside:avoid;margin:0 0 12px;position:relative;border-radius:14px;overflow:hidden;background:var(--card2);cursor:zoom-in;display:block;width:100%;border:0;padding:0;animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.it img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.it:hover img{transform:scale(1.04)}
+.it .ov{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;text-align:left;opacity:0;transition:opacity .25s;font-size:13px}
+.it:hover .ov,.it:focus-visible .ov{opacity:1}
+.ov b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ov small{opacity:.85}
+.it .lk{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:800;backdrop-filter:blur(4px)}
+.empty{text-align:center;color:var(--muted);padding:60px 16px}.empty b{display:block;font-size:46px;margin-bottom:6px}
+.more{display:block;margin:10px auto 0;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:10px 22px;font-weight:800}
+.skel{break-inside:avoid;margin-bottom:12px;border-radius:14px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+/* xem ảnh lớn */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(4,3,8,.94);display:none;grid-template-columns:1fr 340px}
+.lb.open{display:grid}
+.lb-img{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:16px}
+.lb-img img{max-width:100%;max-height:calc(100dvh - 32px);object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
+.lb-nav:hover{background:rgba(255,255,255,.22)}.lb-prev{left:14px}.lb-next{right:14px}
+.lb-x{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;z-index:2}
+.lb-side{background:var(--card);color:var(--ink);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.lb-side h3{margin:0;font-size:18px;line-height:1.35;word-break:break-word}
+.who{display:flex;gap:10px;align-items:center}.who i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.who small{display:block;color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:var(--soft);border:1px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card2);border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px}
+.act.liked{color:#fff;border-color:transparent;background:linear-gradient(120deg,#f43f5e,#ec4899)}
+.act.rep{color:var(--muted);font-weight:700}
+.lb-meta{font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.lb{grid-template-columns:1fr;grid-template-rows:1fr auto}.lb-side{max-height:42dvh}.lb-img img{max-height:calc(58dvh - 32px)}.srch{width:100%;order:3}.top .back span{display:none}}
+/* hộp đăng ảnh */
+.dl-ov{position:fixed;inset:0;z-index:220;background:rgba(5,3,12,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.dl-ov.open{display:flex}
+.dlg{width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:20px;position:relative}
+.dlg h3{margin:0 0 4px;font-size:21px}.dlg .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.dlg .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px;border:2px dashed var(--line2);border-radius:18px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg2)}
+.drop.hover,.drop:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--bg2))}
+.drop b{font-size:16px}.drop small{color:var(--muted)}.drop .ic{font-size:36px}
+.files{display:grid;gap:10px;margin:14px 0}
+.fi{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.fi img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:var(--card2)}
+.fi .t{flex:1;min-width:0}.fi input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--card);outline:none;font-size:14px}
+.fi small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.fi small.err{color:#f43f5e}.fi small.ok{color:#22c55e}
+.fi .rm{border:0;background:none;width:32px;height:32px;border-radius:9px;flex:none}.fi .rm:hover{background:var(--soft)}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.fld select{padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2)}
+.rule{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);margin-bottom:12px;cursor:pointer}
+.rule input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--brand)}
+.go{width:100%;border:0;border-radius:14px;padding:13px;font-weight:900;font-size:15.5px;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand2))}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.mi{position:relative;border-radius:14px;overflow:hidden;background:var(--card2);aspect-ratio:1}
+.mi img{width:100%;height:100%;object-fit:cover;display:block}
+.mi .st{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900}
+.st.cho{background:#f59e0b;color:#1a1300}.st.ok{background:#22c55e;color:#041a0b}.st.tu{background:#f43f5e;color:#fff}
+.mi .ly{position:absolute;inset:auto 0 0;padding:16px 8px 6px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.mi .del{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:300;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#1c1530;color:#f4f0ff;font-weight:700;font-size:14px;border:1px solid rgba(245,158,11,.35);box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.grid{columns:2 140px;column-gap:8px}.it{margin-bottom:8px;border-radius:10px}.up-btn span{display:none}.up-btn{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/thuvien/"><i aria-hidden="true">📸</i><span>TGU Library<small>THƯ VIỆN ẢNH TRƯỜNG</small></span></a>
+  <span id="tbHost" style="display:inline-flex"></span>
+  <button class="up-btn" type="button" id="upOpen">📷 <span>Đăng ảnh</span></button>
+  <a class="back" href="/">← <span>Confession</span></a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Khoảnh khắc <span>Đại học Tiền Giang</span></h1>
+  <p>Thư viện hình ảnh về trường do chính sinh viên chụp và chia sẻ — khuôn viên, sự kiện, lớp học, câu lạc bộ và những kỷ niệm đáng nhớ.</p>
+  <div class="stats" id="stats"><span><b>—</b> ảnh</span></div>
+  <div class="notice">🛡️ Mọi ảnh đều được kiểm duyệt trước khi hiển thị · chỉ nhận hình ảnh</div>
+</div></section>
+
+<nav class="bar" aria-label="Lọc ảnh"><div class="wrap">
+  <div class="chips" id="albums"><button class="chip on" data-al="">Tất cả</button></div>
+  <div class="seg" role="group" aria-label="Sắp xếp"><button class="on" data-sort="moi">Mới nhất</button><button data-sort="hot">♥ Yêu thích</button><button data-sort="toi">Ảnh của tôi</button></div>
+  <label class="srch"><span>🔍</span><input id="q" type="search" placeholder="Tìm theo chú thích, người đăng…" autocomplete="off"></label>
+</div></nav>
+
+<main><div class="wrap">
+  <div id="grid" class="grid"></div>
+  <div id="foot"></div>
+</div></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <div class="lb-img"><button class="lb-x" type="button" data-lb="x" aria-label="Đóng">✕</button><button class="lb-nav lb-prev" type="button" data-lb="prev" aria-label="Ảnh trước">‹</button><img id="lbImg" alt=""><button class="lb-nav lb-next" type="button" data-lb="next" aria-label="Ảnh sau">›</button></div>
+  <aside class="lb-side" id="lbSide"></aside>
+</div>
+
+<div class="dl-ov" id="up" role="dialog" aria-modal="true" aria-label="Đăng ảnh">
+  <div class="dlg">
+    <button class="x" type="button" data-up="x" aria-label="Đóng">✕</button>
+    <h3>📷 Đăng ảnh lên TGU Library</h3>
+    <p class="sub">Tối đa 10 ảnh mỗi lần. Ảnh được nén gọn và <b>xoá thông tin vị trí (GPS)</b> trước khi gửi. Ảnh chỉ hiện công khai <b>sau khi admin duyệt</b>. Không cần đăng nhập — có thể đăng ẩn danh.</p>
+    <label class="drop" id="drop"><span class="ic">🖼️</span><b>Bấm để chọn ảnh hoặc kéo thả vào đây</b><small>Chỉ nhận hình ảnh: JPG, PNG, WEBP, HEIC…</small><input type="file" id="upFile" accept="image/*" multiple hidden></label>
+    <div class="files" id="files"></div>
+    <label class="fld">Album<select id="upAlbum"></select></label>
+    <label class="rule" style="align-items:center"><input type="checkbox" id="upAnon" checked><span><b>🕶️ Đăng ẩn danh</b> — không hiện tên người đăng<br><small id="anonNote" style="color:var(--muted)"></small></span></label>
+    <label class="rule"><input type="checkbox" id="upRule"><span>Ảnh do mình chụp hoặc có quyền đăng, chụp tại / về Trường ĐH Tiền Giang, <b>không nhạy cảm, không phản cảm</b>, không lộ giấy tờ hay thông tin cá nhân của người khác. Mình hiểu ảnh vi phạm sẽ bị xoá.</span></label>
+    <button class="go" type="button" id="upGo" disabled>Gửi ảnh để duyệt</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function tk() { try { return localStorage.getItem('cc-tk') || ''; } catch (e) { return ''; } }
+  var OWN = ''; // mã ngẫu nhiên của trình duyệt này — để người đăng ẩn danh xem / xoá ảnh của mình
+  try { OWN = localStorage.getItem('tv-own') || ''; if (!OWN) { OWN = Array.from(crypto.getRandomValues(new Uint8Array(24)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('tv-own', OWN); } } catch (e) { OWN = Array.from(crypto.getRandomValues(new Uint8Array(24)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function hdr() { var h = { 'x-tv-own': OWN }; if (tk()) h.authorization = 'Bearer ' + tk(); return h; }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('show'); }, 2800); }
+  function api(path, body, raw) {
+    var h = hdr(); if (body && !raw) h['content-type'] = 'application/json';
+    return fetch('/api/tv/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? (raw ? body : JSON.stringify(body)) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ chưa sẵn sàng (HTTP ' + r.status + ')' }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; }, function (e) { if (e.message && !/fetch/i.test(e.message)) throw e; throw new Error('Không kết nối được máy chủ'); });
+  }
+  function logged() { return !!(window.CCTK && window.CCTK.user()); }
+  var when = function (t) { return new Date(t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+
+  /* ===== Danh sách ===== */
+  var S = { album: '', sort: 'moi', q: '', o: 0, list: [], more: false, liked: {}, loading: false };
+  var ALB = [];
+  function loadAlbums() {
+    api('album').then(function (j) {
+      ALB = j.albums;
+      $('stats').innerHTML = '<span><b>' + j.tong.toLocaleString('vi-VN') + '</b> ảnh</span><span><b>' + j.nguoi + '</b> người đóng góp</span><span><b>' + j.albums.length + '</b> album</span>';
+      $('albums').innerHTML = '<button class="chip' + (S.album ? '' : ' on') + '" data-al="">Tất cả</button>' + j.albums.map(function (a) { return '<button class="chip' + (S.album === a.ten ? ' on' : '') + '" data-al="' + esc(a.ten) + '">' + esc(a.ten) + '<small>' + a.n + '</small></button>'; }).join('');
+      $('upAlbum').innerHTML = j.albums.map(function (a) { return '<option>' + esc(a.ten) + '</option>'; }).join('');
+    }).catch(function () {});
+  }
+  function skel() { var h = ''; for (var i = 0; i < 8; i++) h += '<div class="skel" style="height:' + (160 + (i * 53) % 140) + 'px"></div>'; return h; }
+  function load(reset) {
+    if (S.loading) return; S.loading = true;
+    if (reset) { S.o = 0; S.list = []; $('grid').innerHTML = skel(); $('foot').innerHTML = ''; }
+    if (S.sort === 'toi') return loadMine();
+    var qs = 'ds?o=' + S.o + '&sort=' + S.sort + (S.album ? '&album=' + encodeURIComponent(S.album) : '') + (S.q ? '&q=' + encodeURIComponent(S.q) : '');
+    api(qs).then(function (j) {
+      if (reset) $('grid').innerHTML = '';
+      j.liked.forEach(function (id) { S.liked[id] = true; });
+      var start = S.list.length; S.list = S.list.concat(j.list); S.o += j.list.length; S.more = j.more;
+      $('grid').insertAdjacentHTML('beforeend', j.list.map(function (a, k) { return card(a, start + k); }).join(''));
+      if (!S.list.length) $('grid').innerHTML = '', $('foot').innerHTML = '<div class="empty"><b>🖼️</b>' + (S.q || S.album ? 'Không có ảnh phù hợp.' : 'Chưa có ảnh nào. Hãy là người đầu tiên đăng ảnh về trường!') + '</div>';
+      else $('foot').innerHTML = S.more ? '<button class="more" type="button" id="more">Xem thêm ảnh</button>' : '<p style="text-align:center;color:var(--muted);font-size:13px">— Đã xem hết ' + S.list.length + ' ảnh —</p>';
+    }).catch(function (e) { $('grid').innerHTML = ''; $('foot').innerHTML = '<div class="empty"><b>⚠️</b>' + esc(e.message) + '</div>'; })
+      .then(function () { S.loading = false; });
+  }
+  function card(a, i) {
+    var r = a.w && a.h ? (a.h / a.w) : 0.75;
+    return '<button class="it" type="button" data-i="' + i + '" style="animation-delay:' + (i % 12) * 30 + 'ms"><img src="/api/tv/anh/' + a.id + '/t" alt="' + esc(a.cap || 'Ảnh trường ĐH Tiền Giang') + '" loading="lazy" width="480" height="' + Math.round(480 * r) + '">' +
+      (a.likes ? '<span class="lk">♥ ' + a.likes + '</span>' : '') + '<span class="ov"><b>' + esc(a.cap || a.album) + '</b><small>' + esc(a.ten) + ' · ' + esc(a.album) + '</small></span></button>';
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && S.more && !S.loading && S.sort !== 'toi') load(false); }); }, { rootMargin: '600px' });
+  io.observe($('foot'));
+
+  /* ===== Ảnh của tôi ===== */
+  var blobs = [];
+  function loadMine() {
+    blobs.forEach(URL.revokeObjectURL); blobs = [];
+    api('cuatoi').then(function (j) {
+      $('grid').innerHTML = '';
+      if (!j.list.length) { $('foot').innerHTML = '<div class="empty"><b>📷</b>Bạn chưa đăng ảnh nào' + (logged() ? '' : ' trên trình duyệt này') + '.<br><br><button class="more" type="button" data-upopen>Đăng ảnh đầu tiên</button></div>'; return; }
+      var c = { cho: 'Chờ duyệt', ok: 'Đã đăng', tu: 'Bị từ chối' };
+      $('foot').innerHTML = '<p style="color:var(--muted);font-size:13.5px;margin:0 0 6px">' + j.list.length + ' ảnh · ' + j.list.filter(function (x) { return x.tt === 'cho'; }).length + ' đang chờ duyệt' + (logged() ? '' : ' · ảnh đăng ẩn danh được nhớ trên trình duyệt này') + '</p><div class="mine">' + j.list.map(function (a) {
+        return '<div class="mi"><img data-src="' + a.id + '" alt=""><span class="st ' + a.tt + '">' + c[a.tt] + '</span><button class="del" type="button" data-del="' + a.id + '" title="Xoá ảnh" aria-label="Xoá ảnh">✕</button>' +
+          (a.tt === 'tu' && a.ly ? '<span class="ly">Lý do: ' + esc(a.ly) + '</span>' : a.cap ? '<span class="ly">' + esc(a.cap) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+      document.querySelectorAll('.mi img[data-src]').forEach(function (im) {
+        fetch('/api/tv/anh/' + im.dataset.src + '/t', { headers: hdr() }).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) { var u = URL.createObjectURL(b); blobs.push(u); im.src = u; } });
+      });
+    }).catch(function (e) { $('foot').innerHTML = '<div class="empty"><b>⚠️</b>' + esc(e.message) + '</div>'; }).then(function () { S.loading = false; });
+  }
+
+  /* ===== Xem ảnh lớn ===== */
+  var cur = -1, single = null;
+  function openLb(i, a) {
+    cur = i; single = a || null; var x = a || S.list[i]; if (!x) return;
+    $('lbImg').src = '/api/tv/anh/' + x.id + '/f'; $('lbImg').alt = x.cap || 'Ảnh trường';
+    var liked = !!S.liked[x.id];
+    $('lbSide').innerHTML = '<div class="who"><i>' + esc((x.ten || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase()) + '</i><div><b>' + esc(x.ten) + '</b><small>Đăng ngày ' + when(x.ts) + '</small></div></div>' +
+      (x.cap ? '<h3>' + esc(x.cap) + '</h3>' : '') + '<div><span class="tag">📁 ' + esc(x.album) + '</span></div>' +
+      '<div class="acts"><button class="act' + (liked ? ' liked' : '') + '" type="button" data-lb="like">♥ <span id="lkN">' + (x.likes || 0) + '</span></button><button class="act" type="button" data-lb="share">🔗 Chia sẻ</button><button class="act" type="button" data-lb="full">⤢ Ảnh gốc</button></div>' +
+      '<div class="lb-meta">' + (x.w ? x.w + ' × ' + x.h + ' px · ' : '') + 'Ảnh #' + x.id + '</div>' +
+      '<div style="margin-top:auto"><button class="act rep" type="button" data-lb="rep">🚩 Báo cáo ảnh không phù hợp</button></div>';
+    document.querySelector('.lb-prev').style.display = single || i <= 0 ? 'none' : '';
+    document.querySelector('.lb-next').style.display = single || i >= S.list.length - 1 ? 'none' : '';
+    $('lb').classList.add('open'); document.body.style.overflow = 'hidden';
+    history.replaceState(null, '', '?anh=' + x.id);
+    if (!single && i >= S.list.length - 3 && S.more) load(false);
+  }
+  function closeLb() { $('lb').classList.remove('open'); document.body.style.overflow = ''; $('lbImg').src = ''; history.replaceState(null, '', location.pathname); }
+  $('lb').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lb]'); if (!b) { if (e.target === $('lb') || e.target.classList.contains('lb-img')) closeLb(); return; }
+    var a = b.dataset.lb, x = single || S.list[cur];
+    if (a === 'x') closeLb(); else if (a === 'prev') openLb(cur - 1); else if (a === 'next') openLb(cur + 1);
+    else if (a === 'full') window.open('/api/tv/anh/' + x.id + '/f', '_blank', 'noopener');
+    else if (a === 'share') { var u = location.origin + '/thuvien/?anh=' + x.id; (navigator.share ? navigator.share({ title: 'TGU Library', text: x.cap || 'Ảnh trường ĐH Tiền Giang', url: u }) : navigator.clipboard.writeText(u).then(function () { toast('Đã chép link ảnh'); })).catch(function () {}); }
+    else if (a === 'like') {
+      if (!logged()) { toast('Đăng nhập để thả tim nhé'); window.CCTK && window.CCTK.login(); return; }
+      api('thich', { id: x.id }).then(function (j) { S.liked[x.id] = j.liked; x.likes = j.likes; b.classList.toggle('liked', j.liked); $('lkN').textContent = j.likes; }).catch(function (er) { toast(er.message); });
+    }
+    else if (a === 'rep') {
+      var ly = prompt('Ảnh này có vấn đề gì? (VD: nhạy cảm, lộ thông tin cá nhân, không liên quan đến trường…)'); if (ly === null) return;
+      api('baocao', { id: x.id, ly: ly }).then(function () { toast('Cảm ơn bạn! Admin sẽ xem lại ảnh này.'); }).catch(function (er) { toast(er.message); });
+    }
+  });
+  addEventListener('keydown', function (e) {
+    if (!$('lb').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft' && !single && cur > 0) openLb(cur - 1); else if (e.key === 'ArrowRight' && !single && cur < S.list.length - 1) openLb(cur + 1);
+  });
+
+  /* ===== Đăng ảnh (chỉ hình ảnh) ===== */
+  var Q = [], busy = false;
+  function openUp() {
+    var lg = logged(), an = $('upAnon');
+    an.checked = !lg || an.checked; an.disabled = !lg;
+    $('anonNote').textContent = lg ? 'Bật để không hiện tên tài khoản của bạn trên ảnh.' : 'Bạn chưa đăng nhập nên ảnh được đăng ẩn danh. Ảnh của bạn được nhớ trên trình duyệt này (mục “Ảnh của tôi”).';
+    $('up').classList.add('open'); paintFiles();
+  }
+  function closeUp() { if (busy) return; $('up').classList.remove('open'); Q.forEach(function (f) { if (f.url) URL.revokeObjectURL(f.url); }); Q = []; $('upRule').checked = false; paintFiles(); }
+  function decode(file) { // chỉ chấp nhận thứ trình duyệt giải mã được thành ảnh
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { if (!im.naturalWidth) { URL.revokeObjectURL(u); no(); } else ok({ img: im, url: u }); };
+      im.onerror = function () { URL.revokeObjectURL(u); no(); };
+      im.src = u;
+    });
+  }
+  function encode(img, max, q, maxBytes) {
+    var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * s); c.height = Math.round(h * s);
+    var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return new Promise(function (ok) {
+      (function tryQ(qq) { c.toBlob(function (b) { if (b && b.size > maxBytes && qq > 0.45) tryQ(qq - 0.1); else ok({ blob: b, w: c.width, h: c.height }); }, 'image/jpeg', qq); })(q);
+    });
+  }
+  function addFiles(list) {
+    Array.prototype.slice.call(list).forEach(function (f) {
+      if (Q.length >= 10) { toast('Tối đa 10 ảnh mỗi lần'); return; }
+      if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(f.name)) { toast('“' + f.name + '” không phải hình ảnh — chỉ nhận ảnh'); return; }
+      if (f.size > 40 * 1048576) { toast('“' + f.name + '” quá lớn (tối đa 40 MB)'); return; }
+      var it = { file: f, cap: '', st: 'Đang đọc ảnh…' }; Q.push(it);
+      decode(f).then(function (d) { it.img = d.img; it.url = d.url; it.st = d.img.naturalWidth + ' × ' + d.img.naturalHeight + ' px'; paintFiles(); })
+        .catch(function () { it.bad = true; it.st = 'Không đọc được — không phải ảnh hoặc định dạng chưa hỗ trợ'; paintFiles(); });
+    });
+    paintFiles();
+  }
+  function paintFiles() {
+    $('files').innerHTML = Q.map(function (f, i) {
+      return '<div class="fi"><img src="' + (f.url || '') + '" alt="">' + '<div class="t"><input data-cap="' + i + '" maxlength="300" placeholder="Chú thích (không bắt buộc)…" value="' + esc(f.cap) + '"' + (f.done ? ' disabled' : '') + '><small class="' + (f.bad ? 'err' : f.done ? 'ok' : '') + '">' + esc(f.file.name) + ' · ' + esc(f.st) + '</small></div>' +
+        (busy ? '' : '<button class="rm" type="button" data-rm="' + i + '" aria-label="Bỏ ảnh">✕</button>') + '</div>';
+    }).join('');
+    var ready = Q.filter(function (f) { return f.img && !f.bad && !f.done; }).length;
+    $('upGo').disabled = busy || !ready || !$('upRule').checked;
+    $('upGo').textContent = busy ? 'Đang gửi…' : ready ? 'Gửi ' + ready + ' ảnh để duyệt' : 'Gửi ảnh để duyệt';
+  }
+  $('upFile').onchange = function () { addFiles(this.files); this.value = ''; };
+  var dz = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('hover'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('hover'); }); });
+  dz.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+  $('files').addEventListener('input', function (e) { var i = e.target.dataset.cap; if (i != null) Q[+i].cap = e.target.value; });
+  $('files').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (b) { var f = Q.splice(+b.dataset.rm, 1)[0]; if (f && f.url) URL.revokeObjectURL(f.url); paintFiles(); } });
+  $('upRule').onchange = paintFiles;
+  $('upGo').onclick = function () {
+    var todo = Q.filter(function (f) { return f.img && !f.bad && !f.done; }); if (!todo.length || busy) return;
+    busy = true; paintFiles(); var album = $('upAlbum').value, okN = 0;
+    todo.reduce(function (pr, f) {
+      return pr.then(function () {
+        f.st = 'Đang nén…'; paintFiles();
+        return Promise.all([encode(f.img, 1600, 0.85, 1500 * 1024), encode(f.img, 480, 0.75, 200 * 1024)]).then(function (r) {
+          f.st = 'Đang gửi…'; paintFiles();
+          var fd = new FormData(); fd.append('full', r[0].blob, 'a.jpg'); fd.append('thumb', r[1].blob, 't.jpg'); fd.append('cap', f.cap || ''); fd.append('album', album); fd.append('w', r[0].w); fd.append('h', r[0].h); fd.append('andanh', $('upAnon').checked ? '1' : '0');
+          return api('dang', fd, true);
+        }).then(function () { f.done = true; okN++; f.st = '✓ Đã gửi — đang chờ duyệt'; }, function (er) { f.bad = true; f.st = er.message; }).then(paintFiles);
+      });
+    }, Promise.resolve()).then(function () {
+      busy = false; paintFiles();
+      if (okN) { toast('✓ Đã gửi ' + okN + ' ảnh — admin sẽ duyệt trước khi hiển thị'); setTimeout(function () { if (Q.every(function (f) { return f.done || f.bad; })) { closeUp(); if (S.sort === 'toi') load(true); } }, 1500); }
+    });
+  };
+  $('upOpen').onclick = openUp;
+  $('up').addEventListener('click', function (e) { if (e.target === $('up') || e.target.closest('[data-up=x]')) closeUp(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('up').classList.contains('open')) closeUp(); });
+
+  /* ===== Lọc ===== */
+  document.addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('[data-al]'))) { S.album = t.dataset.al; document.querySelectorAll('#albums .chip').forEach(function (c) { c.classList.toggle('on', c === t); }); if (S.sort === 'toi') setSort('moi'); else load(true); }
+    else if ((t = e.target.closest('[data-sort]'))) setSort(t.dataset.sort);
+    else if ((t = e.target.closest('.it[data-i]'))) openLb(+t.dataset.i);
+    else if (e.target.id === 'more') load(false);
+    else if (e.target.closest('[data-login]')) window.CCTK && window.CCTK.login();
+    else if (e.target.closest('[data-upopen]')) openUp();
+    else if ((t = e.target.closest('[data-del]'))) {
+      if (!confirm('Xoá ảnh này? Không khôi phục được.')) return;
+      api('xoa', { id: +t.dataset.del }).then(function () { toast('Đã xoá ảnh'); load(true); loadAlbums(); }).catch(function (er) { toast(er.message); });
+    }
+  });
+  function setSort(s) { S.sort = s; document.querySelectorAll('[data-sort]').forEach(function (b) { b.classList.toggle('on', b.dataset.sort === s); }); load(true); }
+  var qt; $('q').addEventListener('input', function () { var v = this.value.trim(); clearTimeout(qt); qt = setTimeout(function () { S.q = v; if (S.sort === 'toi') setSort('moi'); else load(true); }, 300); });
+  addEventListener('cc:login', function () { if (S.sort === 'toi') load(true); });
+
+  loadAlbums(); load(true);
+  var deep = new URLSearchParams(location.search).get('anh');
+  if (deep) api('mot/' + (+deep)).then(function (j) { openLb(-1, j.anh); }).catch(function (e) { toast(e.message); });
+})();
+</script>
+<script src="/congcu/tai-khoan.js"></script>
+<script src="/thongbao.js" defer></script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
