@@ -1,0 +1,5 @@
+/* MẪU GIAO DIỆN — chép thư mục này thành themes/<id> rồi sửa.
+   Khi giao diện được chọn, thẻ <html> có thuộc tính data-skin="<id>" và data-page="<trang>"
+   (home, cho, diem, giaidau, shop, truong, vieclam). Viết CSS theo 2 thuộc tính này để không ảnh hưởng giao diện khác. */
+html[data-skin="_mau"] body { }
+html[data-skin="_mau"][data-page="home"] .hero { }
