@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chỉnh sửa ảnh (PhotoCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>
+:root{--acc:#fb7185;--acc2:#f472b6}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.presets button{border:1px solid var(--line2);background:var(--bg);border-radius:9px;padding:6px 4px;font-size:11.5px}
+.presets button:hover{border-color:var(--acc)}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:20px}
+.stk button{border:0;background:var(--bg);border-radius:8px;padding:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>🖼️</i>PhotoCraft</span>
+  <button class="tb" id="bOpen" title="Mở ảnh (Ctrl+O)">📂 <span class="t">Mở ảnh</span></button>
+  <button class="tb" id="bPng" title="Xuất PNG (Ctrl+S)">💾 <span class="t">PNG</span></button>
+  <button class="tb" id="bJpg" title="Xuất JPG">🖼️ <span class="t">JPG</span></button>
+  <span class="sep"></span>
+  <button class="tb" id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button>
+  <button class="tb" id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>
+  <span class="sep"></span>
+  <button class="tb" id="bRotL" title="Xoay trái 90°">⟲</button>
+  <button class="tb" id="bRotR" title="Xoay phải 90°">⟳</button>
+  <button class="tb" id="bFlipH" title="Lật ngang">⇋</button>
+  <button class="tb" id="bFlipV" title="Lật dọc">⇵</button>
+  <button class="tb" id="bCmp" title="Giữ để xem ảnh gốc">👁 <span class="t">So sánh</span></button>
+  <button class="tb sideTg" id="bSide">☰</button>
+  <span class="fname" id="fname">Chưa mở ảnh</span>
+</header>
+<div class="mid">
+  <nav class="tools" id="tools">
+    <button class="tool on" data-t="move" title="Chọn / di chuyển chữ, sticker (V)">✋<span class="k">V</span></button>
+    <button class="tool" data-t="crop" title="Cắt ảnh (C)">✂️<span class="k">C</span></button>
+    <button class="tool" data-t="brush" title="Cọ vẽ (B)">🖌️<span class="k">B</span></button>
+    <button class="tool" data-t="text" title="Thêm chữ (T)">🔤<span class="k">T</span></button>
+    <hr>
+    <button class="tool" id="zFit" title="Vừa khung">⤢</button>
+  </nav>
+  <main class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="empty" id="empty"><div class="card"><div class="ic">🖼️</div><b>Kéo thả ảnh vào đây</b>hoặc bấm <b style="display:inline;font-size:inherit">📂 Mở ảnh</b> — JPG, PNG, WebP…<br><br><button class="btn pri" id="bOpen2">Chọn ảnh</button></div></div>
+  </main>
+  <aside class="side" id="side">
+    <div id="pCrop" class="box" hidden>
+      <h4>✂️ Cắt ảnh</h4>
+      <div class="chips" id="ratios"><button class="chip on" data-r="0">Tự do</button><button class="chip" data-r="1">1:1</button><button class="chip" data-r="1.3333">4:3</button><button class="chip" data-r="1.7778">16:9</button><button class="chip" data-r="0.5625">9:16</button><button class="chip" data-r="0.8">4:5</button></div>
+      <p class="help">Kéo trên ảnh để chọn vùng, rồi bấm Áp dụng.</p>
+      <div class="btns"><button class="btn pri" id="cropOk">Áp dụng</button><button class="btn" id="cropNo">Huỷ</button></div>
+    </div>
+    <div id="pBrush" class="box" hidden>
+      <h4>🖌️ Cọ vẽ</h4>
+      <div class="row two"><span>Màu</span><input type="color" id="brC" value="#ff3b6b"></div>
+      <div class="row"><span>Cỡ</span><input type="range" id="brS" min="1" max="120" value="12"><output id="brSo">12</output></div>
+      <div class="row"><span>Độ mờ</span><input type="range" id="brO" min="5" max="100" value="100"><output id="brOo">100</output></div>
+    </div>
+    <div id="pItem" class="box" hidden>
+      <h4>🔤 Chữ / sticker <button id="itDel">🗑 Xoá</button></h4>
+      <textarea class="fld" id="itT" rows="2"></textarea>
+      <div class="row"><span>Cỡ chữ</span><input type="range" id="itS" min="8" max="400" value="64"><output id="itSo"></output></div>
+      <div class="row two"><span>Màu</span><input type="color" id="itC" value="#ffffff"></div>
+      <div class="row two"><span>Viền</span><input type="color" id="itK" value="#000000"></div>
+      <div class="row"><span>Độ dày viền</span><input type="range" id="itW" min="0" max="30" value="4"><output id="itWo"></output></div>
+      <div class="row two"><span>Phông</span><select class="fld" id="itF"><option>system-ui</option><option>Georgia</option><option>Impact</option><option>"Courier New"</option><option>"Comic Sans MS"</option><option>"Times New Roman"</option></select></div>
+      <div class="row two"><span>Kiểu</span><label><input type="checkbox" id="itB" checked> Đậm</label></div>
+    </div>
+    <h4>✨ Bộ lọc nhanh</h4>
+    <div class="presets" id="presets"></div>
+    <h4 style="margin-top:14px">🎚️ Điều chỉnh <button id="adjReset">Đặt lại</button></h4>
+    <div id="adj"></div>
+    <h4 style="margin-top:14px">😀 Sticker</h4>
+    <div class="stk" id="stk"></div>
+    <div style="height:10px"></div>
+    <div id="desk"></div>
+    <div class="box help"><kbd>Ctrl</kbd>+<kbd>Z</kbd> hoàn tác · <kbd>Delete</kbd> xoá chữ đang chọn · lăn chuột để phóng to · giữ <kbd>Space</kbd> và kéo để di chuyển ảnh.</div>
+  </aside>
+</div>
+<footer class="bot"><span id="info">—</span><span class="r" id="zoomI">100%</span></footer>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script>
+(function(){
+var $=K.$, cv=$('#cv'), ctx=cv.getContext('2d'), stage=$('#stage');
+var ADJ=[['br','Độ sáng',-100,100,0],['ct','Tương phản',-100,100,0],['sa','Bão hoà',-100,100,0],['hu','Sắc độ',-180,180,0],['wa','Nhiệt màu',-100,100,0],['ex','Phơi sáng',-100,100,0],['bl','Làm mờ',0,40,0],['sh','Làm nét',0,100,0],['vi','Vignette',0,100,0],['gr','Đen trắng',0,100,0],['se','Sepia',0,100,0],['no','Hạt nhiễu',0,100,0]];
+var PRE={'Gốc':{},'Tươi':{sa:35,ct:12,br:4},'Ấm':{wa:35,sa:10},'Lạnh':{wa:-35,ct:8},'Cổ điển':{se:55,ct:-10,vi:45,no:18},'Đen trắng':{gr:100,ct:20},'Phim':{ct:18,sa:-15,wa:12,no:25,vi:30},'Mộng mơ':{br:12,ct:-15,bl:1,sa:15,wa:10},'Kịch tính':{ct:45,sa:-20,vi:60,sh:40},'Nắng':{br:10,wa:25,ex:10},'Đêm':{br:-20,wa:-40,ct:20,vi:40},'Rõ nét':{sh:80,ct:10}};
+var S={base:null,adj:{},items:[]}, sel=-1, tool='move', view={s:1,x:0,y:0}, fname='anh';
+var hist=[],redo=[], crop=null, ratio=0, compare=false, drawing=null, drag=null, space=false;
+ADJ.forEach(function(a){S.adj[a[0]]=a[4];});
+// ---------- giao diện điều chỉnh
+$('#adj').innerHTML=ADJ.map(function(a){return '<div class="row"><span>'+a[1]+'</span><input type="range" data-a="'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" value="'+a[4]+'"><output>'+a[4]+'</output></div>';}).join('');
+K.$$('#adj input').forEach(function(i){
+  i.addEventListener('pointerdown',function(){push();});
+  i.oninput=function(){S.adj[i.dataset.a]=+i.value;i.nextElementSibling.textContent=i.value;render();};
+});
+$('#presets').innerHTML=Object.keys(PRE).map(function(k){return '<button data-p="'+k+'">'+k+'</button>';}).join('');
+$('#presets').onclick=function(e){var k=e.target.dataset.p;if(!k||!S.base)return;push();ADJ.forEach(function(a){S.adj[a[0]]=PRE[k][a[0]]||0;});syncAdj();render();};
+$('#adjReset').onclick=function(){if(!S.base)return;push();ADJ.forEach(function(a){S.adj[a[0]]=0;});syncAdj();render();};
+function syncAdj(){K.$$('#adj input').forEach(function(i){i.value=S.adj[i.dataset.a];i.nextElementSibling.textContent=i.value;});}
+$('#stk').innerHTML='😀 😍 🥳 😎 🔥 ✨ ❤️ 💯 ⭐ 🌸 🎉 👍 🐱 🌈 ☀️ 🎓 💖 😂'.split(' ').map(function(e){return '<button>'+e+'</button>';}).join('');
+$('#stk').onclick=function(e){if(e.target.tagName!=='BUTTON'||!S.base)return;push();var w=S.base.width,h=S.base.height;S.items.push({t:e.target.textContent,x:w/2,y:h/2,s:Math.round(Math.min(w,h)/5),c:'#ffffff',k:'#000000',w:0,f:'system-ui',b:false});sel=S.items.length-1;setTool('move');showItem();render();};
+$('#desk').innerHTML=K.desktopNote('PhotoCraft','anh');
+// ---------- lịch sử
+function snap(){return {base:S.base,adj:Object.assign({},S.adj),items:JSON.parse(JSON.stringify(S.items))};}
+function push(){hist.push(snap());if(hist.length>40)hist.shift();redo.length=0;}
+function restore(o){S.base=o.base;S.adj=o.adj;S.items=o.items;sel=-1;syncAdj();showItem();fit();}
+$('#bUndo').onclick=function(){if(!hist.length)return;redo.push(snap());restore(hist.pop());};
+$('#bRedo').onclick=function(){if(!redo.length)return;hist.push(snap());restore(redo.pop());};
+// ---------- mở ảnh
+function openFile(f){if(!f)return;K.readURL(f).then(K.loadImg).then(function(im){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);if(S.base)push();S.base=c;S.items=[];sel=-1;fname=f.name.replace(/\.[^.]+$/,'');$('#fname').textContent=f.name;$('#empty').hidden=true;fit();}).catch(function(){K.toast('Không đọc được ảnh này');});}
+$('#bOpen').onclick=$('#bOpen2').onclick=function(){K.pick('image/*').then(function(f){openFile(f[0]);});};
+K.dropZone(stage,/image/,function(f){openFile(f[0]);});
+addEventListener('paste',function(e){var it=[].slice.call(e.clipboardData.items||[]).filter(function(i){return /image/.test(i.type);})[0];if(it)openFile(it.getAsFile());});
+// ---------- dựng ảnh
+function filterStr(a){var f=[];f.push('brightness('+(1+a.br/100+a.ex/200)+')');f.push('contrast('+(1+a.ct/100)+')');f.push('saturate('+(1+a.sa/100)+')');if(a.hu)f.push('hue-rotate('+a.hu+'deg)');if(a.bl)f.push('blur('+a.bl*(S.base?Math.max(S.base.width,S.base.height)/1500:1)+'px)');if(a.gr)f.push('grayscale('+a.gr/100+')');if(a.se)f.push('sepia('+a.se/100+')');return f.join(' ');}
+function compose(orig){
+  var b=S.base,o=document.createElement('canvas');o.width=b.width;o.height=b.height;var c=o.getContext('2d'),a=S.adj;
+  if(orig){c.drawImage(b,0,0);return o;}
+  c.filter=filterStr(a);c.drawImage(b,0,0);c.filter='none';
+  if(a.wa){c.globalCompositeOperation='overlay';c.globalAlpha=Math.abs(a.wa)/250;c.fillStyle=a.wa>0?'#ff9a3c':'#3c8cff';c.fillRect(0,0,o.width,o.height);c.globalAlpha=1;c.globalCompositeOperation='source-over';}
+  if(a.sh)sharpen(c,o.width,o.height,a.sh/100);
+  if(a.no){var n=document.createElement('canvas');n.width=256;n.height=256;var nc=n.getContext('2d'),d=nc.createImageData(256,256);for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}nc.putImageData(d,0,0);c.globalCompositeOperation='overlay';c.globalAlpha=a.no/250;c.fillStyle=c.createPattern(n,'repeat');c.fillRect(0,0,o.width,o.height);c.globalAlpha=1;c.globalCompositeOperation='source-over';}
+  if(a.vi){var g=c.createRadialGradient(o.width/2,o.height/2,Math.min(o.width,o.height)*.3,o.width/2,o.height/2,Math.hypot(o.width,o.height)/2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+a.vi/100+')');c.fillStyle=g;c.fillRect(0,0,o.width,o.height);}
+  S.items.forEach(function(it){drawItem(c,it);});
+  return o;
+}
+function sharpen(c,w,h,amt){if(w*h>9e6)return;var src=c.getImageData(0,0,w,h),d=src.data,o=c.createImageData(w,h),r=o.data,k=amt;for(var y=0;y<h;y++)for(var x=0;x<w;x++){var i=(y*w+x)*4;for(var ch=0;ch<3;ch++){var v=d[i+ch]*(1+4*k);if(x>0)v-=d[i-4+ch]*k;if(x<w-1)v-=d[i+4+ch]*k;if(y>0)v-=d[i-w*4+ch]*k;if(y<h-1)v-=d[i+w*4+ch]*k;r[i+ch]=v;}r[i+3]=d[i+3];}c.putImageData(o,0,0);}
+function drawItem(c,it){
+  if(it.p){c.save();c.globalAlpha=it.o;c.strokeStyle=it.c;c.lineWidth=it.s;c.lineCap=c.lineJoin='round';c.beginPath();it.p.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});if(it.p.length===1)c.lineTo(it.p[0][0]+.1,it.p[0][1]);c.stroke();c.restore();return;}
+  c.save();c.font=(it.b?'800 ':'')+it.s+'px '+it.f;c.textAlign='center';c.textBaseline='middle';var ls=it.t.split('\n');
+  ls.forEach(function(l,i){var y=it.y+(i-(ls.length-1)/2)*it.s*1.15;if(it.w){c.lineWidth=it.w;c.strokeStyle=it.k;c.lineJoin='round';c.strokeText(l,it.x,y);}c.fillStyle=it.c;c.fillText(l,it.x,y);});c.restore();
+}
+function itemBox(it){if(it.p)return null;ctx.save();ctx.font=(it.b?'800 ':'')+it.s+'px '+it.f;var ls=it.t.split('\n'),w=Math.max.apply(null,ls.map(function(l){return ctx.measureText(l).width;}));ctx.restore();var h=ls.length*it.s*1.15;return {x:it.x-w/2-6,y:it.y-h/2-4,w:w+12,h:h+8};}
+var cache=null,raf=0;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){cache=S.base?compose(compare):null;draw();});}
+function draw(){
+  var r=stage.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
+  if(!cache){$('#info').textContent='—';return;}
+  ctx.fillStyle='#1a1726';var s=view.s;
+  ctx.save();ctx.translate(view.x,view.y);ctx.scale(s,s);
+  // nền ca-rô cho ảnh trong suốt
+  ctx.fillStyle='#2a2638';ctx.fillRect(0,0,cache.width,cache.height);
+  ctx.imageSmoothingQuality='high';ctx.drawImage(cache,0,0);
+  if(drawing)drawItem(ctx,drawing);
+  if(sel>=0&&S.items[sel]&&tool==='move'){var b=itemBox(S.items[sel]);if(b){ctx.strokeStyle='#38bdf8';ctx.lineWidth=2/s;ctx.setLineDash([6/s,4/s]);ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.setLineDash([]);}}
+  if(crop){var c=normCrop(crop);ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.rect(0,0,cache.width,cache.height);ctx.rect(c.x,c.y+c.h,c.w,-c.h);ctx.fill('evenodd');ctx.strokeStyle='#fff';ctx.lineWidth=1.5/s;ctx.strokeRect(c.x,c.y,c.w,c.h);ctx.globalAlpha=.4;for(var i=1;i<3;i++){ctx.beginPath();ctx.moveTo(c.x+c.w*i/3,c.y);ctx.lineTo(c.x+c.w*i/3,c.y+c.h);ctx.moveTo(c.x,c.y+c.h*i/3);ctx.lineTo(c.x+c.w,c.y+c.h*i/3);ctx.stroke();}ctx.globalAlpha=1;}
+  ctx.restore();
+  $('#info').textContent=S.base.width+' × '+S.base.height+' px'+(S.items.length?' · '+S.items.length+' lớp':'');$('#zoomI').textContent=Math.round(s*100)+'%';
+}
+function fit(){if(!S.base){render();return;}var r=stage.getBoundingClientRect(),s=Math.min((r.width-40)/S.base.width,(r.height-40)/S.base.height,1);view.s=s;view.x=(r.width-S.base.width*s)/2;view.y=(r.height-S.base.height*s)/2;render();}
+$('#zFit').onclick=fit;addEventListener('resize',fit);
+// ---------- công cụ
+function setTool(t){tool=t;K.$$('#tools .tool[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});$('#pCrop').hidden=t!=='crop';$('#pBrush').hidden=t!=='brush';if(t!=='crop')crop=null;if(t!=='move'){sel=-1;showItem();}cv.style.cursor=t==='move'?'default':'crosshair';draw();}
+$('#tools').onclick=function(e){var b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t);};
+$('#ratios').onclick=function(e){var b=e.target.closest('[data-r]');if(!b)return;K.$$('#ratios .chip').forEach(function(x){x.classList.toggle('on',x===b);});ratio=+b.dataset.r;if(crop&&ratio){crop.h=Math.sign(crop.h||1)*Math.abs(crop.w)/ratio;draw();}};
+function normCrop(c){var x=Math.min(c.x,c.x+c.w),y=Math.min(c.y,c.y+c.h),w=Math.abs(c.w),h=Math.abs(c.h);x=Math.max(0,x);y=Math.max(0,y);w=Math.min(w,S.base.width-x);h=Math.min(h,S.base.height-y);return {x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)};}
+$('#cropOk').onclick=function(){if(!crop)return K.toast('Kéo trên ảnh để chọn vùng cắt');var c=normCrop(crop);if(c.w<4||c.h<4)return;push();var o=document.createElement('canvas');o.width=c.w;o.height=c.h;o.getContext('2d').drawImage(S.base,-c.x,-c.y);S.items.forEach(function(it){if(it.p)it.p.forEach(function(p){p[0]-=c.x;p[1]-=c.y;});else{it.x-=c.x;it.y-=c.y;}});S.base=o;crop=null;setTool('move');fit();K.toast('Đã cắt ảnh');};
+$('#cropNo').onclick=function(){crop=null;setTool('move');};
+function transform(kind){if(!S.base)return;push();var b=S.base,o=document.createElement('canvas'),rot=kind==='l'||kind==='r';o.width=rot?b.height:b.width;o.height=rot?b.width:b.height;var c=o.getContext('2d');
+  var mp=function(x,y){if(kind==='r')return [b.height-y,x];if(kind==='l')return [y,b.width-x];if(kind==='h')return [b.width-x,y];return [x,b.height-y];};
+  if(kind==='r'){c.translate(o.width,0);c.rotate(Math.PI/2);}else if(kind==='l'){c.translate(0,o.height);c.rotate(-Math.PI/2);}else if(kind==='h'){c.translate(o.width,0);c.scale(-1,1);}else{c.translate(0,o.height);c.scale(1,-1);}
+  c.drawImage(b,0,0);S.items.forEach(function(it){if(it.p)it.p=it.p.map(function(p){return mp(p[0],p[1]);});else{var q=mp(it.x,it.y);it.x=q[0];it.y=q[1];}});S.base=o;fit();}
+$('#bRotL').onclick=function(){transform('l');};$('#bRotR').onclick=function(){transform('r');};$('#bFlipH').onclick=function(){transform('h');};$('#bFlipV').onclick=function(){transform('v');};
+var cmp=$('#bCmp');cmp.onpointerdown=function(){compare=true;render();};cmp.onpointerup=cmp.onpointerleave=function(){if(compare){compare=false;render();}};
+// ---------- chữ
+function showItem(){var it=S.items[sel];$('#pItem').hidden=!(it&&!it.p);if(!it||it.p)return;$('#itT').value=it.t;$('#itS').value=it.s;$('#itSo').textContent=it.s;$('#itC').value=it.c;$('#itK').value=it.k;$('#itW').value=it.w;$('#itWo').textContent=it.w;$('#itF').value=it.f;$('#itB').checked=it.b;}
+var itPushed=false;
+[['itT','t'],['itS','s',1],['itC','c'],['itK','k'],['itW','w',1],['itF','f']].forEach(function(m){var el=$('#'+m[0]);el.addEventListener('focus',function(){itPushed=false;});el.addEventListener('input',function(){var it=S.items[sel];if(!it)return;if(!itPushed){push();itPushed=true;}it[m[1]]=m[2]?+el.value:el.value;if(m[0]==='itS')$('#itSo').textContent=el.value;if(m[0]==='itW')$('#itWo').textContent=el.value;render();});});
+$('#itB').onchange=function(){var it=S.items[sel];if(!it)return;push();it.b=this.checked;render();};
+$('#itDel').onclick=function(){if(sel<0)return;push();S.items.splice(sel,1);sel=-1;showItem();render();};
+$('#brS').oninput=function(){$('#brSo').textContent=this.value;};$('#brO').oninput=function(){$('#brOo').textContent=this.value;};
+// ---------- chuột
+function toImg(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left-view.x)/view.s,(e.clientY-r.top-view.y)/view.s];}
+function hit(p){for(var i=S.items.length-1;i>=0;i--){var b=itemBox(S.items[i]);if(b&&p[0]>=b.x&&p[0]<=b.x+b.w&&p[1]>=b.y&&p[1]<=b.y+b.h)return i;}return -1;}
+cv.addEventListener('pointerdown',function(e){if(!S.base)return;cv.setPointerCapture(e.pointerId);var p=toImg(e);
+  if(space||e.button===1){drag={pan:1,sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};return;}
+  if(tool==='crop'){crop={x:p[0],y:p[1],w:0,h:0};drag={crop:1};return;}
+  if(tool==='brush'){drawing={p:[p],c:$('#brC').value,s:+$('#brS').value,o:+$('#brO').value/100};return;}
+  if(tool==='text'){push();S.items.push({t:'Nhập chữ',x:p[0],y:p[1],s:Math.max(16,Math.round(Math.min(S.base.width,S.base.height)/10)),c:'#ffffff',k:'#000000',w:4,f:'system-ui',b:true});sel=S.items.length-1;setTool('move');showItem();render();setTimeout(function(){$('#itT').focus();$('#itT').select();},30);if(innerWidth<820)$('#side').classList.add('show');return;}
+  sel=hit(p);showItem();if(sel>=0){push();drag={it:S.items[sel],ox:p[0]-S.items[sel].x,oy:p[1]-S.items[sel].y};}else drag={pan:1,sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};draw();
+});
+cv.addEventListener('pointermove',function(e){if(!S.base)return;var p=toImg(e);$('#info').textContent=Math.round(p[0])+', '+Math.round(p[1])+' · '+S.base.width+' × '+S.base.height+' px';
+  if(drawing){drawing.p.push(p);draw();return;}if(!drag)return;
+  if(drag.pan){view.x=drag.vx+e.clientX-drag.sx;view.y=drag.vy+e.clientY-drag.sy;draw();}
+  else if(drag.crop){crop.w=p[0]-crop.x;crop.h=ratio?Math.sign(p[1]-crop.y||1)*Math.abs(crop.w)/ratio:p[1]-crop.y;draw();}
+  else if(drag.it){drag.it.x=p[0]-drag.ox;drag.it.y=p[1]-drag.oy;render();}
+});
+cv.addEventListener('pointerup',function(){if(drawing){push();S.items.push(drawing);drawing=null;render();}drag=null;});
+cv.addEventListener('dblclick',function(e){if(sel>=0){$('#side').classList.add('show');$('#itT').focus();}});
+cv.addEventListener('wheel',function(e){if(!S.base)return;e.preventDefault();var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*.0015),ns=Math.min(20,Math.max(.03,view.s*k));view.x=mx-(mx-view.x)*ns/view.s;view.y=my-(my-view.y)*ns/view.s;view.s=ns;draw();},{passive:false});
+// ---------- xuất
+function exp(type,ext){if(!S.base)return K.toast('Hãy mở ảnh trước');var o=compose(false);if(type==='image/jpeg'){var j=document.createElement('canvas');j.width=o.width;j.height=o.height;var c=j.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,j.width,j.height);c.drawImage(o,0,0);o=j;}K.dlCanvas(o,fname+'-chinh-sua.'+ext,type,.92);K.toast('Đã xuất '+ext.toUpperCase());}
+$('#bPng').onclick=function(){exp('image/png','png');};$('#bJpg').onclick=function(){exp('image/jpeg','jpg');};
+K.sideToggle($('#bSide'),$('#side'));
+addEventListener('keydown',function(e){if(K.isTyping(e))return;var c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(c&&k==='z'){e.preventDefault();e.shiftKey?$('#bRedo').click():$('#bUndo').click();}else if(c&&k==='y'){e.preventDefault();$('#bRedo').click();}
+  else if(c&&k==='o'){e.preventDefault();$('#bOpen').click();}else if(c&&k==='s'){e.preventDefault();$('#bPng').click();}
+  else if(k===' '){space=true;cv.style.cursor='grab';}else if((k==='delete'||k==='backspace')&&sel>=0){$('#itDel').click();}
+  else if(!c&&{v:1,c:1,b:1,t:1}[k]){setTool({v:'move',c:'crop',b:'brush',t:'text'}[k]);}
+  else if(k==='enter'&&tool==='crop')$('#cropOk').click();else if(k==='escape'){crop=null;sel=-1;showItem();draw();}
+});
+addEventListener('keyup',function(e){if(e.key===' '){space=false;setTool(tool);}});
+fit();
+})();
+</script>
+</body>
+</html>
