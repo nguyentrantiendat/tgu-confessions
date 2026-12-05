@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tải video — Công cụ TGU</title>
+<meta name="description" content="Tải video từ YouTube, TikTok, Facebook, Instagram, Douyin, Bilibili và hơn 1.600 trang. Chọn chất lượng hoặc chỉ lấy MP3.">
+<link rel="stylesheet" href="/trochoi/game.css">
+<style>
+.hero{max-width:900px;margin:0 auto;padding:26px 16px 0}
+.hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}.hero h1 span{background:linear-gradient(120deg,#6c5ce7,#00cec9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px;background:#6c5ce71f;color:#8b7cf6;border:1px solid #6c5ce755;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9ca3af}.dot.ok{background:#22c55e}.dot.wait{background:#f59e0b;animation:bl 1s infinite}.dot.bad{background:#ef4444}@keyframes bl{50%{opacity:.3}}
+.wrapx{max-width:900px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.inp{width:100%;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:14px;font:16px system-ui,sans-serif;box-sizing:border-box}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .inp{flex:1 1 260px}.row .btn{flex:0 0 auto;padding:12px 22px}
+.msg{margin-top:10px;font-size:14px;color:var(--muted)}.msg.err{color:var(--bad);font-weight:700}
+.res{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.res img{width:240px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+.res h3{margin:0 0 4px;font-size:17px}.meta{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.plats{display:flex;flex-wrap:wrap;gap:8px}.plats span{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.steps div{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:14px;font-size:14px}.steps b{display:block;font-size:22px;color:#8b7cf6}
+.small{font-size:12.5px;color:var(--muted)}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);border-top-color:#6c5ce7;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+.why h2{text-align:center;margin:10px 0 16px;font-size:22px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:760px){.feats{grid-template-columns:1fr}}@media (min-width:761px) and (max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px}
+.ico{width:22px;height:22px;display:block}.bi{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:4px}
+.logo i .ico{width:22px;height:22px;color:#fff}.logo:hover .a-dl{animation:dl 1s ease-in-out infinite}
+.fi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 16px -6px var(--a),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fi::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}
+.fi.hi{width:30px;height:30px;border-radius:9px;display:inline-grid;vertical-align:-8px;margin-right:8px}.fi.hi .ico{width:17px;height:17px}
+.feat{transition:transform .2s,box-shadow .2s,border-color .2s}.feat:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(108,92,231,.45);border-color:var(--line2)}
+.feat:hover .fi{transform:scale(1.1) rotate(-6deg)}.feat:hover .fi::after{animation:shine .8s ease}
+.fi-gift .a-lid{transform-origin:12px 8px;animation:lid 2.6s ease-in-out infinite}
+.fi-crown .ico{animation:bob 3s ease-in-out infinite}.fi-crown .a-gem{animation:blink 2s ease-in-out infinite}
+.fi-shield .a-chk{stroke-dasharray:12;animation:draw 3s ease-in-out infinite}
+.fi-film .a-play{transform-origin:11px 12.5px;animation:pulse 1.6s ease-in-out infinite}
+.fi-head .a-wave{animation:blink 1.2s ease-in-out infinite}.fi-head .ico{animation:tilt 3s ease-in-out infinite}
+.fi-rocket .ico{animation:lift 2.2s ease-in-out infinite}.fi-rocket .a-fire{animation:blink .5s ease-in-out infinite alternate}
+.fi-zap .ico{animation:zap 2.4s ease-in-out infinite}
+.a-spin{animation:sp 8s linear infinite}
+@keyframes lid{0%,70%,100%{transform:none}80%{transform:translateY(-2px) rotate(-8deg)}90%{transform:translateY(-1px) rotate(5deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes draw{0%{stroke-dashoffset:12}30%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-12}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes lift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-2px)}}
+@keyframes zap{0%,86%,100%{transform:scale(1);opacity:1}90%{transform:scale(1.18);opacity:.6}94%{transform:scale(.95);opacity:1}}
+@keyframes dl{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes shine{to{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.fi *,.fi .ico,.a-spin,.feat,.fi{animation:none!important;transition:none!important}}
+.feat b{display:block;font-size:15px;margin-bottom:4px}.feat span{font-size:13px;color:var(--muted);line-height:1.55}
+.pro{border:1px solid #f59e0b66;background:linear-gradient(135deg,#f59e0b14,#ec489914);border-radius:18px;padding:16px}
+.pro h3{margin:0 0 4px}.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}@media (max-width:520px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.plan:hover{border-color:#f59e0b}.plan b{display:block;font-size:22px}.plan small{color:var(--muted)}.plan em{float:right;font-style:normal;font-size:11px;font-weight:800;background:#22c55e22;color:#16a34a;border-radius:99px;padding:2px 8px}
+.pst{margin-top:10px;font-size:14px}.pst.ok{color:#16a34a;font-weight:800}
+details.chk{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0 16px}details.chk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 0;font-weight:800}
+details.chk summary::-webkit-details-marker{display:none}details.chk summary::after{content:"⌄";margin-left:auto;color:var(--muted);font-size:18px;transition:transform .2s}details.chk[open] summary::after{transform:rotate(180deg)}
+.cnt{font:700 12px ui-monospace,monospace;padding:2px 8px;border-radius:99px;background:#6c5ce71f;color:#8b7cf6;border:1px solid #6c5ce744}
+.tagf{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}.tagf.f{background:#22c55e22;color:#16a34a}.tagf.p{background:#f59e0b22;color:#d97706}
+[hidden]{display:none!important}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/congcu/"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a-dl" d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></i><span>Tải video<small>CÔNG CỤ TGU</small></span></a>
+  <a class="back" href="/congcu/">← Công cụ</a>
+</div></header>
+<section class="hero">
+  <span class="badge"><i class="dot wait" id="dot"></i><span id="srv">Đang kết nối máy chủ…</span></span>
+  <h1>Tải video <span>mọi nền tảng</span></h1>
+  <p id="heroTx">Tải video chất lượng cao, không logo — hoặc chỉ lấy âm thanh MP3. <b>YouTube &amp; Facebook miễn phí</b>; gói Pro mở khoá TikTok, Instagram, Douyin, Bilibili và <b class="nsite">1.600+</b> trang khác.</p>
+</section>
+<main class="wrapx">
+  <section class="card">
+    <div class="row">
+      <input class="inp" id="url" type="url" inputmode="url" placeholder="Dán link video vào đây…" autocomplete="off">
+      <button class="btn" id="paste" title="Dán từ bộ nhớ tạm"><svg class="ico bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Dán</button>
+      <button class="btn pri" id="btnInfo"><svg class="ico bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Tìm video</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="res" id="result" hidden>
+      <img id="thumb" alt="" referrerpolicy="no-referrer">
+      <div style="flex:1;min-width:220px">
+        <h3 id="title"></h3>
+        <div class="meta" id="meta"></div>
+        <div class="row"><select class="inp" id="quality"></select><button class="btn pri" id="btnDl">⬇ Tải về</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="pro" id="pro">
+    <h3><i class="fi fi-crown hi" style="--a:#f59e0b;--b:#ec4899"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/><circle class="a-gem" cx="12" cy="13" r="1.3" fill="currentColor"/></svg></i>Gói Pro — mở khoá mọi trang</h3>
+    <div class="small">YouTube &amp; Facebook luôn miễn phí. Pro cho phép tải từ toàn bộ <b class="nsite">1.600+</b> trang (TikTok, Instagram, Douyin, Bilibili, X…). Thanh toán bằng điểm tài khoản TGU.</div>
+    <div class="plans">
+      <button class="plan" data-goi="ngay"><b>20 điểm</b><small>Pro 1 ngày</small></button>
+      <button class="plan" data-goi="nam"><em>Tiết kiệm nhất</em><b>99 điểm</b><small>Pro 1 năm</small></button>
+    </div>
+    <div class="pst" id="pst"></div>
+  </section>
+  <section class="why">
+    <h2>Vì sao chọn chúng tôi?</h2>
+    <div class="feats">
+      <div class="feat"><i class="fi fi-gift" style="--a:#f43f5e;--b:#f59e0b"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path class="a-lid" d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></i><div><b id="freeB">Miễn phí: YouTube &amp; Facebook</b><span id="freeS">Tài khoản miễn phí tải không giới hạn từ YouTube và Facebook.</span></div></div>
+      <div class="feat" id="featPro"><i class="fi fi-crown" style="--a:#f59e0b;--b:#eab308"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/><circle class="a-gem" cx="12" cy="13" r="1.3" fill="currentColor"/></svg></i><div><b>Pro mở khóa mọi trang</b><span>Chỉ 20 điểm/ngày hoặc 99 điểm/năm — tải từ toàn bộ <span class="nsite">1.600+</span> trang web.</span></div></div>
+      <div class="feat"><i class="fi fi-shield" style="--a:#10b981;--b:#06b6d4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path class="a-chk" d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><div><b>Video không có logo</b><span>Video tải về sạch, không watermark, không logo quảng cáo.</span></div></div>
+      <div class="feat"><i class="fi fi-film" style="--a:#6366f1;--b:#a855f7"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M2 15h20M7 4v5M12 4v5M17 4v5"/><path class="a-play" d="M10 11.3v2.4l2.2-1.2z" fill="currentColor"/></svg></i><div><b>Full HD đến 4K</b><span>Hỗ trợ tải chất lượng cao nhất mà nguồn cung cấp.</span></div></div>
+      <div class="feat"><i class="fi fi-head" style="--a:#ec4899;--b:#8b5cf6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path class="a-wave" d="M10 20.5c.6.4 1.3.6 2 .6s1.4-.2 2-.6"/></svg></i><div><b>Tách âm thanh MP3</b><span>Chuyển đổi và tải riêng phần âm thanh dạng MP3 dễ dàng.</span></div></div>
+      <div class="feat"><i class="fi fi-rocket" style="--a:#3b82f6;--b:#06b6d4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="a-rk"><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g><path class="a-fire" d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/></svg></i><div><b>Không cần cài đặt</b><span>Không cần app, không cần đăng ký — chạy thẳng trên trình duyệt.</span></div></div>
+      <div class="feat"><i class="fi fi-zap" style="--a:#f97316;--b:#facc15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i><div><b>Nhanh &amp; trực tiếp</b><span>Tập tin tải thẳng về máy, tốc độ phụ thuộc đường truyền của bạn.</span></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h3>Cách tải</h3>
+    <div class="steps"><div><b>1</b>Sao chép link video ở trang bạn muốn tải</div><div><b>2</b>Dán vào ô trên, bấm “Tìm video”</div><div><b>3</b>Chọn chất lượng hoặc MP3, bấm “Tải về”</div></div>
+  </section>
+  <details class="chk">
+    <summary><i class="fi hi" style="--a:#6c5ce7;--b:#00cec9"><svg class="ico a-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i>Kiểm tra trang web hỗ trợ <span class="cnt" id="cnt">1,600+</span></summary>
+    <div style="padding-bottom:16px">
+      <div class="plats" style="margin-bottom:10px"><span>YouTube <i class="tagf f">Miễn phí</i></span><span>Facebook <i class="tagf f">Miễn phí</i></span><span>TikTok <i class="tagf p">Pro</i></span><span>Instagram <i class="tagf p">Pro</i></span><span>Twitter / X <i class="tagf p">Pro</i></span><span>Douyin <i class="tagf p">Pro</i></span><span>Bilibili <i class="tagf p">Pro</i></span><span>Vimeo <i class="tagf p">Pro</i></span></div>
+      <input class="inp" id="siteQ" placeholder="Nhập tên trang, ví dụ: vimeo, dailymotion…">
+      <div class="msg" id="siteRes"></div>
+    </div>
+  </details>
+  <p class="small">⚠️ Chỉ tải video bạn có quyền sử dụng (video của chính bạn, nội dung cho phép tải, dùng cho học tập cá nhân). Tôn trọng bản quyền của tác giả và điều khoản của từng nền tảng. Mỗi người tối đa vài lượt mỗi phút.</p>
+</main>
+<script src="/congcu/tai-khoan.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Địa chỉ máy chủ tải video (Render). Đổi tại đây nếu máy chủ đổi tên.
+  var API = 'https://tgu-video-downloader.onrender.com';
+  var $ = function (id) { return document.getElementById(id); }, current = '', sites = null, alive = false, proHet = 0, ve = '', veExp = 0, thuPhi = true, ready;
+  var FREE = /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com|facebook\.com|fb\.watch|fb\.com)$/i;
+  function msg(t, err, spin) { $('msg').className = 'msg' + (err ? ' err' : ''); $('msg').innerHTML = (spin ? '<i class="spin"></i>' : '') + t; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(s) { if (!s) return ''; s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + x; }
+  function srv(state, t) { $('dot').className = 'dot ' + state; $('srv').textContent = t; }
+  function timeout(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; }
+  function isFree(u) { try { return FREE.test(new URL(u).hostname); } catch (e) { return false; } }
+  function tok() { return window.CCTK && CCTK.token ? CCTK.token() : ''; }
+  function tgu(path, body) {
+    var h = {}; if (tok()) h.authorization = 'Bearer ' + tok(); if (body) h['content-type'] = 'application/json';
+    return fetch('/api/ai/video/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không phản hồi (HTTP ' + r.status + ')' }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Có lỗi'); return j; });
+  }
+  function dt(ms) { var d = new Date(ms); return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + d.toLocaleDateString('vi-VN'); }
+  function paintPro(j) {
+    proHet = j && j.pro_het || 0;
+    if (!tok()) $('pst').innerHTML = '🔐 <a href="#" id="dn">Đăng nhập tài khoản TGU</a> để mua gói Pro bằng điểm.';
+    else if (proHet > Date.now()) $('pst').innerHTML = '<span class="ok">✅ Bạn đang dùng Pro đến ' + dt(proHet) + '</span> · mua thêm sẽ cộng dồn thời gian.';
+    else $('pst').innerHTML = 'Bạn đang có <b>' + (j && j.diem || 0) + '</b> điểm. <a href="#" id="nap">Nạp điểm</a>';
+    $('pst').className = 'pst' + (proHet > Date.now() ? ' ok' : '');
+    var a = $('dn'); if (a) a.onclick = function (e) { e.preventDefault(); CCTK.login(); };
+    var n = $('nap'); if (n) n.onclick = function (e) { e.preventDefault(); CCTK.open('vi'); };
+  }
+  function applyFee() { // Quản trị có thể tắt thu phí: khi đó mọi trang đều miễn phí
+    $('pro').hidden = !thuPhi; $('featPro').hidden = !thuPhi;
+    if (!thuPhi) {
+      $('heroTx').innerHTML = 'Tải video chất lượng cao, không logo — hoặc chỉ lấy âm thanh MP3. <b>Hiện đang miễn phí mọi trang</b>: YouTube, TikTok, Facebook, Instagram, Douyin, Bilibili và <b class="nsite">1.600+</b> trang khác.';
+      $('freeB').textContent = 'Miễn phí mọi trang'; $('freeS').textContent = 'Đang trong đợt miễn phí: tải không giới hạn từ YouTube, TikTok, Facebook và mọi trang được hỗ trợ.';
+      document.querySelectorAll('.tagf.p').forEach(function (x) { x.className = 'tagf f'; x.textContent = 'Miễn phí'; });
+    }
+  }
+  function loadPro() { ready = tgu('trang-thai').then(function (j) { thuPhi = j.thu_phi !== false; applyFee(); paintPro(j); }).catch(function () { paintPro(null); }); return ready; }
+  $('pro').onclick = function (e) {
+    var b = e.target.closest('[data-goi]'); if (!b) return;
+    if (!tok()) { CCTK.login(); return; }
+    var g = b.dataset.goi === 'nam' ? 'Pro 1 năm (99 điểm)' : 'Pro 1 ngày (20 điểm)';
+    if (!confirm('Mua gói ' + g + ' bằng điểm tài khoản TGU?')) return;
+    b.disabled = true;
+    tgu('mua', { goi: b.dataset.goi }).then(function (j) { ve = ''; paintPro({ pro_het: j.pro_het, diem: j.diem }); alert('🎉 Đã kích hoạt Pro đến ' + dt(j.pro_het)); if (current && !isFree(current)) $('btnInfo').click(); })
+      .catch(function (er) { $('pst').innerHTML = '<span style="color:var(--bad);font-weight:700">' + esc(er.message) + '</span> <a href="#" id="nap2">Nạp điểm</a>'; var n = $('nap2'); if (n) n.onclick = function (e) { e.preventDefault(); CCTK.open('vi'); }; })
+      .then(function () { b.disabled = false; });
+  };
+  function getVe(url) { // vé Pro ngắn hạn cho trang ngoài YouTube/Facebook
+    if (isFree(url)) return Promise.resolve('');
+    return (ready || Promise.resolve()).then(function () { return thuPhi ? getVePro() : 'mien-phi'; });
+  }
+  function getVePro() {
+    if (ve && veExp > Date.now() + 60000) return Promise.resolve(ve);
+    if (!tok()) return Promise.reject(new Error('PRO'));
+    return tgu('ve', {}).then(function (j) { ve = j.ve; veExp = Math.min(j.pro_het, Date.now() + 2 * 3600e3); return ve; }).catch(function () { throw new Error('PRO'); });
+  }
+  function needPro() {
+    msg('👑 Trang này cần <b>gói Pro</b> (20 điểm/ngày hoặc 99 điểm/năm). YouTube và Facebook được tải miễn phí.', true);
+    $('pro').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function wake() { // gói miễn phí Render ngủ sau 15 phút — gọi trước để đánh thức
+    srv('wait', 'Đang đánh thức máy chủ… (lần đầu 30–60 giây)');
+    return fetch(API + '/api/health', { signal: timeout(90000) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) throw 0; alive = true; srv('ok', 'Máy chủ sẵn sàng');
+      fetch(API + '/api/sites').then(function (r) { return r.json(); }).then(function (d) { sites = d.sites; if (d.count) { document.querySelectorAll('.nsite').forEach(function (x) { x.textContent = d.count.toLocaleString('vi-VN') + '+'; }); $('cnt').textContent = d.count.toLocaleString('en-US') + '+'; } }).catch(function () {});
+    }).catch(function () { alive = false; srv('bad', 'Máy chủ tải video đang bảo trì — thử lại sau'); });
+  }
+  $('paste').onclick = function () { if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (t) { $('url').value = t.trim(); $('url').focus(); }, function () { $('url').focus(); }); };
+  $('btnInfo').onclick = function () {
+    var url = $('url').value.trim();
+    if (!/^https?:\/\/\S+$/i.test(url)) { msg('Dán một link hợp lệ (bắt đầu bằng http hoặc https).', true); return; }
+    $('result').hidden = true;
+    getVe(url).then(function (v) {
+      $('btnInfo').disabled = true;
+      msg(alive ? 'Đang lấy thông tin video…' : 'Đang kết nối máy chủ và lấy thông tin video… (lần đầu có thể mất 30–60 giây)', false, true);
+      return fetch(API + '/api/info?url=' + encodeURIComponent(url) + (v ? '&ve=' + encodeURIComponent(v) : ''), { signal: timeout(120000) })
+        .then(function (r) { return r.json().catch(function () { return { detail: 'Máy chủ không phản hồi (HTTP ' + r.status + ')' }; }).then(function (d) { if (r.status === 402) { ve = ''; throw new Error('PRO'); } if (!r.ok) throw new Error(d.detail || 'Lỗi không xác định'); return d; }); })
+        .then(function (d) {
+          alive = true; srv('ok', 'Máy chủ sẵn sàng'); current = url;
+          $('thumb').src = d.thumbnail || ''; $('thumb').hidden = !d.thumbnail;
+          $('title').innerHTML = esc(d.title || 'Video') + (isFree(url) || !thuPhi ? '<i class="tagf f">Miễn phí</i>' : '<i class="tagf p">Pro</i>');
+          $('meta').textContent = [d.site, d.uploader, fmt(d.duration)].filter(Boolean).join(' · ');
+          var q = $('quality'); q.innerHTML = '';
+          (d.heights || []).filter(function (h) { return h > 0; }).forEach(function (h) { q.add(new Option('🎬 MP4 ' + h + 'p' + (h >= 2160 ? ' (4K)' : h >= 1440 ? ' (2K)' : h >= 1080 ? ' (Full HD)' : h >= 720 ? ' (HD)' : ''), h)); });
+          if (!q.options.length) q.add(new Option('🎬 MP4 chất lượng tốt nhất', 'best'));
+          q.add(new Option('🎵 Chỉ âm thanh (MP3)', 'mp3'));
+          $('result').hidden = false; msg('');
+        });
+    }).catch(function (e) {
+      if (e.message === 'PRO') return needPro();
+      msg(e.name === 'AbortError' || e.message === 'Failed to fetch' ? 'Không kết nối được máy chủ tải video. Thử lại sau ít phút nhé.' : /confirm you.?re not a bot|Sign in to confirm/i.test(e.message) ? 'YouTube đang tạm chặn máy chủ — bấm “Tìm video” lại sau vài giây nhé.' : /Unsupported URL/i.test(e.message) ? 'Trang này chưa được hỗ trợ hoặc link không phải link video.' : esc(e.message), true);
+    }).then(function () { $('btnInfo').disabled = false; });
+  };
+  $('btnDl').onclick = function () {
+    if (!current) return;
+    getVe(current).then(function (v) {
+      msg('Máy chủ đang tải và xử lý video, file sẽ tự tải xuống khi xong. Video dài hoặc 4K có thể mất vài phút — đừng đóng trang.', false, true);
+      var a = document.createElement('a'); a.href = API + '/api/download?url=' + encodeURIComponent(current) + '&quality=' + encodeURIComponent($('quality').value) + (v ? '&ve=' + encodeURIComponent(v) : ''); a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { if (/vài phút/.test($('msg').textContent)) msg('Nếu sau vài phút file chưa tải xuống, hãy thử chất lượng thấp hơn hoặc MP3.'); }, 60000);
+    }).catch(needPro);
+  };
+  $('url').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnInfo').click(); });
+  $('siteQ').oninput = function () {
+    var q = this.value.trim().toLowerCase(); if (!q) { $('siteRes').textContent = ''; return; }
+    if (!sites) { $('siteRes').textContent = alive ? 'Đang tải danh sách…' : 'Cần máy chủ sẵn sàng để kiểm tra.'; return; }
+    var m = sites.filter(function (s) { return s.toLowerCase().indexOf(q) >= 0; }).slice(0, 12);
+    $('siteRes').textContent = m.length ? '✅ Hỗ trợ: ' + m.join(', ') + (!thuPhi || /^(youtube|facebook)/.test(m[0].toLowerCase()) ? ' (miễn phí)' : ' (cần Pro)') : '❌ Không thấy trong danh sách — vẫn có thể thử dán link, nhiều trang được nhận dạng tự động.';
+  };
+  var u = new URLSearchParams(location.search).get('url'); if (u) $('url').value = u;
+  addEventListener('cc:login', function () { ve = ''; loadPro(); }); addEventListener('cc:logout', function () { ve = ''; loadPro(); });
+  wake(); loadPro();
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
