@@ -1,0 +1,341 @@
+/* ĐẢO TGU — giả lập game mạng xã hội 3D kiểu Play Together. Trang chủ là một hòn đảo: đi dạo, câu cá, vào toà nhà để dùng chức năng. Chỉ đổi phần nhìn. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
+html[data-skin="play-island"] {
+  --pi-display: "Baloo 2", "Nunito", system-ui, sans-serif; --font: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --radius-sm: 14px; --radius: 22px; --radius-lg: 28px; --radius-xl: 34px;
+}
+html[data-skin="play-island"][data-theme="light"], html[data-skin="play-island"][data-kvmode="light"]:not([data-theme]) {
+  --pi-bg: #f1efff; --pi-bg2: #e6e2ff; --pi-card: #ffffff; --pi-card2: #f8f6ff; --pi-line: #dcd6ff; --pi-line2: #9d93e0;
+  --pi-ink: #2b2155; --pi-soft: #4e4580; --pi-dim: #6b6399; --pi-pink: #c22f7a; --pi-vio: #5b3fd6; --pi-orange: #b4521c; --pi-on: #fff; color-scheme: light;
+}
+html[data-skin="play-island"][data-theme="dark"], html[data-skin="play-island"][data-kvmode="dark"]:not([data-theme]) {
+  --pi-bg: #1d1940; --pi-bg2: #25204f; --pi-card: #2b2660; --pi-card2: #342e70; --pi-line: #463f86; --pi-line2: #8f86e0;
+  --pi-ink: #f5f2ff; --pi-soft: #d6d0ff; --pi-dim: #aea6e6; --pi-pink: #ff8cc6; --pi-vio: #b8a8ff; --pi-orange: #ffb27a; --pi-on: #1d1940; color-scheme: dark;
+}
+html[data-skin="play-island"][data-theme] {
+  --bg: var(--pi-bg); --bg-2: var(--pi-bg2); --surface: var(--pi-card); --surface-2: var(--pi-card2); --surface-solid: color-mix(in srgb, var(--pi-bg) 88%, transparent);
+  --border: var(--pi-line); --border-strong: var(--pi-line2); --text: var(--pi-ink); --text-soft: var(--pi-soft); --text-dim: var(--pi-dim);
+  --violet: var(--pi-vio); --pink: var(--pi-pink); --rose: var(--pi-pink); --cyan: var(--pi-vio); --link: var(--pi-vio);
+  --grad-accent: linear-gradient(120deg, var(--pi-pink), var(--pi-vio)); --grad-text: linear-gradient(110deg, var(--pi-pink), var(--pi-vio) 60%, var(--pi-orange));
+  --glow: 0 8px 0 -3px var(--pi-line), 0 16px 30px -12px rgba(91,63,214,.35); --shadow-sm: var(--glow); --shadow: var(--glow); --shadow-lg: var(--glow); --grid-opacity: 0;
+}
+html[data-skin="play-island"]:not([data-theme]) {
+  --bg: var(--pi-bg); --bg2: var(--pi-bg2); --card: var(--pi-card); --card2: var(--pi-card2); --ink: var(--pi-ink); --text: var(--pi-ink); --muted: var(--pi-soft); --mut: var(--pi-soft);
+  --line: var(--pi-line); --line2: var(--pi-line2); --brand: var(--pi-pink); --brand2: var(--pi-vio); --pri: var(--pi-pink); --pri2: var(--pi-vio); --acc: var(--pi-orange);
+  --violet: var(--pi-vio); --pink: var(--pi-pink); --grad: linear-gradient(120deg, var(--pi-pink), var(--pi-vio)); --me: linear-gradient(135deg, var(--pi-pink), var(--pi-vio));
+}
+html[data-skin="play-island"] body { font-family: var(--font); background: var(--pi-bg) !important; color: var(--pi-ink); }
+html[data-skin="play-island"] :is(body, input, textarea, select, button) { font-family: var(--font); }
+html[data-skin="play-island"] :is(h1, h2, h3, h4, .hero-title, .section-title, .title, .brand-text strong, .tl-txt b, .tool-txt b, th) { font-family: var(--pi-display); letter-spacing: 0; }
+html[data-skin="play-island"] :focus-visible { outline: 3px solid var(--pi-vio) !important; outline-offset: 3px; }
+html[data-skin="play-island"] .btn, html[data-skin="play-island"] :is(.chip, .pill, .cfs-cat, .cfs-act) { border-radius: 999px; }
+html[data-skin="play-island"] .btn-primary { background: var(--pi-pink) !important; color: #fff !important; box-shadow: 0 6px 0 -1px color-mix(in srgb, var(--pi-pink) 55%, #000); animation: none !important; }
+html[data-skin="play-island"] .chip.is-active { background: var(--pi-vio) !important; color: var(--pi-on) !important; border-color: transparent !important; }
+html[data-skin="play-island"] :is(.card, .cfs, .tool-card, .modal, .tools-launcher) { background: var(--pi-card); border: 2px solid var(--pi-line); box-shadow: var(--glow); backdrop-filter: none; border-radius: 26px; }
+html[data-skin="play-island"] .card::after, html[data-skin="play-island"] .tool-card::before { display: none; }
+html[data-skin="play-island"] .cfs-no { background: none; -webkit-text-fill-color: currentColor; color: var(--pi-pink); font-family: var(--pi-display); }
+html[data-skin="play-island"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select) { border-radius: 18px !important; border: 2px solid var(--pi-line) !important; background: var(--pi-card) !important; color: var(--pi-ink) !important; }
+html[data-skin="play-island"] :is(input, textarea, select):focus { border-color: var(--pi-vio) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--pi-vio) 22%, transparent) !important; outline: none !important; }
+html[data-skin="play-island"] .cfs.pi-flash { box-shadow: 0 0 0 4px var(--pi-pink) !important; }
+
+/* =========================================================
+   ĐẢO TGU — giao diện game toàn màn hình (theme.js gắn vào <body>)
+   ========================================================= */
+html.pi-open, html.pi-open body { overflow: hidden !important; overscroll-behavior: none; }
+.pi { position: fixed; inset: 0; z-index: 2147483000; display: none; background: #a6dcff; color: #3a2f6b; font-family: "Nunito", system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; --ink: #3a2f6b; --pk: #ff6b9a; --sh: 0 4px 0 rgba(58,47,107,.18); }
+.pi.on { display: block; }
+.pi-stage { position: absolute; inset: 0; touch-action: none; }
+.pi-stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.pi-stage canvas:active { cursor: grabbing; }
+.pi button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.pi kbd { display: inline-block; padding: 0 5px; border-radius: 5px; background: rgba(58,47,107,.12); font: 800 10px/16px "Nunito", sans-serif; color: inherit; }
+
+/* thanh trên */
+.pi-top { position: absolute; left: 0; right: 0; top: 0; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); pointer-events: none; }
+.pi-top > * { pointer-events: auto; }
+.pi-me { display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.88); box-shadow: var(--sh); }
+.pi-ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: linear-gradient(135deg, #ffd6e6, #d9ccff); border: 3px solid #fff; box-shadow: 0 0 0 2px #ff9fc0; }
+.pi-me b { display: block; font: 800 15px/18px "Baloo 2", "Nunito", sans-serif; color: var(--ink); max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pi-lv { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px; background: #8d62de; color: #fff; font: 800 11px/17px "Nunito", sans-serif; vertical-align: middle; }
+.pi-xp { display: inline-block; width: 70px; height: 7px; border-radius: 9px; background: #e6e0ff; overflow: hidden; vertical-align: middle; }
+.pi-xp i { display: block; height: 100%; background: linear-gradient(90deg, #ffd166, #ff8fb8); border-radius: 9px; transition: width .4s; }
+.pi-money { display: flex; align-items: center; gap: 7px; }
+.pi-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: var(--sh); font: 800 14px/20px "Nunito", sans-serif; }
+.pi-pill b { min-width: 2ch; }
+.pi-pill.bump { animation: piBump .5s ease; }
+@keyframes piBump { 30% { transform: scale(1.25); background: #fff3b0; } }
+.pi-ibtn { width: 42px; height: 42px; border-radius: 14px; border: 0; background: #fff; box-shadow: var(--sh); font-size: 19px; cursor: pointer; transition: transform .1s; }
+.pi-ibtn:active, .pi-rb:active, .pi-act:active { transform: translateY(3px) scale(.96); }
+
+/* nhiệm vụ */
+.pi-quests { position: absolute; left: max(14px, env(safe-area-inset-left)); top: calc(max(12px, env(safe-area-inset-top)) + 66px); z-index: 3; width: 250px; border-radius: 18px; background: rgba(255,255,255,.86); box-shadow: var(--sh); overflow: hidden; }
+.pi-qh { display: flex; justify-content: space-between; width: 100%; padding: 9px 13px; border: 0; background: #fff3c4; color: var(--ink); font: 800 13px/18px "Nunito", sans-serif; cursor: pointer; text-align: left; }
+.pi-qh span { padding: 0 7px; border-radius: 9px; background: #ffd166; }
+.pi-quests ul { margin: 0; padding: 6px 10px 9px; list-style: none; }
+.pi-quests.closed ul { display: none; }
+.pi-quests li { display: flex; align-items: center; gap: 7px; padding: 4px 2px; font: 700 12.5px/1.3 "Nunito", sans-serif; }
+.pi-quests li > i { font-style: normal; color: #b0a6d8; width: 14px; }
+.pi-quests li em { margin-left: auto; font-style: normal; font-size: 11.5px; color: #c27a00; white-space: nowrap; }
+.pi-quests li.ok { color: #8a83ad; text-decoration: line-through; }
+.pi-quests li.ok > i { color: #3fb48a; }
+
+/* menu, bản đồ */
+.pi-menu { position: absolute; right: max(14px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 52px); z-index: 6; width: 260px; padding: 12px; border-radius: 20px;
+  background: #fff; box-shadow: 0 6px 0 rgba(58,47,107,.15), 0 20px 40px rgba(58,47,107,.2); display: none; }
+.pi.menu-on .pi-menu { display: block; animation: piPop .2s ease; }
+.pi-menu label { display: block; font: 800 12px/1 "Nunito", sans-serif; color: #8a83ad; }
+.pi-menu input { display: block; width: 100%; margin: 6px 0 10px; padding: 9px 12px; border-radius: 12px; border: 2px solid #e6e0ff; font: 700 14px "Nunito", sans-serif; color: var(--ink); box-sizing: border-box; user-select: text; }
+.pi-menu button { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 12px; border: 0; background: #f4f1ff; color: var(--ink); font: 800 14px/18px "Nunito", sans-serif; text-align: left; cursor: pointer; }
+.pi-menu button:hover { background: #e9e3ff; }
+.pi-menu p { margin: 10px 2px 0; font: 600 11.5px/1.5 "Nunito", sans-serif; color: #8a83ad; }
+.pi-mapbox { position: absolute; inset: 0; z-index: 7; display: none; place-items: center; background: rgba(58,47,107,.28); }
+.pi.map-on .pi-mapbox { display: grid; }
+.pi-mapcard { width: min(420px, calc(100% - 28px)); padding: 18px; border-radius: 26px; background: #fff; box-shadow: 0 8px 0 rgba(58,47,107,.15); animation: piPop .22s ease; }
+.pi-mapcard h3 { margin: 0 0 12px; font: 800 22px/1 "Baloo 2", sans-serif; }
+.pi-places { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pi-places button { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; border: 2px solid #eee9ff; background: #faf8ff; color: var(--ink); font: 800 13px/1.2 "Nunito", sans-serif; text-align: left; cursor: pointer; }
+.pi-places button span { font-size: 22px; }
+.pi-places button:hover { border-color: #b8a8ff; background: #f1ecff; }
+.pi-x { display: block; margin: 12px auto 0; padding: 9px 26px; border-radius: 999px; border: 0; background: #eee9ff; color: var(--ink); font: 800 14px "Nunito", sans-serif; cursor: pointer; }
+@keyframes piPop { from { opacity: 0; transform: scale(.94); } }
+
+/* cần gạt */
+.pi-joy { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: max(28px, env(safe-area-inset-bottom)); z-index: 4; width: 124px; height: 124px; border-radius: 50%;
+  background: rgba(255,255,255,.32); border: 3px solid rgba(255,255,255,.8); touch-action: none; box-shadow: 0 6px 18px rgba(58,47,107,.15); }
+.pi-joy i { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #fff; box-shadow: 0 4px 0 rgba(58,47,107,.2); transition: transform .05s; }
+
+/* nút bên phải */
+.pi-right { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 4; width: 190px; height: 190px; }
+.pi-act { position: absolute; right: 0; bottom: 0; width: 104px; height: 104px; border-radius: 50%; border: 4px solid #fff; cursor: pointer;
+  background: linear-gradient(180deg, #ff9fc0, #ff6b9a); color: #fff; box-shadow: 0 6px 0 #d94a7c, 0 10px 24px rgba(217,74,124,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; transition: transform .1s, filter .2s; }
+.pi-act .ic { font-size: 34px; line-height: 1; }
+.pi-act .lb { font: 800 14px/1.2 "Baloo 2", "Nunito", sans-serif; text-shadow: 0 1px 0 rgba(0,0,0,.15); max-width: 92px; text-align: center; }
+.pi-act kbd { position: absolute; top: -4px; right: -2px; background: #fff; color: #d94a7c; }
+.pi-act:disabled { filter: grayscale(.85) brightness(1.08); opacity: .8; cursor: default; }
+.pi-act.pop { animation: piAct .45s ease; }
+@keyframes piAct { 40% { transform: scale(1.14); } }
+.pi.bite .pi-act { animation: piBite .3s ease infinite; background: linear-gradient(180deg, #ffd166, #ff9f1c); box-shadow: 0 6px 0 #d97a00; }
+@keyframes piBite { 50% { transform: scale(1.12) rotate(-4deg); } }
+.pi-rb { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.92); box-shadow: 0 4px 0 rgba(58,47,107,.2);
+  font-size: 24px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; color: var(--ink); transition: transform .1s; }
+.pi-rb small { font: 800 10px/1 "Nunito", sans-serif; margin-top: 2px; }
+.pi-jump { right: 116px; bottom: 6px; background: linear-gradient(180deg, #a8e9ff, #5ec8f0); color: #fff; font-size: 26px; box-shadow: 0 4px 0 #3a9fc8; }
+.pi-emo { right: 112px; bottom: 76px; }
+.pi-chatb { right: 46px; bottom: 118px; }
+.pi-emotes { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(24px, env(safe-area-inset-bottom)) + 200px); z-index: 5; display: none; gap: 8px; padding: 10px; border-radius: 22px; background: #fff; box-shadow: 0 6px 0 rgba(58,47,107,.15); }
+.pi.emo-on .pi-emotes { display: flex; animation: piPop .18s ease; }
+.pi-emotes button { width: 62px; padding: 8px 0 6px; border-radius: 16px; border: 0; background: #faf6ff; font-size: 26px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink); }
+.pi-emotes button small { font: 800 10.5px/1 "Nunito", sans-serif; }
+.pi-emotes button:hover { background: #ffe8f1; }
+.pi-chat { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 6; transform: translateX(-50%); width: min(460px, calc(100% - 28px)); display: none; gap: 6px;
+  padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 6px 0 rgba(58,47,107,.15); }
+.pi.chat-on .pi-chat { display: flex; }
+.pi-chat input { flex: 1; min-width: 0; border: 0; outline: none; padding: 8px 12px; font: 700 15px "Nunito", sans-serif; color: var(--ink); background: transparent; user-select: text; }
+.pi-chat button { padding: 8px 18px; border-radius: 999px; border: 0; background: var(--pk); color: #fff; font: 800 14px "Nunito", sans-serif; cursor: pointer; }
+
+/* bong bóng trên đầu */
+.pi-bubbles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pi-bub { position: absolute; left: 0; top: 0; max-width: 220px; padding: 7px 12px; border-radius: 16px; background: #fff; color: var(--ink); border: 0;
+  font: 700 13px/1.35 "Nunito", sans-serif; box-shadow: 0 3px 0 rgba(58,47,107,.15); text-align: center; animation: piBub .25s ease; transition: opacity .3s; }
+.pi-bub::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.pi-bub.out { opacity: 0 !important; }
+.pi-bub.emo { padding: 4px 8px; background: transparent; box-shadow: none; } .pi-bub.emo::after { display: none; }
+.pi-bub .big { font-size: 34px; line-height: 1; display: inline-block; animation: piFloat 1s ease infinite; }
+.pi-bub.alert .big { font-size: 42px; animation: piBite .25s ease infinite; }
+.pi-bub.me { background: #fff4b8; }
+.pi-bub.tip { background: #e9f7ff; font-size: 12.5px; }
+.pi-bub.place { background: rgba(255,255,255,.95); padding: 6px 14px; font-size: 14px; }
+.pi-bub.tell { pointer-events: auto; cursor: pointer; max-width: 240px; text-align: left; background: #fff; border: 2px solid #ffc2d6; }
+.pi-bub.tell b { display: block; font: 800 12px/1.3 "Nunito", sans-serif; color: #e8628c; margin-bottom: 2px; }
+.pi-bub.tell em { display: block; margin-top: 4px; font: 800 11px/1 "Nunito", sans-serif; color: #8d62de; font-style: normal; }
+@keyframes piBub { from { opacity: 0; margin-top: 10px; } }
+@keyframes piFloat { 50% { transform: translateY(-5px); } }
+
+/* bảng hành động */
+.pi-panel { position: absolute; left: 50%; top: 38%; z-index: 6; width: min(360px, calc(100% - 28px)); max-height: calc(100% - 140px); overflow: auto; padding: 18px; border-radius: 26px;
+  background: #fff; box-shadow: 0 8px 0 rgba(58,47,107,.15), 0 24px 60px rgba(58,47,107,.25); transform: translate(-50%, -46%) scale(.95); opacity: 0; pointer-events: none; transition: .2s ease; }
+.pi-panel.open { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+.pi-x2 { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f2eeff; color: var(--ink); font-size: 15px; cursor: pointer; }
+.pi-ph { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding-right: 30px; }
+.pi-ph > span { width: 54px; height: 54px; flex: none; border-radius: 18px; display: grid; place-items: center; font-size: 30px; background: linear-gradient(135deg, #fff1c4, #ffd6e6); }
+.pi-ph small { font: 800 11.5px/1 "Nunito", sans-serif; color: #8a83ad; }
+.pi-ph h3 { margin: 4px 0 0; font: 800 22px/1.1 "Baloo 2", sans-serif; color: var(--ink); }
+.pi-panel .go { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 8px; padding: 13px 16px; border-radius: 16px; border: 0;
+  background: linear-gradient(180deg, #ff9fc0, #ff6b9a); color: #fff; font: 800 15px/1.2 "Nunito", sans-serif; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #d94a7c; }
+.pi-panel .go i { font-style: normal; font-size: 22px; }
+.pi-panel .go:active { transform: translateY(3px); box-shadow: 0 1px 0 #d94a7c; }
+.pi-panel .go:focus-visible { outline: 3px solid #8d62de; outline-offset: 2px; }
+.pi-panel .go.cfs { display: block; background: #fffaf0; color: var(--ink); box-shadow: 0 3px 0 #f0e2c0; border: 2px solid #f6e7c4; }
+.pi-panel .go.cfs b { color: #e8628c; font-size: 13px; } .pi-panel .go.cfs span { display: block; margin-top: 3px; font: 700 13px/1.4 "Nunito", sans-serif; color: #4e4580; }
+.pi-row { display: flex; gap: 8px; } .pi-row .go { justify-content: center; }
+.pi-panel .go.alt { background: #8d62de; box-shadow: 0 4px 0 #6a44b8; }
+.pi-say { margin: 0 0 4px; padding: 12px 14px; border-radius: 16px; background: #eef6ff; font: 700 14px/1.5 "Nunito", sans-serif; }
+.pi-empty { text-align: center; color: #8a83ad; font-weight: 700; }
+.pi-gift { text-align: center; }
+.pi-gift-ic { font-size: 64px; animation: piFloat 1.2s ease infinite; }
+.pi-gift h3 { margin: 4px 0; font: 800 24px/1.1 "Baloo 2", sans-serif; }
+.pi-gift p { margin: 0 0 12px; font: 700 14px/1.4 "Nunito", sans-serif; color: #6b6399; }
+.pi-gift-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; font: 800 20px "Nunito", sans-serif; }
+.pi-gift-row span { padding: 8px 16px; border-radius: 16px; background: #fff7d6; }
+.pi-panel .go.big { justify-content: center; font-size: 17px; padding: 14px; }
+
+/* thông báo */
+.pi-toasts { position: absolute; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 64px); z-index: 8; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; width: max-content; max-width: calc(100% - 28px); }
+.pi-toast { padding: 9px 16px; border-radius: 999px; background: #fff; color: var(--ink); font: 700 14px/1.3 "Nunito", sans-serif; box-shadow: 0 4px 0 rgba(58,47,107,.15); animation: piBub .25s ease; transition: .4s; text-align: center; }
+.pi-toast.good { background: #e3fff0; } .pi-toast.big { background: linear-gradient(90deg, #fff1a8, #ffd6e6); font-size: 15px; }
+.pi-toast.out { opacity: 0; transform: translateY(-8px); }
+
+/* chuyển cảnh, đang tải */
+.pi-fade { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0%, #ffd6e6 50%, #c9b8ff 100%); transition: opacity .5s; }
+.pi-fade.on { opacity: 1; pointer-events: auto; }
+.pi-loading { position: absolute; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 12px; background: linear-gradient(180deg, #a6dcff, #ffe3f0); transition: opacity .6s; }
+.pi-loading.done { opacity: 0; pointer-events: none; }
+.pi-loading i { font-size: 64px; font-style: normal; animation: piFloat 1s ease infinite; }
+.pi-loading b { font: 800 20px "Baloo 2", sans-serif; color: var(--ink); }
+.pi-loading span { width: 180px; height: 12px; border-radius: 9px; background: #fff; overflow: hidden; }
+.pi-loading s { display: block; width: 40%; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffd166, #ff8fb8); animation: piLoad 1.1s ease-in-out infinite; }
+.pi-loading button { padding: 10px 20px; border-radius: 999px; border: 0; background: var(--pk); color: #fff; font: 800 14px "Nunito", sans-serif; cursor: pointer; }
+@keyframes piLoad { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+/* nút vào lại đảo */
+.pi-back { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 8990; display: none; padding: 12px 18px; border-radius: 999px; border: 3px solid #fff;
+  background: linear-gradient(180deg, #ff9fc0, #ff6b9a); color: #fff; font: 800 15px/1 "Baloo 2", "Nunito", sans-serif; cursor: pointer; box-shadow: 0 5px 0 #d94a7c, 0 10px 24px rgba(217,74,124,.3); }
+.pi-back.on { display: block; }
+
+/* bản nhẹ */
+.pi-lite { max-width: 1100px; margin: 16px auto; padding: 22px; border-radius: 28px; background: linear-gradient(180deg, #a6dcff, #e8f7ff); color: #3a2f6b; }
+.pi-lite-head small { font: 800 12px "Nunito", sans-serif; letter-spacing: .1em; } .pi-lite-head h2 { margin: 4px 0; font: 800 28px "Baloo 2", sans-serif; } .pi-lite-head p { margin: 0 0 14px; }
+.pi-lite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.pi-lite-card { padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 rgba(58,47,107,.12); }
+.pi-lite-card b { display: block; margin-bottom: 6px; font: 800 16px "Baloo 2", sans-serif; }
+.pi-lite-card a { display: block; padding: 3px 0; color: #8d62de; font-weight: 700; }
+.pi-lite-3d { margin-top: 14px; padding: 10px 18px; border-radius: 999px; border: 0; background: #ff6b9a; color: #fff; font: 800 14px "Nunito", sans-serif; cursor: pointer; }
+
+/* điện thoại */
+@media (max-width: 640px) {
+  .pi-me { padding-right: 10px; gap: 7px; } .pi-ava { width: 38px; height: 38px; font-size: 22px; }
+  .pi-me b { max-width: 96px; font-size: 13.5px; } .pi-xp { width: 46px; }
+  .pi-pill { padding: 5px 9px; font-size: 13px; } .pi-pill.gem { display: none; }
+  .pi-ibtn { width: 38px; height: 38px; border-radius: 12px; font-size: 17px; }
+  .pi-quests { width: 210px; top: calc(max(12px, env(safe-area-inset-top)) + 58px); }
+  .pi-right { transform: scale(.9); transform-origin: bottom right; }
+  .pi-emotes { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 180px); }
+}
+@media (prefers-reduced-motion: reduce) { .pi *, .pi-back { animation: none !important; } }
+.pi i.pi-c, .pi-c { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -0.15em; font-style: normal;
+  background: radial-gradient(circle at 35% 30%, #fff6b8 0 18%, #ffd34d 20% 58%, #e8a200 62%); box-shadow: inset 0 0 0 1.5px #d18f00; }
+
+/* điện thoại xoay ngang: màn thấp, rộng → thu gọn HUD, dạt hai mép như game */
+@media (orientation: landscape) and (max-height: 540px) {
+  .pi-top { padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .pi-me { padding: 4px 12px 4px 4px; gap: 7px; } .pi-ava { width: 34px; height: 34px; font-size: 19px; border-width: 2px; }
+  .pi-me b { font-size: 13px; line-height: 15px; max-width: 130px; } .pi-xp { width: 52px; height: 6px; }
+  .pi-pill { padding: 4px 10px; font-size: 13px; } .pi-pill.gem { display: inline-flex; }
+  .pi-ibtn { width: 36px; height: 36px; border-radius: 12px; font-size: 16px; }
+  .pi-quests { top: calc(max(8px, env(safe-area-inset-top)) + 48px); left: max(12px, env(safe-area-inset-left)); width: 210px; }
+  .pi-qh { padding: 6px 11px; font-size: 12px; } .pi-quests li { font-size: 11.5px; padding: 2px; }
+  .pi-joy { width: 104px; height: 104px; left: max(22px, calc(env(safe-area-inset-left) + 10px)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .pi-joy i { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .pi-right { right: max(14px, calc(env(safe-area-inset-right) + 6px)); bottom: max(10px, env(safe-area-inset-bottom)); transform: scale(.78); transform-origin: bottom right; }
+  .pi-emotes { right: max(14px, env(safe-area-inset-right)); bottom: 158px; padding: 8px; gap: 6px; }
+  .pi-emotes button { width: 54px; font-size: 22px; }
+  .pi-menu { top: calc(max(8px, env(safe-area-inset-top)) + 46px); max-height: calc(100% - 64px); overflow: auto; }
+  .pi-panel { top: 50%; width: min(440px, calc(100% - 300px)); min-width: 300px; max-height: calc(100% - 24px); padding: 14px 16px; }
+  .pi-ph { margin-bottom: 6px; } .pi-ph > span { width: 44px; height: 44px; font-size: 24px; } .pi-ph h3 { font-size: 19px; }
+  .pi-panel .go { padding: 10px 14px; margin-top: 6px; font-size: 14px; }
+  .pi-gift-ic { font-size: 44px; } .pi-gift h3 { font-size: 20px; } .pi-gift p { margin-bottom: 8px; }
+  .pi-mapcard { width: min(560px, calc(100% - 40px)); max-height: calc(100% - 24px); overflow: auto; padding: 14px; }
+  .pi-mapcard h3 { font-size: 18px; margin-bottom: 8px; }
+  .pi-places { grid-template-columns: repeat(3, 1fr); gap: 6px; } .pi-places button { padding: 7px 8px; font-size: 12px; } .pi-places button span { font-size: 18px; }
+  .pi-toasts { top: calc(max(8px, env(safe-area-inset-top)) + 48px); }
+  .pi-chat { bottom: max(10px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 340px)); min-width: 260px; }
+  .pi-bub { max-width: 200px; font-size: 12px; }
+  .pi-back { bottom: max(12px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); }
+}
+
+/* ===== Đảo Chùa ===== */
+.pi-pill.merit { display: none; background: #fff4e0; }
+.pi.has-merit .pi-pill.merit, .pi.at-temple .pi-pill.merit { display: inline-flex; }
+.pi.at-temple .pi-pill.gem { display: none; }
+.pi-places button.wide { grid-column: 1 / -1; background: linear-gradient(90deg, #fff1dc, #ffe1e1); border-color: #f4c9a8; }
+.pi-bub .mer { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #fff4e0; color: #b8650a; font: 800 14px/1.3 "Nunito", sans-serif; box-shadow: 0 2px 0 rgba(184,101,10,.25); animation: piFloat 1s ease infinite; }
+.pi-zen { position: absolute; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 62px); z-index: 4; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 20px; border-radius: 20px; background: rgba(255,250,240,.92); box-shadow: 0 4px 0 rgba(184,101,10,.18); color: #7a4a14; pointer-events: none; }
+.pi-zen.on { display: flex; animation: piPop .25s ease; }
+.pi-zen b { font: 800 20px/1.1 "Baloo 2", sans-serif; } .pi-zen span { font: 800 14px "Nunito", sans-serif; } .pi-zen small { font: 700 11px "Nunito", sans-serif; color: #a07a4a; }
+.pi-wish { display: block; width: 100%; box-sizing: border-box; margin: 10px 0 2px; padding: 11px 14px; border-radius: 14px; border: 2px solid #ffd6a8; font: 700 15px "Nunito", sans-serif; color: var(--ink); outline: none; user-select: text; }
+.pi-wish:focus { border-color: #ff9f4a; }
+.pi-xam { text-align: center; }
+.pi-xam-tube { font-size: 54px; display: inline-block; animation: piShake .12s linear infinite; }
+@keyframes piShake { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.pi-xam-card { margin-top: 4px; padding: 16px; border-radius: 18px; background: linear-gradient(180deg, #fff7e0, #ffe9c4); border: 2px solid #f1c97a; text-align: left; animation: piPop .3s ease; }
+.pi-xam-card small { font: 800 12px "Nunito", sans-serif; color: #b8650a; letter-spacing: .04em; } .pi-xam-card p { margin: 6px 0 0; font: 800 16px/1.45 "Baloo 2", "Nunito", sans-serif; color: #5a3a14; }
+.pi-note { margin: 10px 0 0; font: 700 12px/1.45 "Nunito", sans-serif; color: #8a83ad; }
+.pi-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pi-list li { padding: 8px 12px; border-radius: 12px; background: #faf6ff; font: 700 13.5px/1.4 "Nunito", sans-serif; }
+@media (orientation: landscape) and (max-height: 540px) { .pi-zen { top: calc(max(8px, env(safe-area-inset-top)) + 46px); padding: 6px 16px; } .pi-zen b { font-size: 17px; } }
+
+/* ===== Đảo Chùa: bảng chức năng (temple.js) ===== */
+.pt-btn { position: relative; }
+.pt-btn.dot::after, .pt-grid .dot { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #ff4a6a; box-shadow: 0 0 0 2px #fff; }
+.pt-back { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 0; background: #f2eeff; color: var(--ink); font: 800 20px/1 "Nunito", sans-serif; cursor: pointer; }
+.pt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pt-grid button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px 10px; border-radius: 16px; border: 2px solid #f1e6d4; background: #fffaf2; color: var(--ink); font: 800 12.5px/1.2 "Nunito", sans-serif; cursor: pointer; }
+.pt-grid button span { font-size: 26px; line-height: 1; }
+.pt-grid button:hover { border-color: #f4b97a; background: #fff1de; }
+.pt-tabs { display: flex; gap: 6px; margin: 2px 0 10px; overflow-x: auto; scrollbar-width: none; }
+.pt-tabs button { flex: none; padding: 7px 12px; border-radius: 999px; border: 0; background: #f4f1ff; color: var(--ink); font: 800 12.5px "Nunito", sans-serif; cursor: pointer; }
+.pt-tabs button.on { background: #8d62de; color: #fff; }
+.pt-h { margin: 12px 0 6px; font: 800 14px "Baloo 2", sans-serif; color: var(--ink); }
+.pt-q, .pt-it { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 7px; border-radius: 16px; background: #faf7ff; border: 2px solid #efeaff; }
+.pt-q.done { opacity: .6; }
+.pt-q .ic, .pt-it .ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #fff; font-size: 22px; }
+.pt-q .tx, .pt-it .tx { flex: 1; min-width: 0; }
+.pt-q b, .pt-it b { display: block; font: 800 13.5px/1.3 "Nunito", sans-serif; }
+.pt-q small, .pt-it small { display: block; font: 600 11.5px/1.35 "Nunito", sans-serif; color: #7a7399; }
+.pt-q em, .pt-it em { display: block; margin-top: 3px; font: 800 11px "Nunito", sans-serif; color: #b8650a; font-style: normal; }
+.pt-q button, .pt-it button, .pt-pet button { flex: none; padding: 7px 12px; border-radius: 999px; border: 0; background: #ff6b9a; color: #fff; font: 800 12.5px "Nunito", sans-serif; cursor: pointer; box-shadow: 0 3px 0 #d94a7c; white-space: nowrap; }
+.pt-q button.go2 { background: #8d62de; box-shadow: 0 3px 0 #6a44b8; }
+.pt-q button.ok { background: #3fb48a; box-shadow: 0 3px 0 #2a8a66; animation: piAct .6s ease infinite; }
+.pt-q button:disabled, .pt-it button:disabled { background: #d9d4ea; box-shadow: none; color: #7a7399; cursor: default; animation: none; }
+.pt-it .buy { display: flex; flex-direction: column; gap: 4px; } .pt-it .buy .x5 { background: #8d62de; box-shadow: 0 3px 0 #6a44b8; }
+.bar { height: 7px; margin-top: 5px; border-radius: 9px; background: #ebe6fb; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffd166, #ff8fb8); }
+.bar.big { height: 14px; }
+.pt-lv p { margin: 6px 0 0; font: 800 13px "Nunito", sans-serif; text-align: center; }
+.pt-bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 10px 0; }
+.pt-bands span { padding: 6px 2px; border-radius: 10px; background: #f4f1ff; font: 700 10px/1.2 "Nunito", sans-serif; text-align: center; color: #7a7399; }
+.pt-bands span b { display: block; font-size: 11.5px; color: var(--ink); } .pt-bands span.on { background: #fff1c4; }
+.pt-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.pt-list li { padding: 8px 11px; border-radius: 12px; background: #faf7ff; font: 700 12.5px/1.4 "Nunito", sans-serif; }
+.pt-list li small { display: block; color: #8a83ad; font-size: 11px; }
+.pt-wear { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-wear button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 14px; border: 2px solid #eee9ff; background: #faf8ff; color: var(--ink); font: 800 12.5px "Nunito", sans-serif; cursor: pointer; }
+.pt-wear button.on { border-color: #8d62de; background: #efe8ff; } .pt-wear button.lock { opacity: .55; }
+.pt-lab { display: block; font: 800 12px "Nunito", sans-serif; color: #8a83ad; }
+.pt-lab input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border-radius: 12px; border: 2px solid #e6e0ff; font: 700 15px "Nunito", sans-serif; color: var(--ink); user-select: text; }
+.pt-pets { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.pt-pet { padding: 10px; border-radius: 14px; background: #f4f1ff; border: 2px dashed #d9d0ff; display: flex; flex-direction: column; gap: 3px; }
+.pt-pet b { font: 800 13.5px "Baloo 2", sans-serif; } .pt-pet small { font: 600 10.5px/1.35 "Nunito", sans-serif; color: #7a7399; }
+.pt-pet.have { background: #eafff3; border: 2px solid #9fe2bf; } .pt-pet.god { background: linear-gradient(135deg, #fff7d6, #ffe2ef); }
+.pt-pet button { margin-top: 4px; align-self: flex-start; }
+.pt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.pt-stats div { padding: 10px 6px; border-radius: 14px; background: #fff7e6; text-align: center; font: 700 11.5px "Nunito", sans-serif; color: #8a6a3a; }
+.pt-stats b { display: block; font: 800 18px "Baloo 2", sans-serif; color: #5a3a14; }
+.pt-kinh { max-height: 46vh; overflow: auto; padding: 12px 14px; border-radius: 16px; background: #fff8ec; border: 2px solid #f6e4c2; scroll-behavior: smooth; }
+.pt-kinh p { margin: 0 0 8px; font: 700 15px/1.7 "Nunito", sans-serif; color: #b9a98e; }
+.pt-kinh span.done { color: #5a3a14; } .pt-kinh span.cur { color: #fff; background: #e8628c; border-radius: 6px; padding: 1px 5px; }
+.pt-mo.hit, .pt-pull.hit { animation: piAct .2s ease; }
+.pt-tug .rope { position: relative; height: 16px; margin: 18px 6px 8px; border-radius: 9px; background: repeating-linear-gradient(90deg, #d9b86a 0 10px, #c49a4a 10px 20px); }
+.pt-tug .rope::before { content: ""; position: absolute; left: 50%; top: -8px; bottom: -8px; width: 3px; background: #8d62de; }
+.pt-tug .rope i { position: absolute; top: -7px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #ff6b9a; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.15); transition: left .08s linear; }
+.pt-tug .lbl { display: flex; justify-content: space-between; align-items: center; font: 800 13px "Nunito", sans-serif; }
+.pt-tug .lbl b { font: 800 26px "Baloo 2", sans-serif; }
+.pt-tbar { height: 8px; border-radius: 9px; background: #ebe6fb; overflow: hidden; } .pt-tbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffd166, #ff6b9a); }
+.pt-qq { margin: 12px 0 6px; font: 800 16px/1.4 "Baloo 2", "Nunito", sans-serif; text-align: center; }
+.pi-panel .go.pt-ans.right { background: #3fb48a; box-shadow: 0 4px 0 #2a8a66; } .pi-panel .go.pt-ans.wrong { background: #e0474c; box-shadow: 0 4px 0 #a83236; } .pi-panel .go.pt-ans.dim { opacity: .5; }
+.pt-buff { position: absolute; right: max(14px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 52px); z-index: 4; display: none; padding: 5px 12px; border-radius: 999px; background: #fff4e0; color: #8a4a0a; font: 800 12px "Nunito", sans-serif; box-shadow: 0 3px 0 rgba(184,101,10,.2); }
+.pt-buff.on { display: block; }
+@media (max-width: 640px) { .pt-grid { grid-template-columns: repeat(3, 1fr); } .pt-pets { grid-template-columns: 1fr; } }
