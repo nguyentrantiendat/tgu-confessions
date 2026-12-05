@@ -1,0 +1,24 @@
+name = "tgu-confessions"
+pages_build_output_dir = "cloudflare-site"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tgu-chat"
+database_id = "f27c366c-5784-42c5-81c9-29fee6f9d5df"
+
+# TGU Library — ảnh sinh viên đăng (CSDL riêng để không chiếm chỗ của TGU Chat)
+[[d1_databases]]
+binding = "TV"
+database_name = "tgu-thuvien"
+database_id = "50845647-ed9b-4e4b-aa57-fd1cd829d9d4"
+
+# Ảnh đính kèm confession (thay cho Google Drive đã đầy)
+[[d1_databases]]
+binding = "ANH"
+database_name = "tgu-anh-cfs"
+database_id = "43c948d9-467b-4d6e-a122-fe5902bb73df"
+
+# Cloudflare Workers AI (tạo ảnh)
+[ai]
+binding = "AI"

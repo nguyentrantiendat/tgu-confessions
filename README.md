@@ -1,282 +1,69 @@
 # TGU Confessions
 
-Trang confession ẩn danh của sinh viên **Đại học Tiền Giang** — file tĩnh chạy miễn phí trên
-GitHub Pages, dữ liệu nằm trong **Google Drive của bạn**. Không server, không thẻ tín dụng,
-không đăng nhập với người gửi.
+An open-source community platform for students of Tien Giang University (TGU), Vietnam: an anonymous confession board, a moderation dashboard for volunteer admins, and a free toolbox of Vietnamese-language web tools that replace expensive paid software.
 
-```
-confession/
-├─ index.html                 # trang confession (công khai)
-├─ admin.html                 # trang quản trị (đăng nhập mới vào được)
-├─ 404.html
-├─ .nojekyll
-├─ apps-script/
-│  └─ Code.gs                 # ⭐ backend: dán vào Apps Script trong Drive của bạn
-├─ assets/
-│  ├─ css/style.css           # design system + dark/light + animation
-│  ├─ css/admin.css           # giao diện trang quản trị
-│  └─ js/
-│     ├─ config.js            # chỉ cần điền 1 dòng webAppUrl
-│     ├─ backend.js           # gửi/đọc cfs + upload ảnh + đếm thống kê
-│     ├─ imagekit.js          # xoá EXIF + trình che mặt
-│     ├─ app.js               # tương tác trang công khai
-│     └─ admin.js             # tương tác trang quản trị
-└─ .github/workflows/deploy.yml
-```
+> 🇻🇳 Nền tảng cộng đồng mã nguồn mở cho sinh viên TGU: gửi confession ẩn danh, trang quản trị cho đội admin tình nguyện, và bộ công cụ web tiếng Việt miễn phí thay cho các phần mềm tính phí cao.
 
-Cách hoạt động:
+## Why
 
-```
-Người gửi (không đăng nhập)          Admin (đăng nhập)
-      │                                    │
-      │  cfs + ảnh (đã xoá EXIF)           │  duyệt / sửa / xoá / đổi cài đặt
-      ▼                                    ▼
-┌──────────────────────────────────────────────────┐
-│  Apps Script  —  chạy trong Drive của admin      │
-│  • ảnh  → thư mục Drive (quyền: ai có link xem)  │
-│  • cfs  → Google Sheet (mặc định: chờ duyệt)     │
-│  • đếm  → Sheet Stats (chỉ những ô số cộng dồn)  │
-└──────────────────────────────────────────────────┘
-      │  chỉ cfs ĐÃ DUYỆT
-      ▼
-  index.html trên GitHub Pages
-```
+Design and engineering students are expected to use Adobe Creative Cloud, AutoCAD, Substance, Canva Pro, CapCut Pro, AI voice/image tools and more. Together that costs far more than most Vietnamese students can afford. This project builds affordable, Vietnamese-language alternatives that run in the browser. The core stays free; a very low-cost tier may later cover server and AI costs.
 
----
+## Features
 
-## 1. Chạy thử trên máy
+### Confessions
+- Anonymous submission with image attachments
+- Review workflow (pending, approved, rejected, edited), comments and feedback
+- One-click "Copy" in the exact Fanpage format: `#number` / content / `#Category #TGUCFS`
 
-```bash
-python -m http.server 5173      # hoặc: npx serve .
-```
+### Admin dashboard (`admin.html`)
+- Roles: Owner, deputy, moderator, with per-tab permissions checked on the server
+- **Fanpage audit**: scans the Facebook Page through the Graph API, matches posts to confession numbers, shows what is live, and records which Page admin posted it (one-click marking, admin-name picker)
+- **Points and leaderboards** for volunteer moderators (approving, image editing, Page posting)
+- Audit log of every admin action
 
-Vào `http://localhost:5173`. Chưa dán link Apps Script thì trang tự chạy **chế độ DEMO**:
-cfs chỉ lưu trong `localStorage` của máy bạn, dùng để xem giao diện.
+### Student toolbox (`/congcu/`)
+20 live tools, free during the beta: AI video, AI image, AI copywriting, AI voice, summarize and translate, prompt library, video downloader, photo editor, graphic design, audio, 2D animation, motion effects, UI/UX design, vector drawing, Craft Anything, 2D CAD, PBR materials, 3D texture painting, Word-style editor, PDF tools. The tool list is data-driven (`cloudflare-site/congcu/danh-sach.json`) and managed from a tools admin page.
 
----
+### Community
+Anonymous end-to-end-encrypted chat, a photo library, a marketplace, job board, chess and Chinese chess, a PWA app shell and themes.
 
-## 2. Dựng backend trong Google Drive (5 phút)
+## Stack
 
-> Dùng một **account Google cá nhân**. Account trường (`@student…`, `@edu…`) thường bị
-> chặn chia sẻ file ra ngoài, ảnh sẽ không hiện được.
-
-1. Tạo **Google Sheet mới** trong Drive của bạn (đặt tên gì cũng được).
-2. **Extensions → Apps Script**. Xoá code mẫu, dán toàn bộ `apps-script/Code.gs` vào.
-3. Chọn hàm `setup` trên thanh công cụ → **Run**. Lần đầu Google hỏi quyền → **Review
-   permissions → Allow** (bạn đang cấp quyền cho script của chính bạn).
-   `setup` sẽ tạo:
-   - sheet `Inbox` (chứa cfs) và `Stats` (chứa bộ đếm)
-   - thư mục Drive `TGU Confessions - anh` (chứa ảnh)
-   - tài khoản quản trị mặc định
-4. **Deploy → New deployment → chọn type “Web app”**:
-
-   | Thiết lập | Chọn |
-   |---|---|
-   | Execute as | **Me** |
-   | Who has access | **Anyone** |
-
-   → **Deploy** → copy **Web app URL** (dạng `https://script.google.com/macros/s/…/exec`).
-
-   *“Anyone” nghĩa là ai cũng gửi được cfs mà không phải đăng nhập — đúng như mong muốn.
-   Nó KHÔNG cho ai xem cfs chưa duyệt hay sửa gì: mọi thao tác quản trị đều phải qua mật khẩu.*
-
-5. Mở `assets/js/config.js`, dán URL vào đúng một chỗ:
-
-   ```js
-   backend: {
-     provider: "appsscript",
-     appsScript: { webAppUrl: "https://script.google.com/macros/s/AKfycb..../exec" }
-   }
-   ```
-
-   Xong. Không cần sửa gì khác trong file này nữa.
-
-> **Mỗi lần sửa `Code.gs`** phải: Deploy → Manage deployments → ✏️ Edit →
-> Version: **New version** → Deploy. Không làm bước này thì bản cũ vẫn đang chạy.
-
----
-
-## 3. Trang quản trị `admin.html`
-
-Mở `https://<user>.github.io/<repo>/admin.html` (có link “Quản trị” ở cuối trang chủ).
-
-Đăng nhập bằng:
-
-| | |
+| Layer | Tech |
 |---|---|
-| Link Apps Script | URL ở bước 2.4 (được ghi nhớ trên máy bạn) |
-| Tên đăng nhập | `admin@datnguyen` |
-| Mật khẩu | mật khẩu mặc định trong `apps-script/Code.gs` |
+| Hosting and frontend | Cloudflare Pages (static HTML/CSS/JS, no build step) |
+| API | Cloudflare Pages Functions: `functions/api/[[path]].js` |
+| Database | Cloudflare D1 (SQLite): `tgu-chat`, `tgu-thuvien`, `tgu-anh-cfs` |
+| AI | Cloudflare Workers AI plus external providers (keys stored as secrets) |
+| Confession store and admin auth | Google Apps Script plus Google Sheets (`apps-script/`) |
+| Video downloader | Python (FastAPI and yt-dlp) on Render: [tgu-video-downloader](https://github.com/nguyentrantiendat/tgu-video-downloader) |
 
-### ⚠ Đổi mật khẩu ngay lần đầu
+## Project layout
 
-`Code.gs` nằm trong repo **public** (GitHub Pages cần vậy), nên **mật khẩu mặc định là công khai**.
-Trang quản trị sẽ hiện băng đỏ cho tới khi bạn đổi. Hai cách:
+```
+cloudflare-site/      Static site (pages, admin, tools in /congcu, themes, PWA)
+functions/api/        Pages Functions API (chat, tools, admin, Fanpage audit, points)
+apps-script/          Google Apps Script backends (staff permissions, marketplace)
+schema.sql            D1 base schema (other tables are created on demand by the API)
+wrangler.toml         Cloudflare Pages + D1 bindings
+```
 
-- Tab **Cài đặt → Tài khoản quản trị** → nhập mật khẩu hiện tại + mật khẩu mới, hoặc
-- Trong Apps Script, chạy `setAdminPassword("mật khẩu mới của bạn")`
+## Run it yourself
 
-Đổi tên đăng nhập luôn: `setAdminAccount("tên mới", "mật khẩu mới")`.
+1. Install Node.js, then log in: `npx wrangler login`
+2. Create D1 databases and put their IDs in `wrangler.toml`:
+   `npx wrangler d1 create tgu-chat` (and the same for `tgu-thuvien`, `tgu-anh-cfs`)
+3. Apply the schema: `npx wrangler d1 execute tgu-chat --remote --file schema.sql`
+4. Local dev: `npx wrangler pages dev cloudflare-site`
+5. Deploy: `npx wrangler pages deploy cloudflare-site --project-name <your-project>`
+6. Deploy the Apps Script files and replace the Apps Script URLs in the HTML with your own.
 
-Mật khẩu **không được lưu dạng chữ ở bất cứ đâu** — chỉ lưu `SHA-256(salt|mật khẩu)` trong
-Script Properties của Apps Script. Trình duyệt chỉ giữ *session token* trong `sessionStorage`,
-mất khi đóng tab, và tự hết hạn sau 8 giờ. Đổi mật khẩu sẽ thu hồi mọi phiên đang mở.
+Secrets (Facebook Page token, AI provider keys) are never committed. They are entered in the admin dashboard or set as Cloudflare secrets.
 
-### Ba tab làm việc
+## Built with Claude
 
-**Chờ duyệt** — mỗi cfs là một thẻ: xem nội dung, xem ảnh (bấm để phóng to), **bỏ từng ảnh**
-nếu ảnh lộ mặt, sửa nội dung để cắt thông tin nhận dạng, đổi chủ đề, đặt số thứ tự
-(đã gợi ý số tiếp theo) rồi **Duyệt & đăng**. Hoặc **Từ chối** (giữ lại trong Sheet để đối chiếu),
-hoặc **Xoá hẳn** (xoá dòng + đưa ảnh vào thùng rác Drive).
+Most of this codebase is developed and maintained by a single student developer working with [Claude Code](https://claude.com/claude-code): features, debugging production issues, database migrations and deployments.
 
-**Đã đăng** — tìm theo nội dung hoặc `#số`, sửa lại, hạ xuống chờ duyệt, hoặc xoá hẳn.
+## License
 
-**Cài đặt** — sửa xong là trang công khai đổi theo ngay, **không cần mở code**:
-tên trang, tên trường, câu giới thiệu, link fanpage, giới hạn ký tự, số cfs mỗi người
-mỗi khoảng thời gian, số ảnh tối đa, số cfs mỗi trang, bật/tắt tính năng ảnh,
-bật/tắt lời khuyên che mặt, bật/tắt bộ đếm thống kê, và **tạm nghỉ nhận cfs** kèm lời nhắn.
-Cuối tab có link trực tiếp tới Sheet và thư mục ảnh trong Drive.
-
-Trang tự đăng xuất sau 30 phút không hoạt động (`admin.idleLogoutMinutes` trong `config.js`).
-
----
-
-## 4. Thống kê người ghé trang
-
-Tab **Thống kê** cho biết:
-
-- **Lượt ghé theo ngày** — cột theo từng ngày, chọn khoảng 7/14/30/90 ngày
-- **Chủ đề người xem quan tâm** — đếm số lần bấm lọc từng chủ đề trên bảng tin
-  → trả lời trực tiếp câu “mọi người thường chọn danh mục nào”
-- **Chủ đề được gửi nhiều nhất** — theo số cfs gửi lên, kể cả chưa duyệt
-- **Đã đăng theo chủ đề** — số cfs thực tế đang hiển thị
-- Thẻ tổng: lượt ghé, đã đăng, chờ duyệt, từ chối
-
-### Nó ẩn danh tới mức nào
-
-Trang gửi lên **đúng hai thứ**: loại sự kiện (`visit` / `catview`) và id chủ đề.
-Không IP, không cookie, không id thiết bị, không đường dẫn, không referrer, không user-agent.
-Apps Script **không cấp IP người gửi cho script**, nên kể cả muốn cũng không có để lưu.
-
-Bên Sheet, mỗi chỉ số là **một ô số cộng dồn** (`visit:2026-09-29 = 68`), không phải một
-dòng cho mỗi người. Vì vậy không có cách nào tách ra ai đã ghé trang.
-Lượt ghé đếm **một lần mỗi phiên tab** bằng `sessionStorage` — thứ mất khi đóng tab và
-không dùng để nhận dạng được ai.
-
-Muốn tắt hẳn: tab Cài đặt → tắt *“Đếm lượt ghé & chủ đề được xem”*, hoặc
-`analytics.enabled = false` trong `config.js`. Mục “Quyền riêng tư” trên trang công khai
-đã nói rõ chuyện này với người gửi.
-
----
-
-## 5. Hình ảnh
-
-Người gửi kèm tối đa 3 ảnh mỗi cfs (chọn file, kéo thả, hoặc Ctrl+V dán trực tiếp).
-
-### Ảnh được làm sạch trước khi rời khỏi máy người gửi
-
-Mọi ảnh đều bị **vẽ lại vào `<canvas>` rồi xuất ra JPEG mới** ngay trong trình duyệt
-(`assets/js/imagekit.js`). Hệ quả: toàn bộ **EXIF bị xoá** — toạ độ GPS nơi chụp, model điện
-thoại, số serial máy ảnh, giờ chụp, tên chủ máy. File gốc **không bao giờ** được gửi đi.
-Ảnh cũng được thu về cạnh dài tối đa 1600px cho nhẹ.
-
-### Trình che mặt — khuyến nghị, không bắt buộc
-
-Bấm **Che mặt** trên ảnh vừa chọn để mở trình sửa:
-
-- **Nhãn dán** — dán emoji lên vùng mặt (mặc định)
-- **Che đen** — khối đen bo góc
-- **Làm nhoè** — pixel hoá vùng được quét
-- **Tự tìm mặt** — chỉ hiện trên trình duyệt có `FaceDetector` (Chrome/Android)
-
-Quét ngón tay hoặc kéo chuột lên vùng mặt để dán, chạm vào nhãn đã dán để xoá.
-Nhãn được **nung thẳng vào pixel** của ảnh xuất ra — không phải lớp phủ CSS có thể bóc ra.
-
-Ảnh chưa che mang nhãn đỏ *“Nên che mặt”*, và người gửi được nhắc một lần khi bấm gửi,
-nhưng **vẫn gửi được** — quyết định cuối thuộc về người gửi. Chặn thật sự nằm ở bước duyệt:
-trong trang quản trị bạn bỏ được từng ảnh trước khi đăng.
-
-### Ảnh nằm ở đâu
-
-Trong thư mục `TGU Confessions - anh` của **Drive của bạn**, quyền *ai có link cũng xem*
-(bắt buộc, để `<img>` trên trang hiển thị được). Link nhúng dạng
-`https://lh3.googleusercontent.com/d/<id>=w1600`; nếu Google chặn dạng này, trang tự đổi sang
-`https://drive.google.com/thumbnail?id=<id>&sz=w1600`.
-
-Xoá hẳn một cfs trên trang quản trị thì ảnh của nó cũng vào **thùng rác Drive**.
-
-Free Drive có 15GB — ảnh 1600px nén khoảng 150–300KB, tức cỡ 50.000 ảnh.
-
-> Muốn dùng nơi khác thay Drive: `images.provider` còn nhận `"cloudinary"`, `"imgbb"`,
-> `"firebase"`, `"datauri"`. Xem phần cuối `assets/js/config.js`.
-
----
-
-## 6. Deploy lên GitHub Pages
-
-1. Tạo repo mới **public** (ví dụ `tgu-confessions`).
-2. Push toàn bộ thư mục này lên nhánh `main`:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "init TGU Confessions"
-   git branch -M main
-   git remote add origin https://github.com/<user>/<repo>.git
-   git push -u origin main
-   ```
-
-3. **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-4. Workflow `.github/workflows/deploy.yml` tự chạy. Sau ~1 phút site lên tại
-   `https://<user>.github.io/<repo>/`.
-
-Mọi đường dẫn đều **tương đối**, nên site chạy đúng cả khi nằm trong thư mục con.
-
-> Muốn ẩn danh cả người quản trị: tạo GitHub account mới bằng email dùng riêng
-> (ProtonMail/Tuta), đừng commit từ tài khoản có tên thật. Lịch sử commit là công khai
-> vĩnh viễn.
-
----
-
-## 7. Ẩn danh tới mức nào?
-
-**Trang không thu gì về người gửi:** không tài khoản, không email, không analytics của bên
-thứ ba, không pixel, không cookie, không font tải từ server ngoài (dùng font hệ thống).
-`localStorage` chỉ giữ 3 khoá vô hại: `cfs-theme`, `cfs-submit-log` (chống spam), `cfs-liked`.
-
-**Nhưng nói cho rõ:** GitHub và Google đều có log kỹ thuật riêng của họ. Chủ trang không xem
-được và cũng không xoá hộ được. Vì vậy bảo vệ thật sự đến từ **nội dung bạn viết**:
-
-- Đừng ghi tên thật, MSSV, số điện thoại, link Facebook, biệt danh chỉ mình bạn dùng.
-- Đừng kể chi tiết mà chỉ 1–2 người trong lớp biết.
-- Muốn kỹ hơn: dùng 4G thay Wi-Fi trường, hoặc trình duyệt Tor.
-
----
-
-## 8. Nội quy đã cài sẵn trong trang
-
-**Điều tiên quyết** (đặt trên cả 6 điều): không vi phạm quyền riêng tư của ai; ảnh có mặt
-người thì nên dán nhãn che mặt trước khi đăng.
-
-Sau đó là 6 điều: từ ngữ không thô tục · một cfs không gửi quá 3 lần · gửi qua link chứ
-đừng inbox page · **cẩn trọng ngôn từ khi nói về thầy cô** · không bôi xấu/tung tin thất
-thiệt · giữ gìn hình ảnh của trường.
-
-Nội dung nội quy là HTML thuần trong `index.html` (mục `#noi-quy`), sửa trực tiếp được.
-
----
-
-## 9. Tuỳ biến giao diện
-
-Đổi màu: sửa `--violet`, `--pink`, `--grad-accent`, `--grad-text` ở đầu `assets/css/style.css`.
-Hai theme nằm trong `[data-theme="dark"]` và `[data-theme="light"]`.
-Danh sách chủ đề nằm ở `categories` trong `config.js` — nếu thêm chủ đề mới, nhớ thêm `id`
-tương ứng vào `CFG.CATEGORIES` trong `apps-script/Code.gs`.
-
----
-
-## 10. Trách nhiệm
-
-Trang do sinh viên tự lập, **không thuộc sự quản lí của Trường Đại học Tiền Giang**.
-Người quản trị nên duyệt cfs theo đúng điều tiên quyết và 6 điều nội quy — đặc biệt là cẩn
-trọng ngôn từ khi nói về thầy cô, không để nội dung bôi nhọ hay ảnh lộ mặt người khác lên sóng.
+[MIT](LICENSE). Feel free to fork it and run it for your own school.
