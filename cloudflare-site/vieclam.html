@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Việc làm sinh viên TGU — Tuyển dụng part-time, thực tập</title>
+<meta name="description" content="Thông tin việc làm, part-time, thực tập dành cho sinh viên Đại học Tiền Giang. Nhà tuyển dụng đăng tin miễn phí, được kiểm duyệt.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#0f766e;--brand2:#14b8a6;--soft:#ecfdf5;--warn:#b45309;--bad:#dc2626;--r:16px}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+a{color:var(--brand)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#0f766e,#0d9488);color:#fff;box-shadow:0 4px 18px rgba(15,118,110,.25)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px;padding-top:env(safe-area-inset-top)}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;flex:1}
+.logo small{display:block;font-weight:600;font-size:11px;opacity:.8;letter-spacing:.06em}
+.tb{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.tb.solid{background:#fff;color:var(--brand);border-color:#fff}
+.back{color:#fff;opacity:.85;text-decoration:none;font-size:14px}
+@media(max-width:640px){.back,.hide-sm{display:none}.tb{padding:8px 11px;font-size:13px}.logo{font-size:15px;white-space:nowrap;min-width:0;overflow:hidden}.logo>span:last-child{overflow:hidden;text-overflow:ellipsis}.tb{flex:0 0 auto}.logo small{display:none}}
+.hero{background:linear-gradient(160deg,#0f766e 0,#115e59 60%,#134e4a);color:#fff;padding:26px 0 70px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px);line-height:1.2}
+.hero p{margin:0;opacity:.9;max-width:640px}
+.search{margin-top:-46px;background:var(--card);border-radius:var(--r);box-shadow:0 12px 30px -12px rgba(15,23,42,.25);padding:12px;display:grid;grid-template-columns:1fr 180px 180px;gap:8px}
+@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search .q{grid-column:1/-1}}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none}
+.in:focus{border-color:var(--brand2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.count{color:var(--muted);font-size:13.5px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;padding-bottom:110px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.job:hover{border-color:var(--brand2);box-shadow:0 8px 22px -14px rgba(15,118,110,.5)}
+.job h3{margin:0;font-size:16.5px;line-height:1.35}
+.co{color:var(--muted);font-weight:700;font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--brand)}
+.tag.sal{background:#fef3c7;color:var(--warn)}
+.meta{font-size:12.5px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;background:#fff;border-radius:var(--r);border:1px dashed var(--line)}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,#eef2f1 25%,#f7faf9 50%,#eef2f1 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;border:none;border-radius:999px;padding:14px 18px;font-weight:800;background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff;box-shadow:0 12px 28px -10px rgba(249,115,22,.8)}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}
+.dlg.open{display:flex}@media(min-width:700px){.dlg{align-items:center}}
+.box{background:#fff;width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));position:relative}
+@media(min-width:700px){.box{border-radius:22px}}
+.box h2{margin:0 0 4px;font-size:21px}.box .sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:#f1f5f9;font-size:16px}
+.f{margin-bottom:10px}.f label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}.f small{color:var(--muted);font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{border:none;border-radius:12px;padding:13px 16px;font-weight:800;background:var(--brand);color:#fff;width:100%}
+.btn.g{background:#f1f5f9;color:var(--ink)}.btn.w{background:linear-gradient(120deg,#f59e0b,#f97316)}
+.msg{font-size:13.5px;margin-top:8px;min-height:1em}.msg.err{color:var(--bad)}
+.seg{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:12px}.seg button{flex:1;border:none;background:none;border-radius:9px;padding:9px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sec{margin:12px 0}.sec h4{margin:0 0 4px;font-size:14px;color:var(--brand)}.sec p{margin:0;white-space:pre-wrap}
+.contact{background:var(--soft);border-radius:14px;padding:12px;margin-top:12px}
+.warn{background:#fff7ed;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.st.pending{background:#fef3c7;color:#92400e}.st.active{background:#dcfce7;color:#166534}.st.rejected,.st.removed{background:#fee2e2;color:#991b1b}.st.closed,.st.expired{background:#e2e8f0;color:#475569}
+.mine{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.pic{position:relative;aspect-ratio:1;border-radius:12px;background:#f1f5f9 center/cover no-repeat;border:1px solid var(--line)}
+.pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(15,23,42,.7);color:#fff;font-size:13px}
+.addpic{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.job .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:4px;background:#f1f5f9}
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center}.zoom.open{display:flex}.zoom img{max-width:96vw;max-height:92dvh;border-radius:8px}
+.tks{display:flex;flex-wrap:wrap;gap:6px}.tks label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;cursor:pointer;margin:0}.tks label:has(input:checked){background:var(--soft);border-color:var(--brand2);color:var(--brand)}.tks input{width:16px;height:16px;accent-color:var(--brand)}
+.sync{margin-top:10px!important;font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;display:inline-block}.sync a{color:#fff;font-weight:700;text-decoration:underline}
+.job .thumb.logo{object-fit:contain;background:#fff;padding:14px;border:1px solid var(--line);aspect-ratio:3/1}
+.tag.tgu{background:#dbeafe;color:#1e40af}
+.apply{display:block;text-align:center;text-decoration:none;margin-top:10px;background:#1e40af}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast.show{opacity:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;display:flex;gap:10px;margin-bottom:10px}
+.steps li:before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+/* ===== Chế độ TỐI ===== */
+html[data-kvmode=dark]{--bg:#0b1513;--card:#13201d;--ink:#e3f2ee;--muted:#93aba5;--line:rgba(255,255,255,.1);--brand:#14b8a6;--brand2:#2dd4bf;--soft:rgba(20,184,166,.14);--warn:#fbbf24;--bad:#f87171;color-scheme:dark}
+html[data-kvmode=dark] .in,html[data-kvmode=dark] .chip,html[data-kvmode=dark] .empty,html[data-kvmode=dark] .box,html[data-kvmode=dark] .seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+html[data-kvmode=dark] .in{background:#0f1a18;border-color:var(--line)}
+html[data-kvmode=dark] .chip{color:var(--muted)} html[data-kvmode=dark] .chip[aria-pressed=true]{background:#0f766e;color:#fff}
+html[data-kvmode=dark] .tb.solid{background:#e3f2ee;color:#0f766e}
+html[data-kvmode=dark] .skel{background:linear-gradient(90deg,#13201d 25%,#1b2c28 50%,#13201d 75%);background-size:200% 100%}
+html[data-kvmode=dark] .x,html[data-kvmode=dark] .btn.g,html[data-kvmode=dark] .seg,html[data-kvmode=dark] .pic,html[data-kvmode=dark] .job .thumb{background-color:#1b2c28;color:var(--ink)}
+html[data-kvmode=dark] .job .thumb.logo{background:#fff}
+html[data-kvmode=dark] .btn{background:#0f766e}
+html[data-kvmode=dark] .tag.sal{background:rgba(245,158,11,.16);color:#fcd34d} html[data-kvmode=dark] .tag.tgu{background:rgba(59,130,246,.18);color:#bfdbfe}
+html[data-kvmode=dark] .warn{background:rgba(249,115,22,.14);color:#fdba74}
+html[data-kvmode=dark] .st.pending{background:rgba(245,158,11,.16);color:#fcd34d} html[data-kvmode=dark] .st.active{background:rgba(34,197,94,.16);color:#86efac} html[data-kvmode=dark] .st.rejected,html[data-kvmode=dark] .st.removed{background:rgba(239,68,68,.16);color:#fca5a5} html[data-kvmode=dark] .st.closed,html[data-kvmode=dark] .st.expired{background:rgba(148,163,184,.18);color:#cbd5e1}
+html[data-kvmode=dark] .toast{background:#e3f2ee;color:#0b1513}
+/* nút nổi + thanh trên: đậm hơn để chữ trắng dễ đọc */
+.fab{background:linear-gradient(120deg,#d97706,#c2410c)!important}
+.top{background:linear-gradient(120deg,#0f766e,#0b5f57)!important}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="TGU Confession"><meta name="application-name" content="TGU Confession">
+<script src="/theme.js"></script>
+<script src="/anh-up.js"></script>
+</head>
+<body>
+<div id="fgate" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;text-align:center;background:linear-gradient(160deg,#0f766e,#134e4a);color:#fff;font-family:system-ui,sans-serif">
+  <div style="max-width:460px"><div style="font-size:46px">💼</div><div id="fg-tag" style="margin:12px 0 4px;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;opacity:.85">Đang kiểm tra…</div><h1 style="margin:4px 0 10px;font-size:30px">Việc làm</h1><p id="fg-p" style="opacity:.9;line-height:1.7;margin:0 0 20px"></p><a id="fg-a" href="/" style="display:none;background:#fff;color:#0f766e;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none">← Về trang chủ</a></div>
+</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="/vieclam"><span style="font-size:26px">💼</span><span>Việc làm TGU<small>PART-TIME · THỰC TẬP · TOÀN THỜI GIAN</small></span></a>
+  <a class="back" href="/">← Confession</a>
+  <a class="tb" href="https://vieclam.tgu.edu.vn" target="_blank" rel="noopener" style="text-decoration:none">🎓 <span class="hide-sm">Cổng việc làm </span>TGU</a>
+  <button class="tb hide-sm" id="bGuide" type="button">ℹ️ Hướng dẫn</button>
+  <button class="tb solid" id="bAcc" type="button">🏢 Nhà tuyển dụng</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Tìm việc làm cho sinh viên Tiền Giang</h1>
+  <p>Part-time, thực tập, thời vụ gần trường. Mọi tin tuyển dụng đều được BTC kiểm duyệt trước khi đăng.</p>
+  <p class="sync">🔄 Tin từ Cổng thông tin việc làm Trường ĐH Tiền Giang tự cập nhật mỗi 30 phút theo website của trường<span id="syncAt"></span>.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="search">
+    <input class="in q" id="q" type="search" placeholder="🔍 Tìm vị trí, công ty, kỹ năng…" autocomplete="off">
+    <input class="in" id="loc" placeholder="📍 Khu vực" autocomplete="off">
+    <select class="in" id="sort"><option value="new">Mới nhất</option><option value="deadline">Sắp hết hạn nộp</option></select>
+  </div>
+  <div class="chips" id="types"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><b>Chưa có tin tuyển dụng phù hợp</b><br>Quay lại sau nhé, hoặc thử bỏ bớt bộ lọc.</div>
+</main>
+
+<button class="fab" id="bPost" type="button">＋ Đăng tin tuyển dụng</button>
+
+<!-- chi tiết tin -->
+<div class="dlg" id="dJob"><div class="box"><button class="x" data-close>✕</button><div id="jobBody"></div></div></div>
+
+<!-- tài khoản nhà tuyển dụng -->
+<div class="dlg" id="dAuth"><div class="box" style="max-width:480px"><button class="x" data-close>✕</button>
+  <h2>🏢 Tài khoản nhà tuyển dụng</h2>
+  <p class="sub">Dành cho công ty, cửa hàng, quán, cá nhân cần tuyển người. Tài khoản này tách riêng, không liên quan đến confession (confession vẫn ẩn danh 100%).</p>
+  <div class="seg" id="aSeg"><button type="button" data-m="login" aria-pressed="true">Đăng nhập</button><button type="button" data-m="register" aria-pressed="false">Đăng ký</button></div>
+  <form id="aForm" novalidate>
+    <div class="f reg" hidden><label for="aCo">Tên công ty / cửa hàng / đơn vị</label><input class="in" id="aCo" maxlength="120" placeholder="VD: Quán cà phê Mây, Công ty ABC"></div>
+    <div class="f reg" hidden><label for="aName">Người liên hệ</label><input class="in" id="aName" maxlength="80" autocomplete="name"></div>
+    <div class="f"><label for="aPhone" id="aPhoneL">SĐT hoặc email</label><input class="in" id="aPhone" maxlength="120" autocomplete="username"></div>
+    <div class="f reg" hidden><label for="aEmail">Email</label><input class="in" id="aEmail" type="email" inputmode="email" maxlength="120" autocomplete="email"><small>Dùng để lấy lại mật khẩu, không hiển thị công khai.</small></div>
+    <div class="f"><label for="aPass">Mật khẩu</label><input class="in" id="aPass" type="password" maxlength="100" autocomplete="current-password"></div>
+    <div class="f reg" hidden><label for="aPass2">Nhập lại mật khẩu</label><input class="in" id="aPass2" type="password" maxlength="100" autocomplete="new-password"></div>
+    <button class="btn" id="aBtn" type="submit">Đăng nhập</button>
+    <p class="msg" id="aMsg" role="status"></p>
+  </form>
+</div></div>
+
+<!-- đăng tin -->
+<div class="dlg" id="dPost"><div class="box"><button class="x" data-close>✕</button>
+  <h2>＋ Đăng tin tuyển dụng</h2>
+  <p class="sub">Tin sẽ được BTC duyệt trong thời gian sớm nhất rồi mới hiện công khai. Tin tự hết hạn sau 60 ngày.</p>
+  <form id="pForm" novalidate>
+    <div class="f"><label for="pTitle">Vị trí tuyển dụng *</label><input class="in" id="pTitle" maxlength="120" placeholder="VD: Nhân viên phục vụ ca tối"></div>
+    <div class="row">
+      <div class="f"><label>Hình thức * <small>(chọn được nhiều)</small></label><div class="tks" id="pTypes">
+        <label><input type="checkbox" value="parttime" checked> Part-time</label><label><input type="checkbox" value="fulltime"> Toàn thời gian</label><label><input type="checkbox" value="thuctap"> Thực tập</label><label><input type="checkbox" value="thoivu"> Thời vụ</label><label><input type="checkbox" value="freelance"> Freelance / online</label></div></div>
+      <div class="f"><label for="pField">Ngành nghề</label><input class="in" id="pField" maxlength="60" placeholder="F&amp;B, bán hàng, IT, gia sư…"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="pLoc">Địa điểm *</label><input class="in" id="pLoc" maxlength="120" placeholder="VD: P.5, TP Mỹ Tho"></div>
+      <div class="f"><label for="pSal">Mức lương</label><input class="in" id="pSal" maxlength="80" placeholder="VD: 22.000đ/giờ, Thoả thuận"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="pQty">Số lượng</label><input class="in" id="pQty" maxlength="30" placeholder="VD: 3 người"></div>
+      <div class="f"><label for="pDl">Hạn nộp hồ sơ</label><input class="in" id="pDl" maxlength="40" placeholder="VD: 30/12/2026"></div>
+    </div>
+    <div class="f"><label for="pDesc">Mô tả công việc *</label><textarea class="in" id="pDesc" rows="5" maxlength="3000" placeholder="Công việc cụ thể, ca làm, thời gian…"></textarea></div>
+    <div class="f"><label for="pReq">Yêu cầu</label><textarea class="in" id="pReq" rows="3" maxlength="2000" placeholder="Kỹ năng, kinh nghiệm, giờ rảnh…"></textarea></div>
+    <div class="f"><label for="pBen">Quyền lợi</label><textarea class="in" id="pBen" rows="3" maxlength="2000" placeholder="Thưởng, bao ăn, môi trường…"></textarea></div>
+    <div class="f"><label>Hình ảnh (tối đa 6 — ảnh nơi làm việc, poster tuyển dụng…)</label><div class="pics" id="pics"></div><input type="file" id="pFiles" accept="image/*" multiple hidden><small>Ảnh tự thu nhỏ trước khi gửi.</small></div>
+    <div class="f"><label for="pContact">Cách ứng tuyển / liên hệ</label><input class="in" id="pContact" maxlength="200" placeholder="VD: Gọi/Zalo 09xx, gửi CV về email…"><small>Để trống sẽ dùng SĐT tài khoản.</small></div>
+    <p class="warn">⚠️ Không đăng tin yêu cầu đóng phí, đặt cọc, mua hàng, việc "nhẹ lương cao" mập mờ. Tin vi phạm sẽ bị từ chối và tài khoản bị khoá.</p>
+    <button class="btn w" id="pBtn" type="submit" style="margin-top:10px">Gửi tin để duyệt</button>
+    <p class="msg" id="pMsg" role="status"></p>
+  </form>
+</div></div>
+
+<!-- tin của tôi -->
+<div class="dlg" id="dMine"><div class="box"><button class="x" data-close>✕</button>
+  <h2 id="mineTitle">🏢 Tin của tôi</h2><p class="sub" id="mineSub"></p>
+  <div id="mineList"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="mPost" type="button">＋ Đăng tin mới</button><button class="btn g" id="mOut" type="button">Đăng xuất</button></div>
+</div></div>
+
+<!-- hướng dẫn -->
+<div class="dlg" id="dGuide"><div class="box" style="max-width:520px"><button class="x" data-close>✕</button>
+  <h2>💼 Việc làm TGU dùng thế nào?</h2>
+  <p class="sub"><b>Sinh viên tìm việc:</b> không cần tài khoản.</p>
+  <ol class="steps">
+    <li><div>Tìm theo vị trí, khu vực hoặc chọn hình thức (part-time, thực tập…).</div></li>
+    <li><div>Bấm vào tin để xem mô tả, yêu cầu, quyền lợi và cách liên hệ.</div></li>
+    <li><div>Không bao giờ chuyển tiền "phí hồ sơ", "đặt cọc đồng phục". Thấy tin đáng ngờ, báo BTC qua trang confession.</div></li>
+  </ol>
+  <p class="sub" style="margin-top:12px"><b>Nhà tuyển dụng:</b></p>
+  <ol class="steps">
+    <li><div>Bấm <b>🏢 Nhà tuyển dụng</b> → Đăng ký (tên đơn vị, người liên hệ, SĐT, email).</div></li>
+    <li><div>Bấm <b>＋ Đăng tin tuyển dụng</b>, điền thông tin rồi gửi. BTC duyệt xong tin mới hiện.</div></li>
+    <li><div>Vào <b>Tin của tôi</b> để xem trạng thái, đóng tin khi đã tuyển đủ.</div></li>
+  </ol>
+  <button class="btn" data-close style="margin-top:8px">Đã hiểu</button>
+</div></div>
+
+<div class="zoom" id="zoom"><img id="zoomImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  const API = 'https://script.google.com/macros/s/AKfycbzVqs37MWmJnUKUQVd_R8YDyOvCpoCdDMIGvhUC_ztZsAL0SqnhTUGr3lzejMirPdi6-g/exec';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DEVICE = (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 150);
+  const TYPES = { parttime: '⏰ Part-time', fulltime: '💼 Toàn thời gian', thuctap: '🎓 Thực tập', thoivu: '📅 Thời vụ', freelance: '💻 Freelance' };
+  const ST = { pending: '⏳ Chờ duyệt', active: '✅ Đang hiển thị', rejected: '❌ Bị từ chối', removed: '⛔ Đã gỡ', closed: '🔒 Đã đóng', expired: '⌛ Hết hạn' };
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  let jobs = [], type = '', session = store.get('vl_session');
+  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2600); };
+  const open = id => $(id).classList.add('open'), close = id => $(id).classList.remove('open');
+  document.querySelectorAll('.dlg').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.classList.remove('open'); }));
+  async function api(body) {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', body: JSON.stringify(body) });
+    let j; try { j = JSON.parse(await r.text()); } catch (e) { throw new Error('Máy chủ không phản hồi, thử lại sau.'); }
+    if (!j.ok) throw new Error(j.error || 'Có lỗi xảy ra.');
+    return j;
+  }
+  const typesOf = t => String(t || '').split(',').filter(Boolean);
+  const typeTags = t => typesOf(t).map(x => `<span class="tag">${TYPES[x] || esc(x)}</span>`).join('');
+  const ago = iso => { const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? m + ' phút trước' : m < 1440 ? Math.round(m / 60) + ' giờ trước' : Math.round(m / 1440) + ' ngày trước'; };
+  function renderAcc() { $('#bAcc').textContent = session ? '🏢 ' + (session.user.company || 'Tin của tôi') : '🏢 Nhà tuyển dụng'; }
+
+  /* ---------- danh sách ---------- */
+  $('#types').innerHTML = '<button class="chip" data-t="" aria-pressed="true">Tất cả</button>' + Object.keys(TYPES).map(k => `<button class="chip" data-t="${k}" aria-pressed="false">${TYPES[k]}</button>`).join('');
+  $('#types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; type = b.dataset.t; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  ['#q', '#loc'].forEach(s => $(s).addEventListener('input', render)); $('#sort').addEventListener('change', render);
+  function render() {
+    const q = $('#q').value.trim().toLowerCase(), loc = $('#loc').value.trim().toLowerCase();
+    let list = jobs.filter(j => (!type || typesOf(j.type).includes(type)) && (!q || [j.title, j.company, j.field, j.description, j.requirements].join(' ').toLowerCase().includes(q)) && (!loc || String(j.location).toLowerCase().includes(loc)));
+    if ($('#sort').value === 'deadline') list = list.slice().sort((a, b) => (a.deadline ? 0 : 1) - (b.deadline ? 0 : 1));
+    $('#count').textContent = list.length + ' việc làm đang tuyển';
+    $('#grid').innerHTML = list.map(j => `<button class="job" type="button" data-id="${esc(j.id)}">
+      ${safeImg((j.images || [])[0]) ? `<img class="thumb${j.source === 'tgu' ? ' logo' : ''}" src="${safeImg(j.images[0])}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<h3>${esc(j.title)}</h3><div class="co">🏢 ${esc(j.company)}</div>
+      <div class="tags">${j.source === 'tgu' ? '<span class="tag tgu">🎓 Cổng việc làm TGU</span>' : ''}${typeTags(j.type)}${j.salary ? `<span class="tag sal">💰 ${esc(j.salary)}</span>` : ''}${j.field ? `<span class="tag">${esc(j.field)}</span>` : ''}</div>
+      <div class="meta">📍 ${esc(j.location)} · 🕒 ${ago(j.createdAt)}${j.deadline ? ' · Hạn nộp ' + esc(j.deadline) : ''}</div></button>`).join('');
+    $('#empty').hidden = list.length > 0;
+  }
+  const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  async function load() {
+    $('#grid').innerHTML = '<div class="skel"></div>'.repeat(6);
+    const [own, tgu] = await Promise.all([
+      api({ action: 'vlList' }).then(j => j.items || []).catch(e => { console.warn(e); return null; }),
+      fetch('/api/tgujobs').then(r => r.json()).catch(() => ({ items: [] }))
+    ]);
+    if (tgu && tgu.updatedAt) $('#syncAt').textContent = ' (lần gần nhất: ' + new Date(tgu.updatedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + ')';
+    if (own === null && !(tgu.items || []).length) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<b>Không tải được danh sách</b>'; return; }
+    // gộp: tin đăng trên web ưu tiên, tin từ cổng trường trùng (cùng công ty + vị trí) thì bỏ
+    const seen = new Set((own || []).map(j => fold(j.company) + '|' + fold(j.title)));
+    const extra = (tgu.items || []).filter(j => !seen.has(fold(j.company) + '|' + fold(j.title)));
+    jobs = (own || []).concat(extra);
+    render();
+  }
+  $('#jobBody').addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = z.dataset.zoom; $('#zoom').classList.add('open'); } });
+  $('#grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    const j = jobs.find(x => x.id === b.dataset.id); if (!j) return;
+    const sec = (t, v) => v ? `<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>` : '';
+    const ph = String(j.contact).match(/0\d{9}/);
+    $('#jobBody').innerHTML = `<h2>${esc(j.title)}</h2><p class="sub">🏢 ${esc(j.company)}</p>
+      <div class="tags">${typeTags(j.type)}${j.salary ? `<span class="tag sal">💰 ${esc(j.salary)}</span>` : ''}${j.quantity ? `<span class="tag">👥 ${esc(j.quantity)}</span>` : ''}${j.field ? `<span class="tag">${esc(j.field)}</span>` : ''}</div>
+      <p class="meta" style="margin:8px 0 0">📍 ${esc(j.location)} · Đăng ${ago(j.createdAt)}${j.deadline ? ' · Hạn nộp ' + esc(j.deadline) : ''}</p>
+      ${(j.images || []).map(safeImg).filter(Boolean).length ? `<div class="gal">${(j.images || []).map(safeImg).filter(Boolean).map(u => `<img src="${u}" alt="" loading="lazy" data-zoom="${u}">`).join('')}</div>` : ''}
+      ${sec('Mô tả công việc', j.description)}${sec('Yêu cầu', j.requirements)}${sec('Quyền lợi', j.benefits)}
+      <div class="contact"><b>📮 Ứng tuyển / liên hệ</b><p style="margin:4px 0 0;white-space:pre-wrap">${esc(j.contact).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>
+      ${j.source === 'tgu' ? `<a class="btn apply" href="${esc(j.url)}" target="_blank" rel="noopener">🎓 Ứng tuyển trên Cổng việc làm TGU</a>` : ''}
+      ${ph ? `<div class="row" style="margin-top:10px"><a class="btn" style="text-align:center;text-decoration:none" href="tel:${ph[0]}">📞 Gọi</a><a class="btn" style="text-align:center;text-decoration:none;background:#0068ff" href="https://zalo.me/${ph[0]}" target="_blank" rel="noopener">💬 Zalo</a></div>` : ''}</div>
+      <p class="warn">⚠️ Nhà tuyển dụng thật không bao giờ thu phí hồ sơ, đặt cọc. Gặp trường hợp này hãy dừng lại và báo BTC.</p>`;
+    open('#dJob');
+  });
+
+  /* ---------- tài khoản ---------- */
+  let mode = 'login', afterAuth = null;
+  function setMode(m) {
+    mode = m; document.querySelectorAll('#aSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    document.querySelectorAll('#aForm .reg').forEach(e => e.hidden = m !== 'register');
+    $('#aPhoneL').textContent = m === 'register' ? 'Số điện thoại' : 'SĐT hoặc email';
+    $('#aBtn').textContent = m === 'register' ? 'Tạo tài khoản' : 'Đăng nhập'; $('#aMsg').textContent = '';
+  }
+  $('#aSeg').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); });
+  function askAuth(next) { afterAuth = next || null; setMode('login'); open('#dAuth'); }
+  $('#aForm').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#aMsg'); m.className = 'msg';
+    const body = mode === 'register'
+      ? { action: 'vlRegister', company: $('#aCo').value.trim(), name: $('#aName').value.trim(), phone: $('#aPhone').value.trim(), email: $('#aEmail').value.trim(), password: $('#aPass').value, device: DEVICE }
+      : { action: 'vlLogin', phone: $('#aPhone').value.trim(), password: $('#aPass').value, device: DEVICE };
+    if (mode === 'register' && body.password !== $('#aPass2').value) { m.textContent = 'Hai mật khẩu chưa khớp.'; m.classList.add('err'); return; }
+    const b = $('#aBtn'); b.disabled = true; m.textContent = 'Đang xử lý…';
+    try {
+      const j = await api(body); session = { token: j.token, user: j.user }; store.set('vl_session', session); renderAcc();
+      close('#dAuth'); $('#aForm').reset(); toast(mode === 'register' ? '🎉 Đã tạo tài khoản nhà tuyển dụng' : 'Chào ' + j.user.company);
+      if (afterAuth) { const f = afterAuth; afterAuth = null; f(); }
+    } catch (ex) { m.textContent = ex.message; m.classList.add('err'); }
+    finally { b.disabled = false; }
+  });
+  function expired(ex) { if (/đăng nhập|hết hạn/i.test(ex.message)) { session = null; store.del('vl_session'); renderAcc(); return true; } return false; }
+
+  /* ---------- ảnh tin (tối đa 6) ---------- */
+  let photos = [];
+  function vlShrink(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var q = .82, d = c.toDataURL('image/jpeg', q);
+        while (d.length > 1.6e6 && q > .4) { q -= .12; d = c.toDataURL('image/jpeg', q); }
+        res(d);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Không đọc được ảnh ' + file.name)); };
+      img.src = url;
+    });
+  }
+  const safeImg = u => /^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+$/.test(u || '') || /^https:\/\/tgu-confessions\.pages\.dev\/api\/cfs\/anh\/[A-Za-z0-9_-]{16,40}$/.test(u || '') || /^https:\/\/u2-vn\.joboko\.com\/[\w\/.\-%]+$/.test(u || '') ? u : '';
+  function renderPics() {
+    $('#pics').innerHTML = photos.map((d, i) => `<div class="pic" style="background-image:url('${d}')"><button type="button" data-rm="${i}" aria-label="Xoá ảnh">✕</button></div>`).join('')
+      + (photos.length < 6 ? `<label class="addpic" for="pFiles">📷<br>Thêm ảnh<br>${photos.length}/6</label>` : '');
+  }
+  $('#pics').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { photos.splice(+b.dataset.rm, 1); renderPics(); } });
+  $('#pFiles').addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []).slice(0, 6 - photos.length); e.target.value = '';
+    if (!files.length) return toast('Tối đa 6 ảnh mỗi tin');
+    for (const f of files) { try { photos.push(await vlShrink(f)); } catch (ex) { toast(ex.message); } renderPics(); }
+  });
+  renderPics();
+  $('#zoom').onclick = () => $('#zoom').classList.remove('open');
+
+  /* ---------- đăng tin ---------- */
+  function openPost() { if (!session) return askAuth(openPost); close('#dMine'); $('#pMsg').textContent = ''; open('#dPost'); }
+  $('#bPost').onclick = openPost; $('#mPost').onclick = openPost;
+  $('#pForm').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#pMsg'); m.className = 'msg';
+    const v = id => $(id).value.trim();
+    const job = { images: photos.slice(0, 6), title: v('#pTitle'), type: Array.from(document.querySelectorAll('#pTypes input:checked')).map(i => i.value), field: v('#pField'), location: v('#pLoc'), salary: v('#pSal'), quantity: v('#pQty'), deadline: v('#pDl'), description: v('#pDesc'), requirements: v('#pReq'), benefits: v('#pBen'), contact: v('#pContact') };
+    let err = !job.type.length ? 'Chọn ít nhất 1 hình thức tuyển dụng.' : job.title.length < 5 ? 'Nhập vị trí tuyển dụng (ít nhất 5 ký tự).' : !job.location ? 'Nhập địa điểm làm việc.' : job.description.length < 20 ? 'Mô tả công việc cần ít nhất 20 ký tự.' : '';
+    if (err) { m.textContent = err; m.classList.add('err'); return; }
+    const b = $('#pBtn'); b.disabled = true; b.textContent = 'Đang gửi…';
+    try { job.images = await TGUAnh.upAll(job.images); await api({ action: 'vlPost', token: session.token, job }); $('#pForm').reset(); photos = []; renderPics(); close('#dPost'); toast('✅ Đã gửi! Tin sẽ hiện sau khi BTC duyệt.'); openMine(); }
+    catch (ex) { if (expired(ex)) { close('#dPost'); return askAuth(openPost); } m.textContent = ex.message; m.classList.add('err'); }
+    finally { b.disabled = false; b.textContent = 'Gửi tin để duyệt'; }
+  });
+
+  /* ---------- tin của tôi ---------- */
+  async function openMine() {
+    if (!session) return askAuth(openMine);
+    open('#dMine'); $('#mineList').innerHTML = '<p class="sub">Đang tải…</p>';
+    try {
+      const j = await api({ action: 'vlMine', token: session.token });
+      $('#mineTitle').textContent = '🏢 ' + j.user.company; $('#mineSub').textContent = j.user.name + ' · ' + j.user.phone + ' · ' + j.user.email;
+      $('#mineList').innerHTML = j.items.length ? j.items.map(x => `<div class="mine"><b>${esc(x.title)}</b> <span class="st ${esc(x.status)}">${ST[x.status] || esc(x.status)}</span>
+        <div class="meta">${typesOf(x.type).map(t => TYPES[t] || t).join(', ')} · 📍 ${esc(x.location)} · ${ago(x.createdAt)}</div>${x.adminNote ? `<div class="meta">BTC: ${esc(x.adminNote)}</div>` : ''}
+        ${x.status === 'active' || x.status === 'pending' ? `<button class="btn g" style="margin-top:8px;padding:9px" data-close-job="${esc(x.id)}">Đóng tin (đã tuyển đủ)</button>` : ''}</div>`).join('') : '<p class="sub">Bạn chưa đăng tin nào.</p>';
+    } catch (ex) { if (expired(ex)) { close('#dMine'); return askAuth(openMine); } $('#mineList').innerHTML = '<p class="msg err">' + esc(ex.message) + '</p>'; }
+  }
+  $('#mineList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-close-job]'); if (!b || !confirm('Đóng tin này? Tin sẽ không còn hiện công khai.')) return;
+    try { await api({ action: 'vlClose', token: session.token, id: b.dataset.closeJob }); toast('Đã đóng tin'); openMine(); load(); } catch (ex) { toast(ex.message); }
+  });
+  $('#bAcc').onclick = () => session ? openMine() : askAuth(openMine);
+  $('#mOut').onclick = () => { session = null; store.del('vl_session'); renderAcc(); close('#dMine'); toast('Đã đăng xuất'); };
+  $('#bGuide').onclick = () => open('#dGuide');
+  renderAcc();
+
+  /* ---------- chỉ mở khi admin bật Việc làm ---------- */
+  const gate = $('#fgate');
+  const closed = t => { $('#fg-tag').textContent = 'Chưa mở'; $('#fg-p').textContent = t; $('#fg-a').style.display = 'inline-block'; };
+  api({ action: 'features' }).then(j => {
+    if (j.features && j.features.vieclam) { gate.remove(); load(); if (!store.get('vl_guide')) { open('#dGuide'); store.set('vl_guide', 1); } }
+    else closed('Tính năng Việc làm chưa được mở. Bạn quay lại sau nhé!');
+  }).catch(() => closed('Không kiểm tra được trạng thái, bạn tải lại trang sau ít phút nhé.'));
+})();
+</script>
+<script src="/ai-widget.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script src="/congcu/tai-khoan.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chợ Đồ Cũ TGU — Mua bán đồ cũ sinh viên</title>
+<meta name="description" content="Chợ đồ cũ dành cho sinh viên Đại học Tiền Giang: đăng bán, tìm mua giáo trình, đồ điện tử, xe, đồ dùng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun:#ffc23d; --sun2:#ffb000; --ink:#1f1a12; --text:#2b2b2b; --muted:#666666; --line:#ececec;
+    --bg:#f4f4f4; --price:#d7263d; --green:#16a34a; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.45}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  .top{position:sticky;top:0;z-index:40;background:var(--sun);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .top .wrap{display:flex;align-items:center;gap:10px;height:62px}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:19px;color:var(--ink);white-space:nowrap}
+  .logo .mk{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .logo small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;opacity:.65;margin-top:-3px}
+  .top .back{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);opacity:.8;white-space:nowrap}
+  .sp{flex:1}
+  .tbtn{border:none;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;background:rgba(255,255,255,.75);color:var(--ink);white-space:nowrap}
+  .tbtn:hover{background:#fff}
+  .tbtn.dark{background:var(--ink);color:#fff}
+  @media (max-width:720px){.top .back,.hide-sm{display:none}.logo small{display:none}.tbtn{padding:8px 11px;font-size:13px}}
+
+  .hero{background:linear-gradient(180deg,var(--sun) 0,#ffd66e 100%);padding:18px 0 46px}
+  .hero h1{margin:4px 0 14px;text-align:center;font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--ink)}
+  .search{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);max-width:860px;margin:0 auto}
+  .search input{flex:1;border:none;outline:none;padding:10px 12px;font-size:15.5px;min-width:0}
+  .search select{border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fafafa;max-width:170px}
+  .search button{border:none;border-radius:10px;background:var(--sun);font-weight:800;padding:0 20px;color:var(--ink)}
+  @media (max-width:600px){.search select{display:none}}
+
+  .cats{background:#fff;border-radius:var(--radius);margin-top:-28px;position:relative;box-shadow:0 4px 18px -10px rgba(0,0,0,.2);padding:14px 10px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:1 0 92px;border:none;background:none;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#444}
+  .cat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#fff6dc}
+  .cat:hover .ic{background:#ffeab0}
+  .cat[aria-pressed="true"] .ic{background:var(--sun);box-shadow:0 0 0 2px var(--ink) inset}
+
+  .panel{background:#fff;border-radius:var(--radius);margin:16px 0;padding:16px}
+  .tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:-4px 0 14px;align-items:center;flex-wrap:wrap}
+  .tab{border:none;background:none;padding:10px 0;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--sun2)}
+  .count{margin-left:auto;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  @media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+  .item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s;text-align:left;padding:0}
+  .item:hover{box-shadow:0 8px 22px -10px rgba(0,0,0,.3);transform:translateY(-2px)}
+  .thumb{position:relative;aspect-ratio:1/1;background:#f2f2f2 center/cover no-repeat}
+  .thumb .n,.thumb .ago{position:absolute;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;border-radius:6px;padding:1px 6px}
+  .thumb .n{right:6px}.thumb .ago{left:6px}
+  .info{padding:9px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .info .t{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+  .info .cond{font-size:12px;color:var(--muted)}
+  .info .p{color:var(--price);font-weight:800;font-size:15.5px}
+  .info .p.free{color:var(--green)}
+  .info .loc{font-size:12px;color:var(--muted);margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{padding:40px 10px;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:var(--text);font-size:17px;margin:8px 0 4px}
+  .skel{border-radius:12px;background:linear-gradient(90deg,#f1f1f1 25%,#e7e7e7 50%,#f1f1f1 75%);background-size:200% 100%;animation:sh 1.2s infinite;aspect-ratio:3/4}
+  @keyframes sh{to{background-position:-200% 0}}
+  .note{font-size:13px;color:var(--muted);text-align:center;padding:6px 0 28px}
+
+  .dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+  .dlg.open{display:flex}
+  .box{background:#fff;border-radius:18px;width:100%;max-width:520px;padding:22px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);margin:auto 0}
+  .box.wide{max-width:900px}
+  .box h2{margin:0 0 14px;font-size:20px}
+  .x{position:absolute;right:12px;top:10px;border:none;background:#f2f2f2;width:34px;height:34px;border-radius:50%;font-size:16px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#444}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #dcdcdc;border-radius:10px;padding:11px 12px;font-size:15px;outline:none;background:#fff}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--sun2);box-shadow:0 0 0 3px rgba(255,176,0,.2)}
+  .f small{color:var(--muted);font-size:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  .btn{border:none;border-radius:10px;padding:12px 18px;font-weight:800;background:var(--sun);color:var(--ink);width:100%;font-size:15px}
+  .btn:hover{background:var(--sun2)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#f2f2f2}
+  .msg{min-height:20px;font-size:13.5px;font-weight:600;margin:8px 0 0}
+  .msg.err{color:var(--price)}.msg.ok{color:var(--green)}
+  .seg2{display:flex;background:#f2f2f2;border-radius:12px;padding:4px;margin-bottom:16px}
+  .seg2 button{flex:1;border:none;background:none;border-radius:9px;padding:9px;font-weight:700;color:var(--muted)}
+  .seg2 button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .privacy{font-size:12.5px;background:#eef6ff;color:#1e3a5f;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+
+  /* hướng dẫn */
+  .guide-hero{text-align:center;margin:-4px 0 14px}
+  .guide-hero .big{font-size:44px}
+  .guide-hero h2{margin:6px 0 4px}
+  .guide-hero p{margin:0;color:var(--muted);font-size:14px}
+  .steps{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;background:#fafafa;border-radius:12px;padding:11px 12px}
+  .steps .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800}
+  .steps li > div > b:first-child{display:block;margin-bottom:2px}
+  .steps span{font-size:13.5px;color:#555}
+  .promise{border:2px solid #16a34a;background:#f0fdf4;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+  .promise > b{display:block;color:#166534;margin-bottom:6px}
+  .promise ul{margin:0;padding-left:18px;font-size:13.5px;color:#14532d}
+  .promise li{margin:3px 0}
+  .agree-row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
+
+  .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+  .pic,.addpic{aspect-ratio:1/1;border-radius:10px;position:relative;background:#f4f4f4 center/cover no-repeat}
+  .addpic{border:2px dashed #e0b44a;background:#fffaf0;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:700;color:#a57400;cursor:pointer}
+  .addpic span{display:block;font-size:24px}
+  .pic button{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:1}
+  .pic .cover{position:absolute;left:4px;bottom:4px;background:var(--sun);color:var(--ink);font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px}
+
+  .detail{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+  @media (max-width:760px){.detail{grid-template-columns:1fr}}
+  .gal .main{aspect-ratio:1/1;border-radius:12px;background:#111 center/contain no-repeat}
+  .gal .ths{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+  .gal .ths button{flex:none;width:58px;height:58px;border-radius:8px;border:2px solid transparent;background:#eee center/cover no-repeat;padding:0}
+  .gal .ths button[aria-pressed="true"]{border-color:var(--sun2)}
+  .d-title{margin:0 0 6px;font-size:21px;line-height:1.3}
+  .d-price{color:var(--price);font-size:24px;font-weight:800;margin:4px 0 10px}
+  .d-price.free{color:var(--green)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{background:#f4f4f4;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+  .d-desc{white-space:pre-wrap;background:#fafafa;border-radius:10px;padding:12px;font-size:14.5px;margin:0 0 14px}
+  .seller{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .ava{width:42px;height:42px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .acts a{display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border-radius:10px;padding:12px;font-weight:800}
+  .call{background:var(--green);color:#fff}
+  .zalo{background:#0068ff;color:#fff}
+  .reveal{width:100%;border:none;border-radius:10px;padding:13px;font-weight:800;font-size:15px;background:var(--ink,#222);color:#fff;cursor:pointer}
+  .lock{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .warn{font-size:12.5px;color:#8a6d00;background:#fff8e1;border-radius:10px;padding:9px 11px;margin-top:10px}
+
+  .mine{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+  .mine .im{width:72px;height:72px;border-radius:10px;flex:none;background:#eee center/cover no-repeat}
+  .mine .tx{flex:1;min-width:0}
+  .mine .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mine .tx small{color:var(--muted)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px}
+  .b-active{background:#dcfce7;color:#166534}.b-sold{background:#e5e7eb;color:#374151}.b-expired{background:#fee2e2;color:#991b1b}
+  .mine .mb{display:flex;flex-direction:column;gap:6px}
+  .mine .mb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .mine .mb button.del{color:var(--price)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;z-index:80;transition:.3s;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  [hidden]{display:none!important}
+  /* ===== Chế độ TỐI (thanh vàng giữ nguyên chữ tối; phần nội dung chuyển nền tối) ===== */
+  html[data-kvmode=dark]{--text:#ece8f5;--muted:#aaa3bd;--line:rgba(255,255,255,.1);--bg:#100e15;--card:#1b1823;--card2:#25212f;--price:#ff7a8a;--green:#4ade80;color-scheme:dark;
+    --tkc-ink:#ece8f5;--tkc-muted:#aaa3bd;--tkc-card:#1b1823;--tkc-soft:#25212f;--tkc-line:rgba(255,255,255,.1);--tkc-line2:rgba(255,255,255,.18);--tkc-bg:#100e15;--tkc-bg2:#1b1823}
+  html[data-kvmode=dark] .steps .no{color:#1f1a12}
+  html[data-kvmode=dark] .search,html[data-kvmode=dark] .cats,html[data-kvmode=dark] .panel,html[data-kvmode=dark] .item,html[data-kvmode=dark] .box,html[data-kvmode=dark] .seg2 button[aria-pressed="true"],html[data-kvmode=dark] .mine .mb button{background:var(--card);color:var(--text)}
+  html[data-kvmode=dark] .search input{color:var(--text)}
+  html[data-kvmode=dark] .search select,html[data-kvmode=dark] .f input,html[data-kvmode=dark] .f select,html[data-kvmode=dark] .f textarea{background:var(--card2);border-color:var(--line);color:var(--text)}
+  html[data-kvmode=dark] .cat{color:var(--text)} html[data-kvmode=dark] .cat .ic{background:#2c2619} html[data-kvmode=dark] .cat:hover .ic{background:#3a3120}
+  html[data-kvmode=dark] .cat[aria-pressed="true"] .ic{box-shadow:0 0 0 2px #fff inset}
+  html[data-kvmode=dark] .tab[aria-pressed="true"]{color:var(--text)}
+  html[data-kvmode=dark] .thumb,html[data-kvmode=dark] .pic,html[data-kvmode=dark] .gal .ths button,html[data-kvmode=dark] .mine .im{background-color:var(--card2)}
+  html[data-kvmode=dark] .skel{background:linear-gradient(90deg,#1e1b26 25%,#2a2634 50%,#1e1b26 75%);background-size:200% 100%}
+  html[data-kvmode=dark] .x,html[data-kvmode=dark] .btn.ghost,html[data-kvmode=dark] .seg2,html[data-kvmode=dark] .chip,html[data-kvmode=dark] .d-desc,html[data-kvmode=dark] .steps li{background:var(--card2);color:var(--text)}
+  html[data-kvmode=dark] .f label{color:var(--muted)} html[data-kvmode=dark] .steps span{color:var(--muted)}
+  html[data-kvmode=dark] .privacy{background:rgba(59,130,246,.14);color:#bfdbfe}
+  html[data-kvmode=dark] .promise{background:rgba(22,163,74,.12);border-color:#22c55e} html[data-kvmode=dark] .promise > b{color:#86efac} html[data-kvmode=dark] .promise ul{color:#bbf7d0}
+  html[data-kvmode=dark] .addpic{background:rgba(255,176,0,.08);color:#fbbf24;border-color:#a57400}
+  html[data-kvmode=dark] .warn{background:rgba(250,204,21,.12);color:#fde68a}
+  html[data-kvmode=dark] .b-active{background:rgba(34,197,94,.18);color:#86efac} html[data-kvmode=dark] .b-sold{background:rgba(148,163,184,.2);color:#e2e8f0} html[data-kvmode=dark] .b-expired{background:rgba(239,68,68,.18);color:#fca5a5}
+  html[data-kvmode=dark] .reveal{background:#ece8f5;color:#1b1823}
+  html[data-kvmode=dark] .toast{background:#ece8f5;color:#1b1823}
+  html[data-kvmode=dark] .empty b{color:var(--text)}
+  html[data-kvmode=dark] .dlg{background:rgba(0,0,0,.7)}
+  /* chữ trên thanh vàng luôn tối để dễ đọc */
+  .top,.hero h1{color:#1f1a12}
+
+</style>
+
+<style id="m-opt">
+html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video,canvas{max-width:100%}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+  button,a.btn,.btn{touch-action:manipulation}
+}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="TGU Confession"><meta name="application-name" content="TGU Confession">
+<script src="/theme.js"></script>
+<script src="/anh-up.js"></script>
+</head>
+<body>
+<div id="fgate" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(ellipse at 20% 10%,#312454 0,transparent 50%),#0e0a16;color:#f3eefb;font-family:system-ui,-apple-system,Segoe UI,sans-serif">
+  <div style="max-width:460px"><div id="fg-ico" style="font-size:46px">♻️</div><div id="fg-tag" style="margin:12px 0 4px;color:#c4b5fd;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase">Đang kiểm tra…</div><h1 style="margin:4px 0 10px;font-size:30px">Chợ đồ cũ</h1><p id="fg-p" style="color:#c4c0d4;line-height:1.7;margin:0 0 20px"></p><a id="fg-a" href="/" style="display:none;padding:11px 20px;border-radius:99px;color:#0b0a14;font-weight:800;text-decoration:none;background:linear-gradient(90deg,#c4b5fd,#f9a8d4)">← Về trang confession</a></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/cho"><span class="mk">♻️</span><span>Chợ Đồ Cũ<small>SINH VIÊN TGU</small></span></a>
+    <a class="back" href="/">← TGU Confessions</a>
+    <span class="sp"></span>
+    <button class="tbtn hide-sm" id="btn-guide">ℹ️ Hướng dẫn</button>
+    <button class="tbtn hide-sm" id="btn-mine" hidden>📋 Tin của tôi</button>
+    <span id="tkHost" style="display:inline-flex"></span><button class="tbtn" id="btn-login" style="display:none">👤 Đăng nhập</button>
+    <button class="tbtn dark" id="btn-post">＋ Đăng tin</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Đồ cũ còn tốt — sinh viên TGU chốt nhanh!</h1>
+    <form class="search" id="search">
+      <input id="q" type="search" placeholder="Tìm giáo trình, laptop, xe đạp, quạt…" autocomplete="off">
+      <select id="area-filter"><option value="">Mọi khu vực</option></select>
+      <button type="submit">Tìm</button>
+    </form>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="cats" id="cats" aria-label="Danh mục"></nav>
+  <section class="panel">
+    <div class="tabs" id="sort">
+      <button class="tab" data-s="new" aria-pressed="true">Mới nhất</button>
+      <button class="tab" data-s="low" aria-pressed="false">Giá thấp</button>
+      <button class="tab" data-s="high" aria-pressed="false">Giá cao</button>
+      <button class="tab" data-s="free" aria-pressed="false">🎁 Cho tặng</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+  <p class="note">Tin đăng và ảnh tự động xoá sau 90 ngày · Dùng tài khoản TGU chung, không liên quan đến confession · <a href="#" id="link-guide">Xem hướng dẫn</a></p>
+</main>
+
+<!-- Hướng dẫn (hiện lần đầu vào chợ) -->
+<div class="dlg" id="dlg-guide"><div class="box">
+  <button class="x" data-close aria-label="Đóng">✕</button>
+  <div class="guide-hero"><div class="big">♻️</div><h2>Chào mừng đến Chợ Đồ Cũ TGU</h2><p>Nơi sinh viên mua bán, trao đổi, cho tặng đồ cũ</p></div>
+  <ol class="steps">
+    <li><span class="no">1</span><div><b>Tìm đồ cần mua</b><span>Gõ tên món đồ vào ô tìm kiếm, hoặc chọn danh mục (sách, điện tử, xe…). Bấm vào tin để xem ảnh và mô tả.</span></div></li>
+    <li><span class="no">2</span><div><b>Liên hệ người bán</b><span>Trong tin có nút <b>Gọi điện</b> và <b>Nhắn Zalo</b>. Hẹn gặp ở nơi đông người, kiểm tra hàng rồi mới trả tiền.</span></div></li>
+    <li><span class="no">3</span><div><b>Muốn bán? Tạo tài khoản</b><span>Bấm <b>👤 Đăng nhập → Đăng ký</b> tài khoản TGU (số điện thoại, Gmail, mật khẩu) — dùng luôn cho cả web.</span></div></li>
+    <li><span class="no">4</span><div><b>Đăng tin kèm ảnh</b><span>Bấm <b>＋ Đăng tin</b>, chụp/chọn tối đa 6 ảnh ngay trên điện thoại, điền giá và khu vực. Ảnh được lưu trực tiếp lên chợ.</span></div></li>
+    <li><span class="no">5</span><div><b>Quản lý tin</b><span>Vào <b>Tin của tôi</b> để đánh dấu <b>Đã bán</b> hoặc <b>Xoá</b>. Mọi tin và ảnh tự xoá sau <b>90 ngày</b>.</span></div></li>
+  </ol>
+  <div class="promise">
+    <b>🔒 Cam kết riêng tư</b>
+    <ul>
+      <li>Dùng <b>tài khoản TGU</b> chung cho Chợ, Tiệm, Công cụ, TGU Library — nhưng <b>không liên kết</b> với phần confession.</li>
+      <li>Confession vẫn <b>ẩn danh 100%</b>: không đăng nhập, không ghi số điện thoại, không ai biết bạn là người gửi.</li>
+      <li>Số điện thoại chỉ hiện trên tin bạn đăng để người mua liên hệ. Mật khẩu được mã hoá, admin cũng không xem được.</li>
+    </ul>
+  </div>
+  <label class="agree-row"><input type="checkbox" id="g-hide"> Không hiện lại hướng dẫn này</label>
+  <button class="btn" data-close type="button">Bắt đầu mua bán →</button>
+</div></div>
+
+<!-- Đăng nhập / đăng ký -->
+<div class="dlg" id="dlg-auth"><div class="box">
+  <button class="x" data-close aria-label="Đóng">✕</button>
+  <h2>Tài khoản Chợ Đồ Cũ</h2>
+  <div class="seg2" id="auth-mode">
+    <button type="button" data-m="login" aria-pressed="true">Đăng nhập</button>
+    <button type="button" data-m="register" aria-pressed="false">Đăng ký</button>
+  </div>
+  <p class="privacy">🔒 Tài khoản này chỉ dùng cho Chợ Đồ Cũ, không liên quan đến confession. Confession vẫn ẩn danh 100%.</p>
+  <form id="auth-form" novalidate>
+    <div class="f"><label for="a-phone" id="a-phone-l">Số điện thoại hoặc email</label><input id="a-phone" autocomplete="username" maxlength="120" placeholder="VD: 0912345678"></div>
+    <div class="f reg-only" hidden><label for="a-email">Gmail / email</label><input id="a-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="VD: minh@gmail.com"><small>Dùng để lấy lại mật khẩu khi quên. Không hiển thị cho người khác.</small></div>
+    <div class="f reg-only" hidden><label for="a-name">Tên hiển thị</label><input id="a-name" maxlength="60" autocomplete="nickname" placeholder="VD: Minh K48 CNTT"></div>
+    <div class="f"><label for="a-pass">Mật khẩu</label><input id="a-pass" type="password" maxlength="100" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"></div>
+    <div class="f reg-only" hidden><label for="a-pass2">Nhập lại mật khẩu</label><input id="a-pass2" type="password" maxlength="100" autocomplete="new-password"></div>
+    <button class="btn" id="a-submit" type="submit">Đăng nhập</button>
+    <p class="msg" id="a-msg" role="status"></p>
+  </form>
+</div></div>
+
+<!-- Đăng tin -->
+<div class="dlg" id="dlg-post"><div class="box">
+  <button class="x" data-close aria-label="Đóng">✕</button>
+  <h2>Đăng tin bán đồ</h2>
+  <form id="post-form" novalidate>
+    <div class="f">
+      <label>Ảnh sản phẩm <small>(tối đa 6 ảnh, ảnh đầu là ảnh bìa)</small></label>
+      <div class="pics" id="pics"></div>
+      <input type="file" id="p-files" accept="image/*" multiple hidden>
+    </div>
+    <div class="f"><label for="p-title">Tiêu đề</label><input id="p-title" maxlength="100" placeholder="VD: Giáo trình Giải tích 1 còn mới 90%"></div>
+    <div class="row2">
+      <div class="f"><label for="p-cat">Danh mục</label><select id="p-cat"></select></div>
+      <div class="f"><label for="p-cond">Tình trạng</label><select id="p-cond"><option value="moi">Mới</option><option value="nhumoi">Như mới</option><option value="dadung" selected>Đã sử dụng</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="p-price">Giá bán (đ)</label><input id="p-price" inputmode="numeric" placeholder="0 = cho tặng"></div>
+      <div class="f"><label for="p-area">Khu vực giao dịch</label><input id="p-area" list="areas" maxlength="60" placeholder="VD: Cơ sở Mỹ Tho"></div>
+    </div>
+    <datalist id="areas"></datalist>
+    <div class="f"><label for="p-desc">Mô tả</label><textarea id="p-desc" rows="4" maxlength="2000" placeholder="Tình trạng, lý do bán, phụ kiện kèm theo, thời gian có thể giao…"></textarea></div>
+    <div class="f"><label for="p-contact">SĐT liên hệ</label><input id="p-contact" inputmode="tel" maxlength="13"><small>Người mua sẽ thấy số này để gọi hoặc nhắn Zalo.</small></div>
+    <button class="btn" id="p-submit" type="submit">Đăng tin</button>
+    <p class="msg" id="p-msg" role="status"></p>
+    <p class="f"><small>Tin và ảnh sẽ tự xoá sau 90 ngày. Không đăng hàng cấm, hàng giả, đồ không phải của mình.</small></p>
+  </form>
+</div></div>
+
+<!-- Tin của tôi -->
+<div class="dlg" id="dlg-mine"><div class="box">
+  <button class="x" data-close aria-label="Đóng">✕</button>
+  <h2>Tin của tôi</h2>
+  <p id="mine-who" style="margin:-6px 0 12px;color:var(--muted);font-size:13.5px"></p>
+  <div id="mine-list"></div>
+  <button class="btn ghost" id="btn-logout" type="button" style="margin-top:6px">Đăng xuất</button>
+</div></div>
+
+<!-- Chi tiết tin -->
+<div class="dlg" id="dlg-email"><div class="box">
+  <h3 style="margin:0 0 6px">Bổ sung email</h3>
+  <p style="color:var(--muted);font-size:14px;margin:0 0 12px">Tài khoản của bạn chưa có email. Email dùng để lấy lại mật khẩu và bắt buộc trước khi xem thông tin người bán.</p>
+  <form id="email-form" novalidate><div class="f"><input id="e-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="VD: minh@gmail.com"></div>
+  <button class="btn" type="submit">Lưu email</button><p class="msg" id="e-msg" role="status"></p></form>
+</div></div>
+<div class="dlg" id="dlg-item"><div class="box wide">
+  <button class="x" data-close aria-label="Đóng">✕</button>
+  <div id="item-body"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const API = 'https://script.google.com/macros/s/AKfycbzVqs37MWmJnUKUQVd_R8YDyOvCpoCdDMIGvhUC_ztZsAL0SqnhTUGr3lzejMirPdi6-g/exec';
+  const CATS = [
+    { id: '', ic: '🛍️', name: 'Tất cả' },
+    { id: 'sach', ic: '📚', name: 'Sách, giáo trình' },
+    { id: 'dientu', ic: '📱', name: 'Đồ điện tử' },
+    { id: 'xe', ic: '🛵', name: 'Xe cộ' },
+    { id: 'thoitrang', ic: '👕', name: 'Thời trang' },
+    { id: 'giadung', ic: '🏠', name: 'Đồ gia dụng' },
+    { id: 'thethao', ic: '🏸', name: 'Thể thao' },
+    { id: 'khac', ic: '📦', name: 'Khác' }
+  ];
+  const CONDS = { moi: 'Mới', nhumoi: 'Như mới', dadung: 'Đã sử dụng' };
+  const AREAS = ['Cơ sở Mỹ Tho', 'Cơ sở Thân Cửu Nghĩa', 'TP Mỹ Tho', 'Châu Thành', 'Chợ Gạo', 'Cai Lậy', 'Cái Bè', 'Gò Công', 'Tân Phước', 'Ký túc xá'];
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeImg = u => /^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+=w\d+$/.test(u || '') || /^https:\/\/tgu-confessions\.pages\.dev\/api\/cfs\/anh\/[A-Za-z0-9_-]{16,40}$/.test(u || '') ? u : '';
+  const money = n => n > 0 ? n.toLocaleString('vi-VN') + ' đ' : 'Cho tặng';
+  const ago = iso => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' phút trước';
+    if (s < 86400) return Math.round(s / 3600) + ' giờ trước';
+    if (s < 86400 * 30) return Math.round(s / 86400) + ' ngày trước';
+    return new Date(iso).toLocaleDateString('vi-VN');
+  };
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} }
+  };
+  let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); };
+
+  async function api(payload) {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), credentials: 'omit', redirect: 'follow' });
+    let j; try { j = JSON.parse(await r.text()); } catch { throw new Error('Máy chủ không phản hồi, thử lại sau nhé.'); }
+    if (!j.ok) throw new Error(j.error || 'Có lỗi xảy ra.');
+    return j;
+  }
+
+  let items = [], cat = '', sort = 'new', q = '', areaF = '';
+  let session = store.get('cho_session');
+
+  function renderAuth() {
+    $('#btn-login').textContent = session ? '👤 ' + session.user.name : '👤 Đăng nhập';
+    $('#btn-mine').hidden = !session;
+  }
+
+  /* ---------- hộp thoại ---------- */
+  const open = id => $(id).classList.add('open');
+  const close = id => $(id).classList.remove('open');
+  const DEVICE = (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 150);
+  let afterEmail = null;
+  function needEmail(next) { afterEmail = next || null; open('#dlg-email'); setTimeout(() => $('#e-email').focus(), 50); }
+  $('#email-form').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#e-msg'); m.className = 'msg';
+    const v = $('#e-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { m.textContent = 'Email không hợp lệ.'; m.classList.add('err'); return; }
+    try {
+      const j = await api({ action: 'choSetEmail', token: session.token, email: v, device: DEVICE });
+      session.user = j.user; store.set('cho_session', session); close('#dlg-email'); toast('Đã lưu email');
+      if (afterEmail) { const f = afterEmail; afterEmail = null; f(); }
+    } catch (ex) { m.textContent = ex.message; m.classList.add('err'); }
+  });
+  document.querySelectorAll('.dlg').forEach(d => d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('[data-close]')) d.classList.remove('open');
+  }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.dlg.open').forEach(d => d.classList.remove('open')); });
+
+  /* ---------- hướng dẫn ---------- */
+  $('#g-hide').addEventListener('change', e => e.target.checked ? store.set('cho_guide_hide', 1) : store.del('cho_guide_hide'));
+  const showGuide = () => { $('#g-hide').checked = !!store.get('cho_guide_hide'); open('#dlg-guide'); };
+  $('#btn-guide').addEventListener('click', showGuide);
+  $('#link-guide').addEventListener('click', e => { e.preventDefault(); showGuide(); });
+
+  /* ---------- danh mục + bộ lọc ---------- */
+  $('#cats').innerHTML = CATS.map(c => `<button class="cat" data-c="${c.id}" aria-pressed="${c.id === ''}"><span class="ic">${c.ic}</span>${c.name}</button>`).join('');
+  $('#p-cat').innerHTML = CATS.slice(1).map(c => `<option value="${c.id}">${c.ic} ${c.name}</option>`).join('');
+  $('#areas').innerHTML = AREAS.map(a => `<option value="${a}">`).join('');
+  $('#area-filter').innerHTML += AREAS.map(a => `<option>${a}</option>`).join('');
+
+  $('#cats').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    cat = b.dataset.c;
+    document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('#sort').addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    sort = b.dataset.s;
+    document.querySelectorAll('#sort .tab').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('#search').addEventListener('submit', e => { e.preventDefault(); q = $('#q').value.trim(); areaF = $('#area-filter').value; render(); });
+  $('#q').addEventListener('input', () => { if (!$('#q').value) { q = ''; render(); } });
+
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+
+  function render() {
+    let list = items.filter(i => (!cat || i.category === cat) && (!areaF || i.area === areaF));
+    if (q) { const nq = norm(q); list = list.filter(i => norm(i.title + ' ' + i.description + ' ' + i.area).includes(nq)); }
+    if (sort === 'free') list = list.filter(i => !i.price);
+    if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+    $('#count').textContent = list.length + ' tin';
+    $('#grid').innerHTML = list.map(i => {
+      const img = safeImg(i.images[0]);
+      return `<button class="item" data-id="${esc(i.id)}">
+        <div class="thumb" style="background-image:url('${img}')"><span class="ago">${ago(i.createdAt)}</span>${i.images.length > 1 ? `<span class="n">📷 ${i.images.length}</span>` : ''}</div>
+        <div class="info"><div class="t">${esc(i.title)}</div><div class="cond">${CONDS[i.condition] || ''}</div>
+        <div class="p ${i.price ? '' : 'free'}">${money(i.price)}</div><div class="loc">📍 ${esc(i.area)}</div></div>
+      </button>`;
+    }).join('');
+    const empty = $('#empty');
+    empty.hidden = list.length > 0;
+    empty.innerHTML = items.length
+      ? '<div style="font-size:34px">🔍</div><b>Không có tin phù hợp</b>Thử từ khoá hoặc danh mục khác nhé.'
+      : '<div style="font-size:34px">🛒</div><b>Chợ chưa có món nào</b>Hãy là người đầu tiên đăng bán!';
+  }
+
+  async function load() {
+    $('#grid').innerHTML = Array.from({ length: 10 }, () => '<div class="skel"></div>').join('');
+    try { items = (await api({ action: 'choList' })).items || []; render(); }
+    catch (e) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<b>Không tải được danh sách</b>' + esc(e.message); }
+  }
+
+  /* ---------- chi tiết ---------- */
+  $('#grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    const i = items.find(x => x.id === b.dataset.id); if (!i) return;
+    const imgs = i.images.map(safeImg).filter(Boolean);
+    const c = CATS.find(x => x.id === i.category);
+    const phone = String(i.contact);
+    $('#item-body').innerHTML = `<div class="detail">
+      <div class="gal"><div class="main" id="gmain" style="background-image:url('${imgs[0] || ''}')"></div>
+        <div class="ths">${imgs.map((u, k) => `<button data-g="${k}" aria-pressed="${k === 0}" style="background-image:url('${u}')"></button>`).join('')}</div></div>
+      <div>
+        <h2 class="d-title">${esc(i.title)}</h2>
+        <div class="d-price ${i.price ? '' : 'free'}">${money(i.price)}</div>
+        <div class="chips"><span class="chip">${c ? c.ic + ' ' + c.name : ''}</span><span class="chip">✨ ${CONDS[i.condition] || ''}</span><span class="chip">📍 ${esc(i.area)}</span><span class="chip">🕒 ${ago(i.createdAt)}</span></div>
+        ${i.description ? `<p class="d-desc">${esc(i.description)}</p>` : ''}
+        <div class="seller"><span class="ava">${esc((i.sellerName || '?').trim().charAt(0).toUpperCase())}</span><div><b id="s-name">${esc(i.sellerName)}</b><br><small style="color:var(--muted)">Người bán · SĐT <span id="s-phone">${esc(phone)}</span></small></div></div>
+        <div id="s-acts"><button class="reveal" id="btn-reveal" data-lid="${esc(i.id)}">${session ? '👁 Xem thông tin người bán' : '🔒 Đăng nhập để xem thông tin người bán'}</button>
+        <p class="lock">Để bảo vệ người bán, chỉ thành viên đã đăng nhập mới xem được tên và SĐT đầy đủ. Mỗi lượt xem đều được hệ thống ghi lại.</p></div>
+        <p class="warn">⚠️ Gặp mặt kiểm tra hàng rồi mới trả tiền. Không chuyển khoản đặt cọc cho người lạ.</p>
+      </div></div>`;
+    open('#dlg-item');
+  });
+  async function reveal(lid) {
+    if (!session) return askLogin(() => reveal(lid));
+    if (session.user.needEmail) return needEmail(() => reveal(lid));
+    const b = $('#btn-reveal'); if (b) { b.disabled = true; b.textContent = 'Đang mở…'; }
+    try {
+      const j = await api({ action: 'choReveal', token: session.token, id: lid, device: DEVICE });
+      const ph = String(j.contact).replace(/\D/g, '');
+      $('#s-name').textContent = j.sellerName; $('#s-phone').textContent = ph;
+      $('#s-acts').innerHTML = `<div class="acts"><a class="call" href="tel:${ph}">📞 Gọi điện</a><a class="zalo" href="https://zalo.me/${ph}" target="_blank" rel="noopener">💬 Nhắn Zalo</a></div>`;
+    } catch (ex) {
+      if (/đăng nhập|hết hạn/i.test(ex.message)) { session = null; store.del('cho_session'); renderAuth(); return askLogin(() => reveal(lid)); }
+      toast(ex.message); if (b) { b.disabled = false; b.textContent = '👁 Xem thông tin người bán'; }
+    }
+  }
+  $('#item-body').addEventListener('click', e => {
+    const r = e.target.closest('#btn-reveal'); if (r) return reveal(r.dataset.lid);
+    const b = e.target.closest('[data-g]'); if (!b) return;
+    $('#gmain').style.backgroundImage = b.style.backgroundImage;
+    $('#item-body').querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+
+  /* ---------- đăng nhập / đăng ký ---------- */
+  let mode = 'login', after = null;
+  function setMode(m) {
+    mode = m;
+    $('#auth-mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    document.querySelectorAll('.reg-only').forEach(el => el.hidden = m !== 'register');
+    $('#a-submit').textContent = m === 'register' ? 'Tạo tài khoản' : 'Đăng nhập';
+    $('#a-pass').autocomplete = m === 'register' ? 'new-password' : 'current-password';
+    $('#a-phone-l').textContent = m === 'register' ? 'Số điện thoại' : 'Số điện thoại hoặc email';
+    $('#a-phone').inputMode = m === 'register' ? 'tel' : 'text';
+    $('#a-msg').textContent = '';
+  }
+  $('#auth-mode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); });
+  function askLogin(next) {
+    // Một tài khoản cho cả web: chưa đăng nhập TGU → mở đăng nhập TGU (tự liên kết Chợ)
+    if (window.CCTK && !window.CCTK.user()) { window.CCTK.login(); return; }
+    if (window.CCTK && window.CCTK.user() && !window.CCTK.linked().cho) { window.CCTK.open('lk'); return; }
+    after = next || null; setMode('login'); open('#dlg-auth'); setTimeout(() => $('#a-phone').focus(), 50); }
+
+  $('#auth-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#a-msg'); msg.className = 'msg';
+    const phone = $('#a-phone').value.trim(), pass = $('#a-pass').value;
+    let err = '';
+    const isPhone = /^(0|\+84)\d{9}$/.test(phone.replace(/[\s.-]/g, '')), email = $('#a-email').value.trim();
+    if (mode === 'register' ? !isPhone : (!isPhone && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(phone))) err = mode === 'register' ? 'Số điện thoại phải gồm 10 số, bắt đầu bằng 0.' : 'Nhập số điện thoại hoặc email đã đăng ký.';
+    else if (mode === 'register' && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) err = 'Nhập Gmail/email hợp lệ.';
+    else if (mode === 'register' && $('#a-name').value.trim().length < 2) err = 'Nhập tên hiển thị.';
+    else if (pass.length < 6) err = 'Mật khẩu cần ít nhất 6 ký tự.';
+    else if (mode === 'register' && pass !== $('#a-pass2').value) err = 'Hai mật khẩu chưa khớp.';
+    if (err) { msg.textContent = err; msg.classList.add('err'); return; }
+    const btn = $('#a-submit'); btn.disabled = true; msg.textContent = 'Đang xử lý…';
+    try {
+      const j = await api(mode === 'register'
+        ? { action: 'choRegister', phone, email, name: $('#a-name').value.trim(), password: pass, device: DEVICE }
+        : { action: 'choLogin', phone, password: pass, device: DEVICE });
+      session = { token: j.token, user: j.user }; store.set('cho_session', session);
+      renderAuth(); close('#dlg-auth'); $('#auth-form').reset();
+      toast(mode === 'register' ? '🎉 Tạo tài khoản thành công!' : 'Chào ' + j.user.name + '!');
+      if (j.user.needEmail) { const f = after; after = null; needEmail(f); }
+      else if (after) { const f = after; after = null; f(); }
+    } catch (ex) { msg.textContent = ex.message; msg.classList.add('err'); }
+    finally { btn.disabled = false; }
+  });
+
+  $('#btn-login').addEventListener('click', () => session ? openMine() : askLogin());
+  $('#btn-mine').addEventListener('click', openMine);
+  $('#btn-logout').addEventListener('click', () => { session = null; store.del('cho_session'); renderAuth(); close('#dlg-mine'); toast('Đã đăng xuất'); });
+  function authFail(ex) {
+    if (/đăng nhập/i.test(ex.message)) { session = null; store.del('cho_session'); renderAuth(); }
+    return ex.message;
+  }
+
+  /* ---------- đăng tin ---------- */
+  let photos = [];
+  function renderPics() {
+    $('#pics').innerHTML = photos.map((p, k) => `<div class="pic" style="background-image:url('${p}')">${k === 0 ? '<span class="cover">Ảnh bìa</span>' : ''}<button type="button" data-rm="${k}" aria-label="Xoá ảnh">✕</button></div>`).join('')
+      + (photos.length < 6 ? `<label class="addpic" for="p-files"><div><span>📷</span>Thêm ảnh<br>${photos.length}/6</div></label>` : '');
+  }
+  $('#pics').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { photos.splice(+b.dataset.rm, 1); renderPics(); } });
+
+  function shrink(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        let qy = .82, d = c.toDataURL('image/jpeg', qy);
+        while (d.length > 1.6e6 && qy > .4) { qy -= .12; d = c.toDataURL('image/jpeg', qy); }
+        res(d);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Không đọc được ảnh ' + file.name)); };
+      img.src = url;
+    });
+  }
+  $('#p-files').addEventListener('change', async e => {
+    const files = [...e.target.files].slice(0, 6 - photos.length); e.target.value = '';
+    for (const f of files) { try { photos.push(await shrink(f)); } catch (ex) { toast(ex.message); } }
+    renderPics();
+  });
+  $('#p-price').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 10);
+    e.target.value = d ? Number(d).toLocaleString('vi-VN') : '';
+  });
+
+  function openPost() {
+    if (!session) return askLogin(openPost);
+    if (!$('#p-contact').value) $('#p-contact').value = session.user.phone;
+    $('#p-msg').textContent = ''; renderPics(); open('#dlg-post');
+  }
+  $('#btn-post').addEventListener('click', openPost);
+
+  $('#post-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#p-msg'); msg.className = 'msg';
+    const data = {
+      action: 'choPost', token: session && session.token, images: photos,
+      title: $('#p-title').value.trim(), category: $('#p-cat').value, condition: $('#p-cond').value,
+      price: $('#p-price').value.replace(/\D/g, '') || '0', area: $('#p-area').value.trim(),
+      description: $('#p-desc').value.trim(), contact: $('#p-contact').value.trim()
+    };
+    let err = '';
+    if (!photos.length) err = 'Thêm ít nhất 1 ảnh sản phẩm.';
+    else if (data.title.length < 5) err = 'Tiêu đề cần ít nhất 5 ký tự.';
+    else if (!data.area) err = 'Nhập khu vực giao dịch.';
+    if (err) { msg.textContent = err; msg.classList.add('err'); return; }
+    const btn = $('#p-submit'); btn.disabled = true; msg.textContent = 'Đang tải ảnh và đăng tin… (có thể mất vài chục giây)';
+    try {
+      data.images = await TGUAnh.upAll(photos); // ảnh lưu trên Cloudflare, không qua Google Drive
+      await api(data);
+      photos = []; $('#post-form').reset(); close('#dlg-post');
+      toast('✅ Đã đăng tin! Tin tự xoá sau 90 ngày.'); load();
+    } catch (ex) { msg.textContent = authFail(ex); msg.classList.add('err'); if (!session) { close('#dlg-post'); askLogin(openPost); } }
+    finally { btn.disabled = false; }
+  });
+
+  /* ---------- tin của tôi ---------- */
+  async function openMine() {
+    if (!session) return askLogin(openMine);
+    open('#dlg-mine'); $('#mine-who').textContent = session.user.name + ' · ' + session.user.phone;
+    $('#mine-list').innerHTML = '<p style="color:var(--muted)">Đang tải…</p>';
+    try {
+      const j = await api({ action: 'choMine', token: session.token });
+      const B = { active: ['Đang bán', 'b-active'], sold: ['Đã bán', 'b-sold'], expired: ['Hết hạn', 'b-expired'] };
+      $('#mine-list').innerHTML = j.items.length ? j.items.map(i => {
+        const [lb, cls] = B[i.status] || B.active;
+        const left = Math.max(0, Math.ceil((new Date(i.expiresAt) - Date.now()) / 864e5));
+        return `<div class="mine"><div class="im" style="background-image:url('${safeImg(i.images[0])}')"></div>
+          <div class="tx"><b>${esc(i.title)}</b><span class="badge ${cls}">${lb}</span><small>${money(i.price)}${i.status !== 'expired' ? ' · còn ' + left + ' ngày' : ''}</small></div>
+          <div class="mb">${i.status === 'active' ? `<button data-st="sold" data-id="${esc(i.id)}">✔ Đã bán</button>` : ''}
+          ${i.status === 'sold' ? `<button data-st="active" data-id="${esc(i.id)}">↺ Bán lại</button>` : ''}
+          <button class="del" data-st="deleted" data-id="${esc(i.id)}">🗑 Xoá</button></div></div>`;
+      }).join('') : '<p style="color:var(--muted)">Bạn chưa đăng tin nào.</p>';
+    } catch (ex) { $('#mine-list').innerHTML = `<p class="msg err">${esc(authFail(ex))}</p>`; }
+  }
+  $('#mine-list').addEventListener('click', async e => {
+    const b = e.target.closest('[data-st]'); if (!b) return;
+    if (b.dataset.st === 'deleted' && b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Bấm lần nữa để xoá'; return; }
+    b.disabled = true;
+    try { await api({ action: 'choStatus', token: session.token, id: b.dataset.id, status: b.dataset.st }); toast('Đã cập nhật'); openMine(); load(); }
+    catch (ex) { toast(authFail(ex)); b.disabled = false; }
+  });
+
+  /* ---------- khởi động: chỉ chạy khi admin đã mở chợ ---------- */
+  function start() {
+    renderAuth(); renderPics(); load();
+    if (!store.get('cho_guide_hide')) showGuide();
+  }
+  const gate = document.getElementById('fgate');
+  function closed(msg) {
+    document.getElementById('fg-tag').textContent = 'Chưa mở';
+    document.getElementById('fg-p').textContent = msg;
+    document.getElementById('fg-a').style.display = 'inline-block';
+  }
+  api({ action: 'features' })
+    .then(j => { if (j.features && j.features.cho) { gate.remove(); start(); } else closed('Tính năng này chưa được mở. Bạn quay lại sau nhé!'); })
+    .catch(() => closed('Không kiểm tra được trạng thái, bạn tải lại trang sau ít phút nhé.'));
+})();
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/congcu/tai-khoan.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giải đấu — TGU Confessions</title>
+<meta name="description" content="Giải đấu game và thể thao dành cho tất cả sinh viên Đại học Tiền Giang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0a16; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07); --ink:#f3eefb; --muted:#a69cb8; --line:rgba(255,255,255,.1);
+    --gold1:#fde68a; --gold2:#f59e0b; --gold:linear-gradient(120deg,#fde68a,#f59e0b 55%,#f97316);
+    --esport1:#818cf8; --esport2:#e879f9; --sport1:#34d399; --sport2:#22d3ee;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.55}
+  body{background:radial-gradient(900px 520px at 85% -10%,rgba(245,158,11,.22),transparent 60%),radial-gradient(800px 520px at 0% 10%,rgba(139,92,246,.26),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 70px}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;gap:12px;align-items:center;text-decoration:none}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px -8px rgba(245,158,11,.7)}
+  .brand b{display:block;font-size:17px;font-weight:800}
+  .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;text-decoration:none;transition:.15s}
+  .btn:hover{background:var(--card2);border-color:rgba(255,255,255,.3)}
+  .btn.gold{background:var(--gold);color:#1a1024;border-color:transparent}
+  .btn.gold:hover{filter:brightness(1.07)}
+
+  .hero{text-align:center;padding:56px 0 30px}
+  .trophy{font-size:64px;line-height:1;filter:drop-shadow(0 12px 30px rgba(245,158,11,.55));animation:float 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .tag{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold1)}
+  h1{margin:8px 0 10px;font-size:clamp(36px,7vw,64px);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+  .goldtext{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:620px;margin:0 auto;color:#cfc7dd;font-size:clamp(15px,2vw,17px)}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .pill{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:#ddd5ea}
+
+  .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0 30px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+  .tab[aria-pressed="true"]{background:var(--gold);color:#1a1024;border-color:transparent}
+
+  section{margin-top:38px}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  h2{margin:0;font-size:22px;font-weight:800}
+  .sec-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{position:relative;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);padding:18px;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+  .card.esport{--c1:var(--esport1);--c2:var(--esport2)}
+  .card.sport{--c1:var(--sport1);--c2:var(--sport2)}
+  .t-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .kind{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c1)}
+  .status{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .st-open{background:rgba(52,211,153,.15);color:#6ee7b7}
+  .st-live{background:rgba(251,113,133,.16);color:#fda4af}
+  .st-soon{background:rgba(253,224,71,.14);color:#fde047}
+  .st-done{background:rgba(255,255,255,.08);color:var(--muted)}
+  .card h3{margin:0 0 4px;font-size:18px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:12px 0 14px;font-size:13.5px;color:#d7cfe4}
+  .meta span:nth-child(odd){color:var(--muted)}
+  .card .btn{width:100%;justify-content:center}
+
+  .empty{border:1.5px dashed rgba(255,255,255,.18);border-radius:var(--radius);padding:34px 20px;text-align:center;color:#cfc7dd;background:rgba(255,255,255,.02)}
+  .empty b{display:block;font-size:18px;color:var(--ink);margin:8px 0 4px}
+
+  .disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .d{border-radius:18px;padding:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+  .d:hover{transform:translateY(-3px)}
+  .d .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+  .d.esport{--c1:var(--esport1);--c2:var(--esport2)}
+  .d.sport{--c1:var(--sport1);--c2:var(--sport2)}
+  .d b{font-size:15px}
+  .d small{color:var(--muted);font-size:12.5px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{border-radius:var(--radius);padding:18px;background:var(--card);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1024;font-weight:900;margin-bottom:10px}
+  .step b{display:block;margin-bottom:4px}
+  .step p{margin:0;color:#cfc7dd;font-size:14px}
+
+  .rules{border-radius:var(--radius);padding:20px 22px;background:var(--card);border:1px solid var(--line)}
+  .rules ul{margin:0;padding-left:20px;color:#d7cfe4}
+  .rules li{margin:6px 0}
+
+  .cta{margin-top:40px;border-radius:26px;padding:28px;text-align:center;background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(139,92,246,.18));border:1px solid rgba(245,158,11,.35)}
+  .cta h2{margin-bottom:6px}
+  .cta p{margin:0 auto 16px;color:#d7cfe4;max-width:560px}
+  .reg{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:var(--radius);padding:22px;background:var(--card);border:1px solid rgba(245,158,11,.35);box-shadow:0 20px 50px -30px rgba(245,158,11,.6)}
+  @media (max-width:640px){.reg{grid-template-columns:1fr;padding:18px}}
+  .reg .full{grid-column:1/-1}
+  .f label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .f input,.f select,.f textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);font:inherit;font-size:15px;outline:none}
+  .f select option,.f select optgroup{background:#1b1426;color:var(--ink)}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold2)}
+  .f .bad{border-color:#fb7185;background:rgba(251,113,133,.1)}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);cursor:pointer;font-weight:600;color:var(--ink);margin:0}
+  .seg label:has(input:checked){border-color:var(--gold2);background:rgba(245,158,11,.14)}
+  .f .seg input{accent-color:#f59e0b;width:auto;padding:0;margin:0;flex:none}
+  .f .seg label{white-space:nowrap}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#d7cfe4;cursor:pointer}
+  .agree input{margin-top:3px;accent-color:#f59e0b;width:16px;height:16px;flex:none}
+  .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .actions .btn{font-size:15px;padding:12px 22px;cursor:pointer}
+  .actions .btn:disabled{opacity:.6;cursor:wait}
+  .msg{font-weight:700;font-size:14px}
+  .msg.ok{color:#6ee7b7}.msg.err{color:#fda4af}
+  [hidden]{display:none!important}
+
+  /* ===== Chế độ SÁNG ===== */
+  html[data-kvmode=light]{--bg:#f7f5fb;--card:#ffffff;--card2:#f1edf8;--ink:#1d1530;--muted:#625a75;--line:rgba(40,25,80,.12);--gold1:#b45309;color-scheme:light}
+  html[data-kvmode=light] body{background:radial-gradient(900px 520px at 85% -10%,rgba(245,158,11,.16),transparent 60%),radial-gradient(800px 520px at 0% 10%,rgba(139,92,246,.14),transparent 60%),var(--bg)}
+  html[data-kvmode=light] .btn:hover{border-color:rgba(40,25,80,.25)}
+  html[data-kvmode=light] .hero p,html[data-kvmode=light] .step p,html[data-kvmode=light] .empty,html[data-kvmode=light] .cta p{color:#4a4260}
+  html[data-kvmode=light] .pill{color:#3d3552}
+  html[data-kvmode=light] .meta,html[data-kvmode=light] .rules ul,html[data-kvmode=light] .agree{color:#3d3552}
+  html[data-kvmode=light] .empty{border-color:rgba(40,25,80,.18);background:#fff}
+  html[data-kvmode=light] .st-open{background:rgba(16,185,129,.14);color:#047857} html[data-kvmode=light] .st-live{background:rgba(244,63,94,.12);color:#be123c} html[data-kvmode=light] .st-soon{background:rgba(234,179,8,.16);color:#854d0e}
+  html[data-kvmode=light] .f input,html[data-kvmode=light] .f select,html[data-kvmode=light] .f textarea,html[data-kvmode=light] .seg label{background:#fff}
+  html[data-kvmode=light] .f select option,html[data-kvmode=light] .f select optgroup{background:#fff}
+  html[data-kvmode=light] .msg.ok{color:#047857} html[data-kvmode=light] .msg.err{color:#be123c}
+  html[data-kvmode=light] .kind{filter:brightness(.7)}
+</style>
+
+<style id="m-opt">
+html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video,canvas{max-width:100%}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+  button,a.btn,.btn{touch-action:manipulation}
+}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="TGU Confession"><meta name="application-name" content="TGU Confession">
+<script src="/theme.js"></script>
+</head>
+<body>
+<div id="fgate" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(ellipse at 20% 10%,#312454 0,transparent 50%),#0e0a16;color:#f3eefb;font-family:system-ui,-apple-system,Segoe UI,sans-serif">
+  <div style="max-width:460px"><div id="fg-ico" style="font-size:46px">🏆</div><div id="fg-tag" style="margin:12px 0 4px;color:#c4b5fd;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase">Đang kiểm tra…</div><h1 style="margin:4px 0 10px;font-size:30px">Giải đấu</h1><p id="fg-p" style="color:#c4c0d4;line-height:1.7;margin:0 0 20px"></p><a id="fg-a" href="/" style="display:none;padding:11px 20px;border-radius:99px;color:#0b0a14;font-weight:800;text-decoration:none;background:linear-gradient(90deg,#c4b5fd,#f9a8d4)">← Về trang confession</a></div>
+</div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <span class="logo">🏆</span>
+      <span><b>TGU CFS</b><small>Giải đấu sinh viên</small></span>
+    </a>
+    <span id="tkHost" style="display:inline-flex;margin-left:auto;margin-right:8px"></span>
+    <a class="btn" href="/">← Về trang confession</a>
+  </header>
+
+  <section class="hero" style="margin-top:0">
+    <div class="trophy">🏆</div>
+    <div class="tag">Đấu trường sinh viên TGU</div>
+    <h1><span class="goldtext">Giải đấu</span></h1>
+    <p>Nơi diễn ra các cuộc thi <b>game</b> và <b>thể thao</b> dành cho <b>tất cả sinh viên Đại học Tiền Giang</b>. Lập đội, đăng ký, thi đấu hết mình và giao lưu với bạn bè các khoa.</p>
+    <div class="pills">
+      <span class="pill">🎓 Mọi khoa, mọi khóa</span>
+      <span class="pill">🎮 Esports</span>
+      <span class="pill">⚽ Thể thao</span>
+      <span class="pill">🤝 Fair-play</span>
+    </div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="Lọc theo loại">
+    <button class="tab" data-f="all" aria-pressed="true">Tất cả</button>
+    <button class="tab" data-f="esport" aria-pressed="false">🎮 Esports</button>
+    <button class="tab" data-f="sport" aria-pressed="false">⚽ Thể thao</button>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <div><h2>Các giải đấu</h2><p>Đang mở đăng ký, đang diễn ra và sắp tới</p></div>
+    </div>
+    <div class="grid" id="tournaments"></div>
+    <div class="empty" id="empty" hidden>
+      <div style="font-size:34px">📣</div>
+      <b>Mùa giải đầu tiên sắp được công bố</b>
+      Lịch thi đấu và link đăng ký sẽ xuất hiện tại đây. Theo dõi trang confession để không bỏ lỡ nhé!
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>Bộ môn</h2><p>Các nội dung dự kiến tổ chức</p></div></div>
+    <div class="disc" id="disciplines"></div>
+  </section>
+
+  <section id="dang-ky" hidden>
+    <div class="sec-head"><div><h2>📝 Đăng ký tham gia</h2><p>Chọn giải đang mở đăng ký và điền thông tin bên dưới</p></div></div>
+    <form class="reg" id="reg" novalidate>
+      <div class="f full">
+        <label for="r-event">Giải / bộ môn *</label>
+        <select id="r-event" name="event" required></select>
+      </div>
+      <div class="f full">
+        <label>Hình thức *</label>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="mode" value="solo" checked> 👤 Cá nhân</label>
+          <label><input type="radio" name="mode" value="team"> 👥 Theo đội</label>
+        </div>
+      </div>
+      <div class="f"><label for="r-name">Họ và tên *</label><input id="r-name" name="name" maxlength="80" autocomplete="name" required></div>
+      <div class="f"><label for="r-sid">MSSV *</label><input id="r-sid" name="studentId" maxlength="20" inputmode="numeric" required></div>
+      <div class="f"><label for="r-class">Lớp / khoa *</label><input id="r-class" name="klass" maxlength="60" placeholder="VD: DHCNTT25A" required></div>
+      <div class="f"><label for="r-phone">SĐT / Zalo *</label><input id="r-phone" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" required></div>
+      <div class="f full team-only" hidden><label for="r-team">Tên đội *</label><input id="r-team" name="team" maxlength="60"></div>
+      <div class="f full team-only" hidden><label for="r-members">Thành viên (mỗi dòng: Họ tên – MSSV)</label><textarea id="r-members" name="members" rows="4" maxlength="600" placeholder="Nguyễn Văn A – 0123456789&#10;Trần Thị B – 0123456790"></textarea></div>
+      <div class="f full"><label for="r-note">Ghi chú</label><input id="r-note" name="note" maxlength="300" placeholder="Tên in-game, rank, vị trí sở trường, thời gian rảnh…"></div>
+      <label class="agree full"><input type="checkbox" id="r-agree" required> Tôi là sinh viên Đại học Tiền Giang và đồng ý để ban tổ chức dùng thông tin trên để liên hệ về giải đấu.</label>
+      <div class="full actions">
+        <button class="btn gold" type="submit" id="r-submit">Gửi đăng ký →</button>
+        <span class="msg" id="r-msg" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>Cách tham gia</h2></div></div>
+    <div class="steps">
+      <div class="step"><b>Chọn giải</b><p>Xem giải đang mở đăng ký ở trên, đọc kỹ thể thức, thời gian và số lượng đội.</p></div>
+      <div class="step"><b>Đăng ký</b><p>Bấm “Đăng ký” trên thẻ giải, điền thông tin cá nhân hoặc đội trước hạn chót.</p></div>
+      <div class="step"><b>Thi đấu</b><p>Có mặt đúng giờ, thi đấu fair-play. Kết quả và đội vô địch được cập nhật tại đây.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>Luật chung</h2></div></div>
+    <div class="rules">
+      <ul>
+        <li>Dành cho sinh viên đang học tại Đại học Tiền Giang; có thể được yêu cầu xuất trình thẻ sinh viên.</li>
+        <li>Thi đấu trung thực: không gian lận, không dùng phần mềm thứ ba, không thuê người chơi hộ.</li>
+        <li>Tôn trọng đối thủ, trọng tài và ban tổ chức; không xúc phạm, không gây gổ.</li>
+        <li>Đến muộn quá thời gian quy định của từng giải sẽ bị xử thua.</li>
+        <li>Mỗi giải có thể có luật riêng; khi có khác biệt, luật riêng của giải được ưu tiên.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Muốn có bộ môn bạn thích?</h2>
+    <p>Đề xuất game, môn thể thao hoặc muốn cùng tổ chức một giải? Gửi ẩn danh cho admin qua trang confession.</p>
+    <a class="btn gold" href="/#gui-cfs">Gửi đề xuất →</a>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   DANH SÁCH GIẢI ĐẤU — chỉ cần thêm/sửa trong mảng này rồi đưa lên lại.
+   type:   'esport' hoặc 'sport'
+   status: 'open' (mở đăng ký) | 'live' (đang diễn ra) | 'soon' (sắp mở) | 'done' (đã kết thúc)
+   link:   link đăng ký (Google Form...), để '' nếu chưa có
+   Ví dụ:
+   { name: 'Giải Liên Quân TGU mùa 1', type: 'esport', game: 'Liên Quân Mobile',
+     time: '01/12 – 15/12/2026', format: '5v5, loại trực tiếp', slots: '32 đội',
+     prize: 'Cúp + quà', status: 'open', link: 'https://forms.gle/...' },
+   ===================================================================== */
+let TOURNAMENTS = [];   /* admin đăng ở trang Quản trị → tab 🏆 Giải đấu */
+
+const DISCIPLINES = [
+  { type: 'esport', ico: '⚔️', name: 'Liên Quân Mobile', note: 'MOBA 5v5' },
+  { type: 'esport', ico: '🪂', name: 'PUBG Mobile', note: 'Battle royale theo đội' },
+  { type: 'esport', ico: '🎯', name: 'Valorant', note: 'FPS chiến thuật 5v5' },
+  { type: 'esport', ico: '⚽', name: 'EA Sports FC', note: 'Bóng đá điện tử 1v1' },
+  { type: 'esport', ico: '🐉', name: 'Tốc Chiến', note: 'MOBA 5v5' },
+  { type: 'sport', ico: '⚽', name: 'Bóng đá', note: 'Sân 5 – sân 7' },
+  { type: 'sport', ico: '🏸', name: 'Cầu lông', note: 'Đơn, đôi nam nữ' },
+  { type: 'sport', ico: '🏐', name: 'Bóng chuyền', note: 'Nam, nữ' },
+  { type: 'sport', ico: '🏓', name: 'Bóng bàn', note: 'Đơn, đôi' },
+  { type: 'sport', ico: '♟️', name: 'Cờ vua', note: 'Cờ nhanh' }
+];
+
+const STATUS = { open: ['Mở đăng ký', 'st-open'], live: ['Đang diễn ra', 'st-live'], soon: ['Sắp mở', 'st-soon'], done: ['Đã kết thúc', 'st-done'] };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+let filter = 'all';
+
+function render() {
+  const show = x => filter === 'all' || x.type === filter;
+  const order = { live: 0, open: 1, soon: 2, done: 3 };
+  const list = TOURNAMENTS.filter(show).sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+  document.getElementById('tournaments').innerHTML = list.map(t => {
+    const [label, cls] = STATUS[t.status] || STATUS.soon;
+    const url = safeUrl(t.link);
+    const row = (k, v) => v ? `<span>${k}</span><span>${esc(v)}</span>` : '';
+    const action = t.status === 'open'
+      ? `<button class="btn gold" type="button" data-reg="${esc(t.name)}">Đăng ký →</button>`
+      : url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Xem chi tiết</a>` : '';
+    return `<article class="card ${t.type === 'sport' ? 'sport' : 'esport'}">
+      <div class="t-top"><span class="kind">${t.type === 'sport' ? '⚽ Thể thao' : '🎮 Esports'}</span><span class="status ${cls}">${label}</span></div>
+      <h3>${esc(t.name)}</h3>
+      ${safeUrl(t.image) ? `<img src="${esc(t.image)}" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0">` : ''}
+      <div class="meta">${row('Bộ môn', t.game)}${row('Thời gian', t.time)}${row('Thể thức', t.format)}${row('Số lượng', t.slots)}${row('Giải thưởng', t.prize)}</div>
+      ${t.description ? `<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">Thể lệ &amp; thông tin chi tiết</summary><p style="white-space:pre-wrap;margin:8px 0 0;line-height:1.6">${esc(t.description)}</p></details>` : ''}
+      ${t.status === 'open' && url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" style="margin-bottom:6px">Xem chi tiết</a>` : ''}
+      ${action}
+    </article>`;
+  }).join('');
+  document.getElementById('empty').hidden = list.length > 0;
+  document.getElementById('disciplines').innerHTML = DISCIPLINES.filter(show).map(d =>
+    `<div class="d ${d.type}"><span class="ico">${d.ico}</span><b>${esc(d.name)}</b><small>${esc(d.note)}</small></div>`).join('');
+}
+
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+});
+render();
+
+/* ============================ FORM ĐĂNG KÝ ============================ */
+const API = 'https://script.google.com/macros/s/AKfycbzVqs37MWmJnUKUQVd_R8YDyOvCpoCdDMIGvhUC_ztZsAL0SqnhTUGr3lzejMirPdi6-g/exec';
+const form = document.getElementById('reg'), sel = document.getElementById('r-event'), msg = document.getElementById('r-msg');
+
+function fillEvents() {
+  const open = TOURNAMENTS.filter(t => t.status === 'open');
+  const og = (label, items) => items.length ? `<optgroup label="${label}">${items.join('')}</optgroup>` : '';
+  sel.innerHTML = `<option value="">— Chọn giải —</option>`
+    + open.map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
+  /* Chỉ hiện form khi admin đã đăng ít nhất 1 giải "Mở đăng ký" */
+  document.getElementById('dang-ky').hidden = !open.length;
+  document.querySelectorAll('a[href="#dang-ky"]').forEach(a => a.hidden = !open.length);
+  if (open.length === 1) sel.value = open[0].name;
+}
+fillEvents();
+fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'tourneyList' }), credentials: 'omit', redirect: 'follow' })
+  .then(r => r.json()).then(j => { if (j && j.ok) { TOURNAMENTS = j.items || []; render(); fillEvents(); } }).catch(() => {});
+
+document.getElementById('tournaments').addEventListener('click', e => {
+  const b = e.target.closest('[data-reg]'); if (!b) return;
+  sel.value = b.dataset.reg;
+  document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const isTeam = () => form.elements.mode.value === 'team';
+form.addEventListener('change', e => {
+  if (e.target.name === 'mode') form.querySelectorAll('.team-only').forEach(el => el.hidden = !isTeam());
+});
+
+function check() {
+  const v = id => document.getElementById(id).value.trim();
+  const rules = [
+    ['r-event', v('r-event') !== '', 'Chọn giải hoặc bộ môn.'],
+    ['r-name', v('r-name').length >= 2, 'Nhập họ và tên.'],
+    ['r-sid', /^[A-Za-z0-9]{4,20}$/.test(v('r-sid').replace(/\s+/g, '')), 'MSSV không hợp lệ.'],
+    ['r-class', v('r-class').length >= 2, 'Nhập lớp hoặc khoa.'],
+    ['r-phone', /^[0-9+ .()-]{8,20}$/.test(v('r-phone')), 'Số điện thoại / Zalo không hợp lệ.'],
+    ['r-team', !isTeam() || v('r-team').length >= 2, 'Nhập tên đội.'],
+  ];
+  form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+  for (const [id, ok, text] of rules) {
+    if (!ok) { const el = document.getElementById(id); el.classList.add('bad'); el.focus(); return text; }
+  }
+  if (!document.getElementById('r-agree').checked) return 'Bạn cần đánh dấu ô xác nhận ở cuối form.';
+  return '';
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = check();
+  msg.className = 'msg';
+  if (err) { msg.textContent = err; msg.classList.add('err'); return; }
+  const btn = document.getElementById('r-submit');
+  btn.disabled = true; msg.textContent = 'Đang gửi…';
+  const data = {
+    action: 'tourneyRegister', event: sel.value, mode: form.elements.mode.value,
+    name: form.elements.name.value, studentId: form.elements.studentId.value, klass: form.elements.klass.value, phone: form.elements.phone.value,
+    team: isTeam() ? form.elements.team.value : '', members: isTeam() ? form.elements.members.value : '', note: form.elements.note.value
+  };
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), credentials: 'omit', redirect: 'follow' });
+    const j = JSON.parse(await r.text());
+    if (!j.ok) throw new Error(j.error || 'Không gửi được, thử lại nhé.');
+    msg.textContent = '✓ Đăng ký thành công! Ban tổ chức sẽ liên hệ qua SĐT/Zalo của bạn.';
+    msg.classList.add('ok');
+    const keep = sel.value; form.reset(); sel.value = keep;
+    form.querySelectorAll('.team-only').forEach(el => el.hidden = true);
+  } catch (ex) {
+    msg.textContent = (ex && ex.message && !/JSON|fetch/i.test(ex.message)) ? ex.message : 'Không kết nối được máy chủ, thử lại sau ít phút.';
+    msg.classList.add('err');
+  } finally { btn.disabled = false; }
+});
+</script>
+<script>
+/* Trang chỉ mở khi admin đã bật tiện ích này trong Cài đặt */
+(function () {
+  var gate = document.getElementById('fgate');
+  function closed(msg) {
+    document.getElementById('fg-tag').textContent = 'Chưa mở';
+    document.getElementById('fg-p').textContent = msg;
+    document.getElementById('fg-a').style.display = 'inline-block';
+  }
+  fetch("https://script.google.com/macros/s/AKfycbzVqs37MWmJnUKUQVd_R8YDyOvCpoCdDMIGvhUC_ztZsAL0SqnhTUGr3lzejMirPdi6-g/exec", { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'features' }), credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var j = JSON.parse(t);
+      if (j && j.ok && j.features && j.features["giaidau"]) gate.remove();
+      else closed('Tính năng này chưa được mở. Bạn quay lại sau nhé!');
+    })
+    .catch(function () { closed('Không kiểm tra được trạng thái, bạn tải lại trang sau ít phút nhé.'); });
+})();
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/congcu/tai-khoan.js" defer></script>
+</body>
+</html>

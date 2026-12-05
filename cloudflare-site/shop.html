@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiệm Tạp Hóa Công Nghệ — TGU</title>
+<meta name="theme-color" content="#0e0a16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+
+<base target="_self">
+
+<meta charset="utf-8">
+
+<meta name="referrer" content="no-referrer">
+
+<meta name="theme-color" content="#f6f6fb">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be&#43;Vietnam&#43;Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6fb;--bg2:#ffffff;--card:#ffffff;--card2:#fafafe;--text:#12121a;--muted:#6b6b80;--line:#e7e7f0;--line2:#d6d6e4;
+  --pri:#7c3aed;--pri2:#ec4899;--acc:#06b6d4;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;
+  --grad:linear-gradient(135deg,#7c3aed,#c026d3 55%,#ec4899);
+  --ring:0 0 0 4px rgba(124,58,237,.18);
+  --sh-sm:0 1px 2px rgba(16,16,40,.05),0 4px 10px -4px rgba(16,16,40,.08);
+  --shadow:0 14px 34px -16px rgba(40,20,90,.25);
+  --sh-lg:0 30px 70px -24px rgba(40,20,90,.40);
+  --r:18px;--glass:rgba(255,255,255,.72);--spot:rgba(124,58,237,.10);
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme=dark]{
+  --bg:#09090f;--bg2:#101018;--card:#13131d;--card2:#181824;--text:#ededf6;--muted:#9a9ab3;--line:#23233a;--line2:#30304c;
+  --sh-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 14px 34px -16px rgba(0,0,0,.7);--sh-lg:0 30px 70px -24px rgba(0,0,0,.8);
+  --glass:rgba(12,12,20,.72);--spot:rgba(168,85,247,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(600px 400px at 0% 0%,rgba(124,58,237,.08),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(236,72,153,.07),transparent 70%)}
+::selection{background:rgba(124,58,237,.25)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:10px}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+kbd{font-family:inherit;font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:var(--card2);color:var(--muted)}
+
+ 
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+ 
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:11px 20px;border-radius:12px;font-weight:600;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-sm);transition:transform .25s var(--spring),box-shadow .25s,background .25s,border-color .25s,opacity .2s;white-space:nowrap;user-select:none}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line2)}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--grad);background-size:160% 160%;color:#fff;border:0;box-shadow:0 10px 24px -10px rgba(124,58,237,.7);animation:gshift 6s ease infinite}
+.btn.pri:hover{box-shadow:0 16px 30px -10px rgba(236,72,153,.6)}
+@keyframes gshift{50%{background-position:100% 50%}}
+.btn.ghost{background:transparent;box-shadow:none;border-color:transparent}
+.btn.ghost:hover{background:var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.lg{padding:14px 26px;font-size:16px;border-radius:14px}
+.btn.danger{color:var(--err)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.icon-btn{position:relative;overflow:hidden;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .3s var(--spring),border-color .2s,box-shadow .2s;flex:none;font-size:17px}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:var(--sh-sm)}
+.icon-btn:active{transform:scale(.9)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+ 
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;position:relative}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);outline:none;transition:border .2s,box-shadow .2s,background .2s}
+.input:hover{border-color:var(--line2)}
+.input:focus{border-color:var(--pri);box-shadow:var(--ring);background:var(--card)}
+.input.bad{border-color:var(--err);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+textarea.input{resize:vertical;min-height:84px}
+select.input{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pw-wrap{position:relative}
+.pw-wrap .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:16px;padding:6px;border-radius:8px}
+.meter{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;border-radius:5px;transition:width .4s var(--ease),background .4s}
+.check-row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;user-select:none}
+.check-row input{appearance:none;flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line2);display:grid;place-items:center;cursor:pointer;transition:all .25s var(--spring);margin-top:1px}
+.check-row input:checked{background:var(--grad);border-color:transparent;transform:scale(1.08)}
+.check-row input:checked::after{content:'✓';color:#fff;font-size:13px;font-weight:800}
+.switch{position:relative;width:46px;height:26px;display:inline-block;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--line2);border-radius:26px;cursor:pointer;transition:.3s}
+.switch span::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.35s var(--spring);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span::before{transform:translateX(20px)}
+
+ 
+.chip{position:relative;overflow:hidden;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:14px;transition:color .3s,border-color .3s,transform .25s var(--spring);white-space:nowrap}
+.chip:hover{border-color:var(--pri);transform:translateY(-1px)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.chip .c{opacity:.7;font-size:12px;margin-left:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-pending{background:rgba(245,158,11,.14);color:#d97706}
+.st-paid{background:rgba(6,182,212,.14);color:#0891b2}
+.st-delivered{background:rgba(16,185,129,.14);color:#059669}
+.st-warranty{background:rgba(124,58,237,.14);color:#8b5cf6}
+.st-cancelled{background:rgba(107,114,128,.16);color:#6b7280}
+.st-refunded{background:rgba(239,68,68,.14);color:#dc2626}
+.st-pending::before{animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+ 
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm)}
+.spot{position:relative;isolation:isolate}
+.spot::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 60%)}
+.spot:hover::before{opacity:1}
+.tilt{transition:transform .2s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12px;font-weight:500;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;animation:tipIn .2s var(--ease);z-index:60}
+@keyframes tipIn{from{opacity:0;transform:translate(-50%,4px)}}
+
+ 
+.overlay{position:fixed;inset:0;background:rgba(8,8,18,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;width:min(540px,calc(100% - 28px));max-height:calc(100% - 40px);overflow:auto;overscroll-behavior:contain;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:28px;z-index:100;box-shadow:var(--sh-lg);
+  transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:transform .45s var(--spring),opacity .25s}
+.modal.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.modal.wide{width:min(780px,calc(100% - 28px))}
+.modal h3{font-size:22px;margin-bottom:6px;padding-right:40px;line-height:1.3}
+.modal .x{position:absolute;right:16px;top:16px;z-index:2}
+.grab{display:none}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .5s var(--spring);display:flex;flex-direction:column;box-shadow:var(--sh-lg)}
+.drawer.show{transform:none}
+.modal.ask{width:min(400px,calc(100% - 28px));text-align:center;z-index:120}
+.ask-ic{font-size:44px;margin-bottom:6px;animation:bob2 2s ease-in-out infinite}
+.ask .muted{margin:8px 0 20px}
+.ask-b{display:flex;gap:10px}.ask-b .btn{flex:1}
+@keyframes bob2{50%{transform:translateY(-6px) rotate(6deg)}}
+@media (max-width:640px){
+  .modal{left:0;top:auto;bottom:0;width:100%!important;max-height:92vh;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s var(--ease)}
+  .modal.show{transform:none}
+  .grab{display:block;width:44px;height:5px;border-radius:5px;background:var(--line2);margin:-8px auto 14px;cursor:grab;touch-action:none}
+  .grab::after{content:'';display:block;height:30px;margin-top:-12px}
+}
+
+ 
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column-reverse;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{pointer-events:auto;cursor:pointer;position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;font-size:14px;box-shadow:var(--sh-lg);animation:toastIn .5s var(--spring)}
+.toast::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--grad);transform-origin:left;animation:tbar 3.5s linear forwards}
+.toast.err{background:var(--err);color:#fff}.toast.err::after{background:rgba(255,255,255,.5)}
+.toast.ok{background:var(--ok);color:#fff}.toast.ok::after{background:rgba(255,255,255,.5)}
+.toast.out{animation:toastOut .3s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes tbar{to{transform:scaleX(0)}}
+@media (max-width:880px){#toasts{bottom:86px}}
+
+ 
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skeleton{background:linear-gradient(90deg,var(--line) 25%,var(--card2) 50%,var(--line) 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r)}
+@keyframes sk{to{background-position:-200% 0}}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:200;pointer-events:none}
+
+ 
+.reveal{opacity:1!important;visibility:visible!important;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.motion-ready .reveal,.motion-ready .reveal.l,.motion-ready .reveal.s{opacity:1!important;visibility:visible!important;transform:none}
+.motion-ready .reveal.in{opacity:1!important;visibility:visible!important;transform:none}
+ 
+.hero,.marq,section,footer,#cats,#grid,.hero-copy,.sec-h{visibility:visible!important;opacity:1!important}
+
+ 
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.sort{cursor:pointer;user-select:none}.tbl th.sort:hover{color:var(--text)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr{transition:background .2s;animation:rowIn .4s var(--ease) backwards}
+.tbl tbody tr:hover{background:rgba(124,58,237,.05)}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}}
+.tbl-wrap{overflow-x:auto}
+
+ 
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}
+.tl-i{position:relative;padding-bottom:14px;font-size:14px;animation:rowIn .4s var(--ease) backwards}
+.tl-i::before{content:'';position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg2)}
+.pre{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px dashed var(--line2);padding:14px;border-radius:12px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .e{font-size:54px;display:block;margin-bottom:10px;animation:bob2 3s ease-in-out infinite}
+mark{background:rgba(236,72,153,.2);color:inherit;border-radius:4px;padding:0 2px}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+ 
+.prod{min-height:260px;content-visibility:auto;contain-intrinsic-size:280px;transition:transform .32s var(--ease),box-shadow .32s,border-color .32s}
+.prod:hover{transform:translateY(-5px)}
+.prod .ic{position:relative;overflow:hidden;flex:none}
+.prod-image,.pd-image{width:100%;height:100%;object-fit:cover;display:block}
+.prod-fallback{display:none}
+.prod-image:not([src]),.prod-image[src=""]{display:none}
+.pd-hero .ic{position:relative;overflow:hidden}
+.pd-hero .ic span{display:none}
+.product-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0}
+.product-gallery a{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card2);transition:transform .25s var(--spring),box-shadow .25s}
+.product-gallery a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-gallery img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod{padding:13px;min-height:250px}.prod h4{font-size:14px}.prod .ic{width:48px;height:48px;font-size:25px}.price b{font-size:17px}.prod .desc{font-size:12px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.prod{min-height:0}}
+@media(prefers-reduced-motion:reduce){.prod,.product-gallery a{transition:none!important}}
+.brand-ico{width:1.2em;height:1.2em;object-fit:contain;vertical-align:middle;border-radius:22%;display:inline-block}
+</style>
+
+<style>
+
+ 
+
+.nav{position:sticky;top:0;left:0;right:0;width:100%;z-index:50;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:var(--glass);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+
+.nav .wrap{width:100%;max-width:none;margin:0;padding-left:clamp(18px,3vw,48px);padding-right:clamp(18px,3vw,48px);display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(8px,1.2vw,18px);height:70px;min-width:0}
+
+.nav-links{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:clamp(2px,.4vw,8px);margin-left:clamp(4px,1vw,14px);position:relative;min-width:0;flex:1 1 auto;overflow:visible;scrollbar-width:none;overscroll-behavior-x:contain}
+
+.nav-links a{flex:0 1 auto;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;padding:8px clamp(8px,.9vw,14px);font-size:clamp(12px,.95vw,14px)}
+
+.nav-r{margin-left:auto;display:flex;flex:0 0 auto;gap:clamp(4px,.6vw,8px);align-items:center;overflow:visible}
+
+.nav-links a{font-weight:700;color:var(--text);opacity:.78}
+
+.nav-links a:hover,.nav-links a.on{opacity:1}
+
+.search-trigger{font-weight:600}.nav .btn{font-weight:700}
+
+.logo>span{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+
+.logo .cart-ico{font-size:26px;display:inline-block;animation:wobble 4s ease-in-out infinite}
+
+.logo:hover .cart-ico{animation:drive .8s var(--ease)}
+
+@keyframes wobble{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(10deg)}24%{transform:rotate(0)}}
+
+@keyframes drive{40%{transform:translateX(8px) rotate(-8deg)}}
+
+.nav-links{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:2px;margin-left:14px;position:relative;min-width:0;flex:0 1 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+
+.nav-links::-webkit-scrollbar{display:none}
+
+.nav-links a{flex:0 0 auto;white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+
+.nav-links a{position:relative;z-index:1;padding:8px 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:color .25s}
+
+.nav-links a:hover,.nav-links a.on{color:var(--text)}
+
+.nav-ind{position:absolute;top:0;height:100%;border-radius:10px;background:var(--line);transition:left .4s var(--spring),width .4s var(--spring),opacity .3s;opacity:0;z-index:0}
+
+.nav-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+.search-trigger{display:flex;align-items:center;gap:10px;height:42px;padding:0 12px 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:14px;transition:border-color .2s,box-shadow .2s;min-width:210px}
+
+.search-trigger:hover{border-color:var(--pri);box-shadow:var(--ring)}
+
+.search-trigger kbd{margin-left:auto}
+
+.cnt{position:absolute;top:-6px;right:-6px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .35s var(--spring);box-shadow:0 0 0 2px var(--bg2)}
+
+.cnt.on{transform:scale(1)}
+
+.bump{animation:bump .6s var(--spring)}
+
+@keyframes bump{30%{transform:scale(1.3) rotate(-10deg)}60%{transform:scale(.9)}}
+
+.user-menu{position:relative}
+
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+
+.dropdown{position:absolute;right:0;top:52px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-lg);min-width:230px;padding:6px;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:all .25s var(--spring);z-index:60}
+
+.dropdown.show{opacity:1;transform:none;pointer-events:auto}
+
+.dropdown .hd{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+
+.dropdown button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .2s,padding .2s}
+
+.dropdown button:hover{background:var(--line);padding-left:16px}
+
+.scrollbar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+
+
+
+#top,#danh-muc,#san-pham,#thong-tin,#vpn,#cau-hoi,#quy-tac{scroll-margin-top:88px}
+
+.hero-copy{min-width:0;position:relative;z-index:1}
+
+.hero-copy .pill,.hero-copy h1,.hero-copy .sub,.hero-copy .hero-cta,.hero-copy .hero-stats{visibility:visible!important;opacity:1}
+
+@media(max-width:880px){#top,#danh-muc,#san-pham,#thong-tin,#vpn,#cau-hoi,#quy-tac{scroll-margin-top:72px}}
+
+
+
+#top,#danh-muc,#san-pham,#thong-tin,#vpn,#cau-hoi,#quy-tac{scroll-margin-top:88px}
+
+.hero-copy{min-width:0;position:relative;z-index:1}
+
+.hero-copy .pill,.hero-copy h1,.hero-copy .sub,.hero-copy .hero-cta,.hero-copy .hero-stats{visibility:visible!important;opacity:1}
+
+#cats,#grid{min-height:80px}
+
+@media(max-width:880px){#top,#danh-muc,#san-pham,#thong-tin,#vpn,#cau-hoi,#quy-tac{scroll-margin-top:72px}}
+
+
+
+ 
+
+.hero{position:relative;padding:80px 0 70px;overflow:hidden}
+
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 16s ease-in-out infinite;z-index:-1}
+
+.b1{width:440px;height:440px;background:#a78bfa;top:-140px;left:-120px}
+
+.b2{width:380px;height:380px;background:#f472b6;top:20px;right:-100px;animation-delay:-5s}
+
+.b3{width:320px;height:320px;background:#22d3ee;bottom:-160px;left:38%;animation-delay:-10s}
+
+[data-theme=dark] .blob{opacity:.22}
+
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-30px) scale(1.1)}66%{transform:translate(-30px,30px) scale(.94)}}
+
+.grid-bg{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent)}
+
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;margin-bottom:20px;box-shadow:var(--sh-sm);cursor:default;transition:transform .3s var(--spring)}
+
+.pill:hover{transform:scale(1.03)}
+
+.pill .dot{width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,.15);display:grid;place-items:center}
+
+.pill .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+
+.hero h1 .ln{display:block;overflow:hidden}
+
+.hero h1 .ln>span{display:inline-block;animation:lineUp 1s var(--ease) backwards}
+
+.hero h1 .ln:nth-child(2)>span{animation-delay:.1s}.hero h1 .ln:nth-child(3)>span{animation-delay:.2s}
+
+@keyframes lineUp{from{transform:translateY(105%)}}
+
+.hero .sub{font-size:clamp(16px,2vw,19px);color:var(--muted);margin:20px 0 28px;max-width:570px;animation:fadeUp .9s .35s var(--ease) backwards}
+
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .9s .45s var(--ease) backwards}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}}
+
+.typing{border-right:3px solid var(--pri);padding-right:4px;animation:caret 1s step-end infinite}
+
+@keyframes caret{50%{border-color:transparent}}
+
+.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap;animation:fadeUp .9s .55s var(--ease) backwards}
+
+.hero-stats b{font-size:28px;display:block;letter-spacing:-.02em}
+
+.hero-stats small{color:var(--muted)}
+
+.shelf{position:relative;height:400px}
+
+.fl{position:absolute;display:grid;place-items:center;width:88px;height:88px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:40px;cursor:pointer;transition:transform .5s var(--ease),box-shadow .3s;will-change:transform}
+
+.fl i{font-style:normal;display:block;animation:bob 6s ease-in-out infinite;animation-delay:inherit}
+
+.fl span{position:absolute;bottom:-24px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .2s}
+
+.fl:hover{box-shadow:var(--sh-lg);z-index:2}
+
+.fl:hover span{color:var(--pri)}
+
+.fl:active{transform:scale(.9)!important}
+
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+
+.orbit{position:absolute;inset:8%;border:1.5px dashed var(--line2);border-radius:50%;animation:sp 60s linear infinite}
+
+
+
+ 
+
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+.marq-t{display:flex;gap:12px;width:max-content;animation:marq 50s linear infinite}
+
+.marq:hover .marq-t{animation-play-state:paused}
+
+.marq-t button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .25s var(--spring)}
+
+.marq-t button:hover{color:#fff;background:var(--grad);border-color:transparent;transform:scale(1.06)}
+
+@keyframes marq{to{transform:translateX(-50%)}}
+
+
+
+ 
+
+section{padding:84px 0}
+
+.sec-h{text-align:center;max-width:680px;margin:0 auto 44px}
+
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin-bottom:10px;padding:4px 12px;border-radius:999px;background:rgba(124,58,237,.1)}
+
+.sec-h h2{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+
+.sec-h p{color:var(--muted);margin-top:12px;font-size:17px}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+
+.cat{overflow:visible;cursor:pointer;padding:26px;transition:transform .2s ease-out,box-shadow .3s,border-color .3s}
+
+.cat:hover{border-color:var(--pri);box-shadow:var(--shadow)}
+
+.cat .em{font-size:40px;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--card2);border:1px solid var(--line);transition:transform .5s var(--spring)}
+
+.cat:hover .em{transform:scale(1.12) rotate(-8deg)}
+
+.cat h3{font-size:19px;margin:16px 0 6px;letter-spacing:-.01em}
+
+.cat .q{font-style:italic;color:var(--pri);font-weight:600;font-size:15px}
+
+.cat .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+
+.cat .tags button{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:500;cursor:pointer;transition:all .2s}
+
+.cat .tags button:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-2px)}
+
+.cat .more{font-weight:600;color:var(--pri);font-size:14px;display:inline-flex;gap:6px;align-items:center}
+
+.cat .more i{font-style:normal;transition:transform .3s var(--spring)}
+
+.cat:hover .more i{transform:translateX(6px)}
+
+.cat .cnum{position:absolute;right:22px;top:22px;font-size:12px;font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+
+
+
+ 
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+
+.step{text-align:center;padding:24px 18px;cursor:default;transition:transform .35s var(--spring),border-color .3s}
+
+.step:hover{transform:translateY(-6px);border-color:var(--pri)}
+
+.step .n{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 10px 24px -10px rgba(124,58,237,.7);transition:transform .5s var(--spring)}
+
+.step:hover .n{transform:rotate(-10deg) scale(1.1)}
+
+.step b{display:block;margin-bottom:4px}
+
+.step p{font-size:14px;color:var(--muted)}
+
+
+
+ 
+
+.toolbar{position:sticky;top:70px;z-index:20;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px;padding:10px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px;flex:1;scrollbar-width:none;position:relative}
+
+.chips::-webkit-scrollbar{display:none}
+
+.search{position:relative;min-width:230px;flex:0 1 280px}
+
+.search input{padding-left:40px;padding-right:36px}
+
+.search .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(0);border:0;background:var(--line);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;transition:transform .3s var(--spring)}
+
+.search.has .clr{transform:translateY(-50%) scale(1)}
+
+.sort{flex:0 0 auto;width:auto}
+
+.result-info{font-size:14px;color:var(--muted);margin:-8px 0 16px;min-height:22px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+
+.prod{display:flex;flex-direction:column;padding:18px;cursor:pointer;animation:pop .55s var(--spring) backwards}
+
+.prod:hover{border-color:var(--pri);box-shadow:var(--shadow)}
+
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.95)}}
+
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+
+.prod .ic{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:31px;background:var(--card2);border:1px solid var(--line);transition:transform .5s var(--spring)}
+
+.prod:hover .ic{transform:rotate(-10deg) scale(1.1)}
+
+.prod .tr{display:flex;gap:6px;align-items:center}
+
+.prod .tag{background:var(--grad);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+
+.fav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:transform .35s var(--spring)}
+
+.fav:hover{transform:scale(1.15)}
+
+.fav.on{animation:heart .5s var(--spring);border-color:rgba(236,72,153,.4);background:rgba(236,72,153,.08)}
+
+@keyframes heart{40%{transform:scale(1.4)}}
+
+.prod h4{font-size:16px;margin:14px 0 4px;letter-spacing:-.01em}
+
+.prod .desc{font-size:13px;color:var(--muted);flex:1;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+
+.prod .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;font-size:12px}
+
+.prod .meta span{padding:3px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+
+.prod .meta .low{color:var(--err);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.06)}
+
+.prod-b{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
+
+.price b{font-size:20px;letter-spacing:-.02em}
+
+.price s{font-size:12px;color:var(--muted);display:block;line-height:1}
+
+.off{font-size:11px;font-weight:700;color:var(--ok);margin-left:6px}
+
+.add{position:relative;overflow:hidden;height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:0;background:var(--grad);color:#fff;font-size:20px;font-weight:600;cursor:pointer;transition:transform .35s var(--spring),min-width .35s var(--ease);display:flex;align-items:center;justify-content:center;gap:6px}
+
+.add:hover{transform:scale(1.08)}
+
+.add:active{transform:scale(.92)}
+
+.add .q{font-size:13px}
+
+.add.in-cart{background:var(--ok)}
+
+.add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed;transform:none}
+
+.prod.out{opacity:.6}
+
+
+
+ 
+
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.info-card{padding:22px;transition:transform .35s var(--spring),border-color .3s}
+
+.info-card:hover{transform:translateY(-4px);border-color:var(--pri)}
+
+.info-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--card2);border:1px solid var(--line);margin-bottom:12px}
+
+.info-card h3{font-size:16px;margin-bottom:7px}
+
+.info-card p{font-size:14px;color:var(--muted);line-height:1.75}
+
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+
+.faq-item{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+
+.faq-item[open]{border-color:rgba(124,58,237,.4);box-shadow:var(--sh-sm)}
+
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-weight:600}
+
+.faq-item summary::-webkit-details-marker{display:none}
+
+.faq-item summary::after{content:'＋';width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--card2);color:var(--pri);flex:none;transition:transform .3s var(--spring)}
+
+.faq-item[open] summary::after{content:'−';transform:rotate(180deg)}
+
+.faq-item .answer{padding:0 18px 18px;color:var(--muted);font-size:14px;line-height:1.8;animation:fadeUp .25s var(--ease)}
+
+.scroll-cue{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;margin:12px auto 0;animation:bob2 2s ease-in-out infinite}
+
+@media(max-width:920px){.info-grid{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:560px){.info-grid{grid-template-columns:1fr}.info-card{padding:18px}}
+
+
+
+ 
+
+.vpn{background:linear-gradient(135deg,#1e1b4b,#4c1d95 55%,#831843);color:#fff;border-radius:30px;padding:60px 40px;position:relative;overflow:hidden}
+
+.vpn .sec-h p{color:rgba(255,255,255,.75)}
+
+.vpn .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+
+.vpn-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:1}
+
+.vpn-grid button{padding:11px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;backdrop-filter:blur(4px);transition:all .35s var(--spring);cursor:pointer}
+
+.vpn-grid button:hover{background:#fff;color:#4c1d95;transform:translateY(-4px) scale(1.04)}
+
+.globe{position:absolute;font-size:240px;opacity:.08;right:-40px;bottom:-70px;animation:sp 60s linear infinite}
+
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),radial-gradient(1px 1px at 10% 70%,#fff,transparent);opacity:.5;animation:blink 4s infinite}
+
+
+
+ 
+
+.store{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+
+.store button{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;transition:transform .35s var(--spring),border-color .3s,box-shadow .3s}
+
+.store button:hover{transform:translateY(-4px) scale(1.02);border-color:var(--pri);box-shadow:var(--shadow)}
+
+.store button i{font-style:normal;font-size:26px;transition:transform .5s var(--spring)}
+
+.store button:hover i{transform:scale(1.2) rotate(-10deg)}
+
+blockquote{margin:40px auto 0;max-width:640px;text-align:center;padding:30px;border-radius:24px;border:2px dashed var(--pri);font-size:18px;background:var(--card)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;counter-reset:r}
+
+.rule{display:flex;gap:14px;padding:18px;cursor:pointer;transition:transform .3s var(--spring),border-color .3s}
+
+.rule:hover{transform:translateY(-3px);border-color:var(--pri)}
+
+.rule::before{counter-increment:r;content:counter(r);flex:none;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;transition:transform .5s var(--spring)}
+
+.rule:hover::before{transform:rotate(-12deg) scale(1.1)}
+
+.rule.ok::before{content:'✓';background:var(--ok)}
+
+.rules-bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:14px;color:var(--muted)}
+
+.rules-bar .meter{width:160px;margin:0}
+
+.thanks{text-align:center}
+
+.reasons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0}
+
+.reasons button{padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .3s var(--spring)}
+
+.reasons button:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pri)}
+
+.have{display:inline-grid;gap:6px;text-align:left;margin:22px 0;font-weight:600;font-size:18px}
+
+.have div{opacity:0;transform:translateX(-16px);transition:all .6s var(--ease)}
+
+.reveal.in .have div{opacity:1;transform:none}
+
+.big{font-size:clamp(24px,3.4vw,38px);font-weight:800;margin-top:10px;letter-spacing:-.02em}
+
+footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--muted);font-size:14px}
+
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+footer a:hover{color:var(--pri)}
+
+footer .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;color:var(--muted);transition:all .25s var(--spring)}
+
+footer .admin-link:hover{color:#fff;background:var(--grad);border-color:transparent;transform:translateY(-2px);box-shadow:var(--shadow)}
+
+
+
+ 
+
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+
+.dr-b{flex:1;overflow:auto;padding:10px 20px}
+
+.dr-f{padding:20px;border-top:1px solid var(--line);background:var(--card2)}
+
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);animation:pop .4s var(--spring) backwards;transition:opacity .3s,transform .3s}
+
+.ci.rm{opacity:0;transform:translateX(40px)}
+
+.ci .ic{width:48px;height:48px;border-radius:14px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;flex:none}
+
+.ci .n{flex:1;min-width:0}
+
+.ci .n b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ci .del{border:0;background:none;cursor:pointer;opacity:.5;font-size:14px;padding:4px;transition:opacity .2s,transform .2s}
+
+.ci .del:hover{opacity:1;transform:scale(1.2)}
+
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+
+.qty button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:16px;border-radius:9px;transition:background .2s}
+
+.qty button:hover{background:var(--line)}
+
+.qty span{min-width:24px;text-align:center;font-weight:700;font-size:14px}
+
+.qty.lg button{width:40px;height:40px;font-size:18px}.qty.lg span{min-width:34px;font-size:16px}
+
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:14px}
+
+.sum.sm{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px}
+
+
+
+.tabs{position:relative;display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:16px 0}
+
+.tabs button{position:relative;z-index:1;flex:1;padding:9px;border:0;background:none;border-radius:10px;cursor:pointer;font-weight:600;color:var(--muted);transition:color .3s}
+
+.tabs button.on{color:var(--text)}
+
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--card);box-shadow:var(--sh-sm);transition:transform .45s var(--spring)}
+
+.tabs.r .ind{transform:translateX(100%)}
+
+.note{padding:12px 14px;border-radius:12px;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2);font-size:13px;margin:10px 0}
+
+.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)}
+
+.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:all .3s var(--spring);animation:pop .4s var(--spring) backwards;background:var(--card)}
+
+.orow:hover{border-color:var(--pri);transform:translateX(4px);box-shadow:var(--sh-sm)}
+
+.qr{display:block;margin:12px auto;max-width:250px;width:100%;border-radius:16px;background:#fff;padding:8px;box-shadow:var(--shadow)}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin:12px 0;align-items:center}
+
+.kv b{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.check{width:80px;height:80px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 14px;animation:popIn .7s var(--spring);box-shadow:0 0 0 10px rgba(16,185,129,.15)}
+
+@keyframes popIn{from{transform:scale(0) rotate(-120deg)}}
+
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:400;pointer-events:none;animation:fall linear forwards}
+
+@keyframes fall{to{transform:translate(var(--dx,0),110vh) rotate(760deg)}}
+
+.banner{background:var(--grad);color:#fff;text-align:center;padding:9px 44px;font-size:14px;font-weight:500;position:relative}
+
+.banner button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);border:0;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer}
+
+.pd-hero{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+
+.pd-hero .ic{width:76px;height:76px;border-radius:22px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:42px;flex:none;animation:popIn .6s var(--spring)}
+
+.pd-row{display:flex;gap:10px;align-items:center;margin-top:16px}
+
+.pd-row .btn{flex:1}
+
+.stepper{display:flex;gap:6px;margin:4px 0 18px}
+
+.stepper div{flex:1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+
+.stepper div.on::after{content:'';position:absolute;inset:0;background:var(--grad);animation:fillx .6s var(--ease)}
+
+@keyframes fillx{from{transform:translateX(-100%)}}
+
+.chipline{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+.chipline button{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;transition:all .2s}
+
+.chipline button:hover{border-color:var(--pri);color:var(--pri)}
+
+
+
+ 
+
+.pal{position:fixed;left:50%;top:12vh;width:min(620px,calc(100% - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-lg);z-index:100;transform:translate(-50%,-10px) scale(.97);opacity:0;pointer-events:none;transition:all .3s var(--spring);overflow:hidden}
+
+.pal.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+
+.pal-in{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+
+.pal-in input{flex:1;border:0;background:none;outline:none;font-size:17px}
+
+.pal-l{max-height:min(420px,60vh);overflow:auto;padding:8px}
+
+.pal-i{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s}
+
+.pal-i.on{background:var(--line)}
+
+.pal-i .ic{width:38px;height:38px;border-radius:11px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none}
+
+.pal-i .t{flex:1;min-width:0}.pal-i .t b{display:block;font-size:14px}.pal-i .t small{color:var(--muted)}
+
+.pal-f{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+.pal-g{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 12px 4px}
+
+
+
+ 
+
+.to-top{position:fixed;right:22px;bottom:24px;z-index:40;width:50px;height:50px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;transform:scale(0);transition:transform .4s var(--spring)}
+
+.to-top.show{transform:scale(1)}
+
+.to-top:hover{transform:scale(1.1)}
+
+.to-top svg{position:absolute;inset:0;transform:rotate(-90deg)}
+
+.to-top circle{fill:none;stroke-width:3}
+
+.bnav{display:none}
+
+
+
+.nav-r{margin-left:auto;display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:8px;align-items:center;white-space:nowrap}
+
+.search-trigger{flex:0 0 auto;white-space:nowrap}
+
+@media (min-width:881px) and (max-width:1180px){
+
+  .nav .wrap{gap:8px}.logo{font-size:16px;gap:7px}.nav-links{margin-left:4px}.nav-links a{padding:8px 9px;font-size:13px}.nav-r{gap:5px}
+
+}
+
+@media (max-width:980px){.search-trigger{min-width:0}.search-trigger span,.search-trigger kbd{display:none}.steps{grid-template-columns:repeat(2,1fr)}}
+
+@media (max-width:880px){
+
+  .hero-grid{grid-template-columns:1fr}.shelf{height:280px;order:-1}.nav-links{display:none}
+
+  .hero{padding-top:30px}section{padding:60px 0}.vpn{padding:44px 20px}.search{flex:1 1 100%;min-width:0}.toolbar{top:62px}
+
+  .nav .wrap{height:62px}.hide-m{display:none!important}
+
+  .bnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-lg);padding:6px}
+
+  .bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 0;border-radius:14px;cursor:pointer;position:relative;transition:color .2s,background .2s}
+
+  .bnav button b{font-size:20px;font-weight:400;transition:transform .35s var(--spring)}
+
+  .bnav button:active b{transform:scale(.8)}
+
+  .bnav button.on{color:var(--pri);background:rgba(124,58,237,.1)}
+
+  .bnav .cnt{top:0;right:calc(50% - 22px)}
+
+  body{padding-bottom:90px}.to-top{bottom:100px;right:16px;width:44px;height:44px}
+
+}
+
+@media (max-width:520px){.steps{grid-template-columns:1fr}.hero-stats{gap:22px}.fl{width:70px;height:70px;font-size:32px;border-radius:20px}}
+
+ 
+
+@media (min-width:881px) and (max-width:1180px){
+
+  .nav .wrap{gap:7px;height:auto;min-height:70px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+
+  .logo{font-size:15px;gap:5px}.logo .cart-ico{font-size:23px}
+
+  .nav-links{order:3;flex:1 0 100%;min-width:0;margin:0;overflow:visible;flex-wrap:wrap;white-space:normal;gap:3px}
+
+  .nav-links a{padding:7px 9px;font-size:12px;white-space:nowrap}
+
+  .nav-r{order:2;gap:5px;margin-left:auto}
+
+  .search-trigger{min-width:42px;padding:0 10px;justify-content:center}.search-trigger span,.search-trigger kbd{display:none}
+
+  .user-menu .btn{padding:8px 10px;font-size:12px}
+
+}
+
+
+
+@media (min-width:881px) and (max-width:1020px){
+
+  .nav .wrap{gap:5px}.logo{font-size:13px}.logo .cart-ico{font-size:20px}
+
+  .nav-links a{padding:7px 7px;font-size:11px}.nav-r{gap:4px}
+
+  .nav-r .icon-btn{width:36px;height:36px}.user-menu .btn{padding:7px 8px;font-size:11px}
+
+}
+
+ 
+
+#cartBtn{overflow:visible;z-index:2}
+
+#cartBtn .cnt{z-index:5;right:-8px;top:-8px;min-width:20px;width:max-content;height:20px;padding:0 6px;white-space:nowrap;pointer-events:none;transform-origin:center}
+
+.nav-r{overflow:visible}
+
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="TGU Confession"><meta name="application-name" content="TGU Confession">
+<script src="/theme.js"></script>
+</head>
+
+<body>
+<div id="fgate" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(ellipse at 20% 10%,#312454 0,transparent 50%),#0e0a16;color:#f3eefb;font-family:system-ui,-apple-system,Segoe UI,sans-serif">
+  <div style="max-width:460px"><div id="fg-ico" style="font-size:46px">🏪</div><div id="fg-tag" style="margin:12px 0 4px;color:#c4b5fd;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase">Đang kiểm tra…</div><h1 style="margin:4px 0 10px;font-size:30px">Tiệm tạp hóa</h1><p id="fg-p" style="color:#c4c0d4;line-height:1.7;margin:0 0 20px"></p><a id="fg-a" href="/" style="display:none;padding:11px 20px;border-radius:99px;color:#0b0a14;font-weight:800;text-decoration:none;background:linear-gradient(90deg,#c4b5fd,#f9a8d4)">← Về trang confession</a></div>
+</div>
+
+
+<div id="banner" class="banner hidden"><span></span><button onclick="this.parentNode.classList.add('hidden');LS.set('bannerOff',this.previousElementSibling.textContent)" aria-label="Đóng">✕</button></div>
+
+
+
+<nav class="nav" id="nav">
+
+  <div class="wrap">
+
+    <a href="#top" class="logo"><span class="cart-ico">🛒</span><span>Tiệm Tạp Hóa <span class="grad-text">Công Nghệ</span></span></a>
+
+    <div class="nav-links" id="navLinks">
+
+      <span class="nav-ind" id="navInd"></span>
+
+      <a href="#danh-muc" data-s="danh-muc">Danh mục</a><a href="#san-pham" data-s="san-pham">Kệ hàng</a><a href="#thong-tin" data-s="thong-tin">Đặt hàng</a><a href="#vpn" data-s="vpn">VPN</a><a href="#cau-hoi" data-s="cau-hoi">Hỏi đáp</a><a href="#quy-tac" data-s="quy-tac">Quy tắc</a>
+
+    </div>
+
+    <div class="nav-r">
+      <span id="tkHost" style="display:inline-flex"></span>
+
+      <button class="search-trigger" onclick="openPalette()" aria-label="Tìm kiếm">🔎 <span>Tìm món…</span> <kbd>Ctrl K</kbd></button>
+
+      <button class="icon-btn hide-m" onclick="openLookup()" data-tip="Tra cứu đơn">📦</button>
+
+      <button class="icon-btn" onclick="toggleTheme(event)" data-tip="Sáng / Tối" aria-label="Đổi giao diện"><span class="theme-ico">☀️</span></button>
+
+      <button class="icon-btn hide-m" id="cartBtn" onclick="openCart()" data-tip="Giỏ hàng" aria-label="Giỏ hàng">🛍️<span class="cnt" id="cartCnt">0</span></button>
+
+      <div class="user-menu hide-m" id="userBox"></div>
+
+    </div>
+
+  </div>
+
+  <div class="scrollbar" id="scrollbar"></div>
+
+</nav>
+
+
+
+<header class="hero" id="top">
+
+  <div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy">
+
+      <div class="pill"><span class="dot"></span> Tiệm đang mở cửa · Mua ẩn danh, không cần đăng ký</div>
+
+      <h1><span class="ln"><span>Không bán mì gói,</span></span><span class="ln"><span>không bán nước ngọt…</span></span><span class="ln"><span><span class="grad-text">bán đồ chạy deadline</span> :)))</span></span></h1>
+
+      <p class="sub">Chào mừng bạn đến với <b>Tiệm Tạp Hóa Công Nghệ</b> – nơi tập hợp đủ loại tài khoản, gói dịch vụ và công cụ số. Bạn đang cần <b class="typing" id="typing">Canva Pro</b>?</p>
+
+      <div class="hero-cta">
+
+        <a href="#san-pham" class="btn pri lg">🛒 Vào tiệm xem hàng</a>
+
+        <button class="btn lg" onclick="openPalette()">🔎 Tìm nhanh</button>
+
+      </div>
+
+      <div class="hero-stats">
+
+        <div><b id="statProd">0</b><small>món trên kệ</small></div>
+
+        <div><b id="statCat">0</b><small>danh mục</small></div>
+
+        <div><b>0</b><small>thông tin bắt buộc khi mua ẩn danh</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="shelf" id="shelf"><div class="orbit"></div></div>
+
+  </div>
+
+</header>
+
+
+
+<div class="marq"><div class="marq-t" id="marq"></div></div>
+
+
+
+<section id="danh-muc">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Danh mục</span><h2>🛍️ Ở tiệm có gì?</h2><p>Cứ vào tiệm, biết đâu món bạn đang cần nằm ngay trên kệ :&gt;&gt;</p></div>
+
+    <div class="cats" id="cats"><div class="card skeleton" style="height:280px"></div><div class="card skeleton" style="height:280px"></div><div class="card skeleton" style="height:280px"></div></div>
+
+  </div>
+
+</section>
+
+
+
+<section style="padding-top:10px">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Dễ như mua mì gói</span><h2>Mua hàng trong 4 bước</h2></div>
+
+    <div class="steps">
+
+      <div class="card step reveal" style="--d:0s"><div class="n">🔎</div><b>Chọn món</b><p>Lướt kệ hoặc bấm Ctrl K để tìm nhanh.</p></div>
+
+      <div class="card step reveal" style="--d:.08s"><div class="n">🛍️</div><b>Đặt hàng</b><p>Không cần đăng ký. Nhận mã đơn + mã bí mật.</p></div>
+
+      <div class="card step reveal" style="--d:.16s"><div class="n">💳</div><b>Thanh toán</b><p>Quét QR, nội dung ghi đúng mã đơn.</p></div>
+
+      <div class="card step reveal" style="--d:.24s"><div class="n">📦</div><b>Nhận hàng & bảo hành</b><p>Thông tin bàn giao hiện ngay trong đơn.</p></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section id="san-pham" style="padding-top:20px">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Kệ hàng</span><h2>Kệ hàng <span class="grad-text">hôm nay</span></h2><p>Kiểm tra kỹ tên sản phẩm, loại gói, thời hạn và thiết bị hỗ trợ trước khi đặt nhé.</p></div>
+
+    <div class="toolbar">
+
+      <div class="chips" id="chips"></div>
+
+      <div class="search" id="searchBox"><span class="si">🔎</span><input class="input" id="q" placeholder="Tìm Canva, ChatGPT, VPN…  ( / )" autocomplete="off"><button class="clr" onclick="setQuery('')" aria-label="Xóa">✕</button></div>
+
+      <select class="input sort" id="sort" aria-label="Sắp xếp">
+
+        <option value="">⭐ Nổi bật</option><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option><option value="name">Tên A → Z</option>
+
+      </select>
+
+    </div>
+
+    <div class="result-info" id="resultInfo"></div>
+
+    <div class="grid" id="grid"><div class="card skeleton" style="height:250px"></div><div class="card skeleton" style="height:250px"></div><div class="card skeleton" style="height:250px"></div><div class="card skeleton" style="height:250px"></div></div>
+
+  </div>
+
+</section>
+
+
+
+<section id="thong-tin" style="padding-top:16px">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Mua hàng minh bạch</span><h2>Đặt hàng xong thì sao?</h2><p>Quy trình và thông tin quan trọng được trình bày rõ ràng để bạn yên tâm theo dõi đơn.</p></div>
+
+    <div class="info-grid">
+
+      <article class="card info-card reveal"><div class="ic">🕶️</div><h3>Mua ẩn danh</h3><p>Không cần tài khoản để đặt đơn ẩn danh. Nếu tạo tài khoản để đồng bộ lịch sử và bảo hành, tiệm sẽ lưu họ tên, email, số điện thoại và tên đăng nhập trong Google Sheet riêng; mật khẩu được băm trước khi lưu. Sau khi đặt, khách ẩn danh nhớ lưu <b>mã đơn và mã bí mật</b> để tra cứu. Mất mã bí mật thì shop không thể xác minh đơn thay bạn.</p></article>
+
+      <article class="card info-card reveal" style="--d:.06s"><div class="ic">💳</div><h3>Thanh toán</h3><p>Quét mã QR hoặc chuyển khoản theo hướng dẫn ở trang xác nhận đơn. Ghi đúng mã đơn trong nội dung chuyển khoản để shop đối soát nhanh. Đơn chưa thanh toán sẽ tự hủy sau thời hạn được ghi trong cài đặt tiệm.</p></article>
+
+      <article class="card info-card reveal" style="--d:.12s"><div class="ic">📦</div><h3>Bàn giao</h3><p>Khi shop cập nhật trạng thái đã giao, thông tin bàn giao và hướng dẫn sử dụng sẽ xuất hiện trong chi tiết đơn. Nội dung nhạy cảm được làm mờ; bấm <b>Hiện</b> để xem và <b>Chép</b> để sao chép.</p></article>
+
+      <article class="card info-card reveal" style="--d:.18s"><div class="ic">🛡️</div><h3>Bảo hành</h3><p>Thời hạn bảo hành hiển thị ngay trong đơn kể từ lúc giao hàng. Nếu gặp sự cố trong thời hạn, mở đơn và gửi mô tả cụ thể; shop sẽ cập nhật quá trình xử lý vào lịch sử đơn.</p></article>
+
+    </div>
+
+    <div class="scroll-cue"><span>↓</span> Cuộn tiếp để xem câu trả lời thường gặp</div>
+
+  </div>
+
+</section>
+
+
+
+<section id="vpn">
+
+  <div class="wrap">
+
+    <div class="vpn reveal s">
+
+      <div class="stars"></div><div class="globe">🌐</div>
+
+      <div class="sec-h"><span class="eyebrow">Bảo mật</span><h2>🌐 VPN – “Cánh cửa” kết nối Internet</h2>
+
+        <p>Tăng cường quyền riêng tư, bảo mật kết nối hoặc dùng mạng qua máy chủ ở nhiều khu vực. Chọn theo tốc độ, máy chủ, thiết bị hỗ trợ và thời hạn.</p></div>
+
+      <div class="vpn-grid" id="vpnGrid"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section>
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Kho hàng</span><h2>🧺 Tiệm nhỏ nhưng kho hàng không nhỏ</h2><p>Danh sách trên vẫn chưa phải tất cả. Tụi mình còn cập nhật thêm rất nhiều:</p></div>
+
+    <div class="store" id="store"></div>
+
+    <div class="request-box reveal">
+
+      <div class="request-copy">Bạn cần một công cụ nào đó trên Internet?<br><b class="grad-text">Cứ thử hỏi tiệm trước đã :)))</b></div>
+
+      <p class="muted request-hint">Gửi nhu cầu cho tiệm — tụi mình sẽ xem xét bổ sung sản phẩm phù hợp.</p>
+
+      <form class="request-form" id="requestForm" onsubmit="submitProductRequest(event)">
+
+        <div class="request-fields"><input class="input" id="requestName" maxlength="100" required placeholder="Bạn cần công cụ / tài khoản nào?">
+
+          <textarea class="input" id="requestDetails" maxlength="1500" required rows="2" placeholder="Mô tả nhu cầu: gói, thời hạn, thiết bị hoặc tính năng cần có"></textarea>
+
+          <input class="input" id="requestContact" maxlength="180" placeholder="Cách liên hệ (tùy chọn)"></div>
+
+        <button class="btn pri" id="requestSubmit" type="submit">💬 Gửi đề xuất</button>
+
+      </form>
+
+      <div id="contactBtns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section id="quy-tac">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Quy tắc</span><h2>📌 Quy tắc nhỏ của tiệm</h2><p>Tiệm bán hàng vui vẻ thì khách cũng giúp tụi mình vài điều nhé · bấm vào để đánh dấu đã đọc</p></div>
+
+    <div class="rules" id="rules"></div>
+
+    <div class="rules-bar"><span id="rulesTxt">Đã đọc 0/7</span><div class="meter"><i id="rulesBar"></i></div></div>
+
+  </div>
+
+</section>
+
+
+
+<section id="cau-hoi" style="padding-top:10px">
+
+  <div class="wrap">
+
+    <div class="sec-h reveal"><span class="eyebrow">Hỏi nhanh</span><h2>Khách hay hỏi tiệm điều gì?</h2><p>Bấm vào từng câu để xem hướng dẫn.</p></div>
+
+    <div class="faq">
+
+      <details class="faq-item reveal"><summary>Mua hàng có cần tạo tài khoản không?</summary><div class="answer">Không. Bạn có thể đặt hàng ẩn danh. Sau khi đặt, nhớ lưu mã đơn và mã bí mật. Nếu muốn lịch sử đơn tự đồng bộ giữa các trình duyệt và thiết bị, hãy tạo tài khoản bằng tên đăng nhập và mật khẩu.</div></details>
+
+      <details class="faq-item reveal" style="--d:.05s"><summary>Tôi xem lại đơn hàng ở đâu?</summary><div class="answer">Bấm biểu tượng gói hàng hoặc mục <b>Lịch sử đơn</b> ở thanh dưới trên điện thoại. Đơn ẩn danh được lưu trong trình duyệt này; nếu dùng thiết bị khác, vào <b>Tra cứu đơn</b> và nhập cả mã đơn lẫn mã bí mật.</div></details>
+
+      <details class="faq-item reveal" style="--d:.1s"><summary>Làm sao yêu cầu bảo hành?</summary><div class="answer">Mở chi tiết đơn đã giao trong thời hạn bảo hành, mô tả cụ thể lỗi rồi bấm <b>Gửi yêu cầu</b>. Lịch sử xử lý sẽ cập nhật trong đơn. Nếu mua ẩn danh, cần đúng mã đơn và mã bí mật.</div></details>
+
+      <details class="faq-item reveal" style="--d:.15s"><summary>Tại sao mô tả sản phẩm có nhiều loại gói?</summary><div class="answer">Một số dịch vụ có thể khác nhau về số thiết bị, thời hạn, cách bàn giao hoặc điều kiện sử dụng. Đọc kỹ mô tả trên thẻ và trang chi tiết; nếu chưa chắc, liên hệ shop trước khi đặt.</div></details>
+
+      <details class="faq-item reveal" style="--d:.2s"><summary>Tôi không thấy sản phẩm mình cần thì sao?</summary><div class="answer">Dùng ô tìm kiếm hoặc bấm <kbd>Ctrl K</kbd> để tìm nhanh. Nếu vẫn chưa có, nhắn shop qua kênh liên hệ ở cuối trang — tiệm có thể kiểm tra thêm nguồn hàng phù hợp.</div></details>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section class="thanks">
+
+  <div class="wrap reveal">
+
+    <div class="sec-h" style="margin-bottom:10px"><span class="eyebrow">Lời cảm ơn</span><h2>❤️ Cảm ơn bạn đã ghé tiệm</h2></div>
+
+    <div class="reasons">
+
+      <button onclick="setQuery('Canva')">Cần một chiếc <b>Canva Pro</b></button><button onclick="setQuery('ChatGPT')">Chạy deadline cần <b>ChatGPT</b></button>
+
+      <button onclick="setQuery('CapCut')">Làm video cần <b>CapCut</b></button><button onclick="setQuery('Microsoft')">Đang học cần <b>Microsoft 365</b></button>
+
+      <button onclick="pickSort('asc')">“Thấy rẻ nên vào xem thử :)))”</button>
+
+    </div>
+
+    <p class="muted">Dù lý do là gì thì cũng cảm ơn bạn đã ghé <b>Tiệm Tạp Hóa Công Nghệ</b>.</p>
+
+    <div class="have">
+
+      <div style="transition-delay:.1s">Cần AI → có.</div><div style="transition-delay:.25s">Cần thiết kế → có.</div>
+
+      <div style="transition-delay:.4s">Cần học tập → có.</div><div style="transition-delay:.55s">Cần giải trí → có.</div>
+
+      <div style="transition-delay:.7s">Cần VPN → <span class="grad-text">cũng có.</span></div>
+
+    </div>
+
+    <div class="big">Một tiệm – đủ thứ trên Internet. 🛒💻❤️</div>
+
+  </div>
+
+</section>
+
+
+
+  <div class="wrap">
+
+  <div><b style="color:var(--text)">🛒 Tiệm Tạp Hóa Công Nghệ</b><br><span id="slogan">Mua công cụ – tiết kiệm thời gian – chạy deadline nhẹ đầu hơn :)))</span></div>
+
+  <div style="text-align:right">🔒 Không lưu IP. Khách mua ẩn danh không cần cung cấp email/SĐT.<br>© <span id="yr"></span> · <a href="#" onclick="openLookup();return false">Tra cứu đơn hàng</a> · <a href="#" onclick="openOrders();return false">Lịch sử đơn</a><br><a class="admin-link" href="#" onclick="window.open(APP_URL &#43; '?page=admin','_top');return false">🛠️ Trang quản trị</a></div>
+
+</div></footer>
+
+
+
+<button class="to-top" id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Lên đầu trang">
+
+  <svg viewBox="0 0 50 50" width="100%" height="100%"><circle cx="25" cy="25" r="22" stroke="var(--line)"/><circle id="ttRing" cx="25" cy="25" r="22" stroke="url(#tg)" stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round"/>
+
+  <defs><linearGradient id="tg"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>↑</button>
+
+
+
+<nav class="bnav" id="bnav">
+
+  <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Trang chủ</button>
+
+  <button onclick="openPalette()"><b>🔎</b>Tìm</button>
+
+  <button onclick="openCart()" id="cartBtnM"><b>🛍️</b>Giỏ<span class="cnt" id="cartCntM">0</span></button>
+
+  <button onclick="openOrders()"><b>📜</b>Đơn</button>
+
+  <button onclick="S.me?openAccount():openAuth('login')" id="accBtnM"><b>👤</b>Tài khoản</button>
+
+</nav>
+
+
+
+
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+
+
+<div class="pal" id="pal" role="dialog" aria-label="Tìm kiếm">
+
+  <div class="pal-in">🔎<input id="palQ" placeholder="Tìm sản phẩm, danh mục, hoặc lệnh…" autocomplete="off"><kbd>Esc</kbd></div>
+
+  <div class="pal-l" id="palL"></div>
+
+  <div class="pal-f"><span><kbd>↑</kbd> <kbd>↓</kbd> chọn</span><span><kbd>Enter</kbd> mở</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> thêm vào giỏ</span></div>
+
+</div>
+
+
+
+<aside class="drawer" id="cart" aria-label="Giỏ hàng">
+
+  <div class="dr-h"><h3>🛍️ Giỏ hàng <span class="muted" id="cartN" style="font-size:15px"></span></h3><button class="icon-btn" onclick="closeAll()" aria-label="Đóng">✕</button></div>
+
+  <div class="dr-b" id="cartBody"></div>
+
+  <div class="dr-f" id="cartFoot"></div>
+
+</aside>
+
+
+
+<div class="modal" id="mProduct"><button class="icon-btn x" onclick="closeAll()">✕</button><div id="mProductBody"></div></div>
+
+
+
+<div class="modal" id="mCheckout"><button class="icon-btn x" onclick="closeAll()">✕</button>
+
+  <div class="stepper"><div class="on"></div><div class="on"></div><div></div></div>
+
+  <h3>Xác nhận đơn hàng</h3>
+
+  <p class="muted" id="coWho" style="font-size:14px"></p>
+
+  <div id="coItems" style="margin:14px 0"></div>
+
+  <div class="field"><label>Liên hệ nhận hàng (không bắt buộc)</label>
+
+    <input class="input" id="coContact" maxlength="120" placeholder="Telegram / Zalo / email phụ… hoặc để trống">
+
+    <div class="chipline"><button type="button" onclick="coContact.value='Telegram: @';coContact.focus()">✈️ Telegram</button><button type="button" onclick="coContact.value='Zalo: ';coContact.focus()">💬 Zalo</button><button type="button" onclick="coContact.value='';coContact.focus()">🕶️ Để trống</button></div></div>
+
+  <div class="field"><label>Ghi chú cho shop <span class="muted" id="noteCnt" style="float:right;font-weight:400">0/500</span></label>
+
+    <textarea class="input" id="coNote" maxlength="500" placeholder="Loại thiết bị, yêu cầu gói, …" oninput="noteCnt.textContent=this.value.length+'/500'"></textarea></div>
+
+  <label class="check-row" style="margin-bottom:12px"><input type="checkbox" id="coAgree"><span>Mình đã đọc <a href="#quy-tac" onclick="closeAll()" style="color:var(--pri);font-weight:600">quy tắc của tiệm</a> và đã kiểm tra kỹ loại gói, thời hạn, thiết bị.</span></label>
+
+  <div class="note">🕶️ Tiệm không thu thập tên thật, IP hay số điện thoại. Bạn có thể để trống liên hệ và theo dõi đơn bằng <b>mã đơn + mã bí mật</b>.</div>
+
+  <button class="btn pri block lg" style="margin-top:6px" id="coBtn" onclick="placeOrder(this)">Đặt hàng</button>
+
+</div>
+
+
+
+<div class="modal" id="mSuccess"><button class="icon-btn x" onclick="closeAll()">✕</button><div id="mSuccessBody"></div></div>
+
+
+
+<div class="modal" id="mAuth"><button class="icon-btn x" onclick="closeAll()">✕</button>
+
+  <div style="font-size:40px">🕶️</div>
+
+  <h3>Tài khoản</h3>
+
+  <p class="muted" style="font-size:14px">Đăng nhập bằng tên đăng nhập. Tạo tài khoản sẽ cần họ tên, email và số điện thoại; tiệm lưu trong Google Sheet và chỉ mở cho tài khoản quản trị.</p>
+
+  <div class="tabs" id="authTabs"><span class="ind"></span><button id="tLogin" class="on" onclick="authTab('login')">Đăng nhập</button><button id="tReg" onclick="authTab('register')">Tạo tài khoản</button></div>
+
+  <form onsubmit="doAuth(event)" novalidate>
+
+    <div class="field hidden" id="auFullNameF"><label>Họ và tên *</label><input class="input" id="auFullName" autocomplete="name" maxlength="100" placeholder="Nguyễn Văn A"></div>
+
+    <div class="field hidden" id="auEmailF"><label>Email *</label><input class="input" id="auEmail" type="email" autocomplete="email" maxlength="160" placeholder="ban@example.com"></div>
+
+    <div class="field hidden" id="auPhoneF"><label>Số điện thoại *</label><input class="input" id="auPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="0912345678"></div>
+
+    <div class="field"><label>Tên đăng nhập *</label><input class="input" id="auUser" autocomplete="username" maxlength="24" placeholder="vd: khach_deadline">
+
+      <small class="muted hidden" id="auHint" style="font-size:12px">3–24 ký tự: chữ không dấu, số, _ hoặc .</small></div>
+
+    <div class="field hidden" id="auNameF"><label>Biệt danh hiển thị (tùy chọn)</label><input class="input" id="auName" maxlength="40" placeholder="Tên gì cũng được :)))">
+
+      <div class="chipline"><button type="button" onclick="randomName()">🎲 Gợi ý ngẫu nhiên</button></div></div>
+
+    <div class="field"><label>Mật khẩu</label><input class="input" id="auPass" type="password" autocomplete="current-password" data-meter></div>
+
+    <div class="field hidden" id="auConsentF"><label class="check-row"><input type="checkbox" id="auConsent"><span>Mình đồng ý để tiệm lưu <b>họ tên, email, số điện thoại và tên đăng nhập</b> trong Google Sheet riêng của tiệm để quản lý tài khoản, đơn hàng và hỗ trợ bảo hành. Tiệm không lưu IP; mật khẩu chỉ lưu dạng băm. Có thể yêu cầu chỉnh sửa/xóa dữ liệu qua kênh liên hệ của tiệm.</span></label></div>
+
+    <div class="note warn hidden" id="auWarn">⚠️ Mật khẩu tối thiểu 8 ký tự. Hệ thống không dùng email để đặt lại mật khẩu tự động; hãy ghi nhớ mật khẩu.</div>
+
+    <button class="btn pri block lg" id="auBtn">Đăng nhập</button>
+
+  </form>
+
+</div>
+
+
+
+<div class="modal wide" id="mOrders"><button class="icon-btn x" onclick="closeAll()">✕</button>
+
+  <h3>📜 Lịch sử đơn hàng</h3><p class="muted" id="ordersSub" style="font-size:14px"></p>
+
+  <div class="chips" id="ordersFilter" style="margin-top:14px;flex:none"></div>
+
+  <div id="ordersBody" style="margin-top:14px"></div>
+
+</div>
+
+
+
+<div class="modal wide" id="mOrder"><button class="icon-btn x" onclick="closeAll()">✕</button><div id="mOrderBody"></div></div>
+
+
+
+<div class="modal" id="mLookup"><button class="icon-btn x" onclick="closeAll()">✕</button>
+
+  <h3>📦 Tra cứu đơn hàng</h3>
+
+  <p class="muted" style="font-size:14px">Nhập mã đơn và mã bí mật nhận được khi đặt hàng. Có thể dán cả dòng “Mã đơn: … | Mã bí mật: …”.</p>
+
+  <form onsubmit="doLookup(event)" style="margin-top:14px">
+
+    <div class="field"><label>Mã đơn</label><input class="input" id="lkCode" required placeholder="TH250101ABCDE" style="text-transform:uppercase" oninput="parsePaste(this)"></div>
+
+    <div class="field"><label>Mã bí mật</label><input class="input" id="lkKey" placeholder="Bỏ trống nếu đơn thuộc tài khoản đang đăng nhập" style="text-transform:uppercase"></div>
+
+    <button class="btn pri block" id="lkBtn">Tra cứu</button>
+
+  </form>
+
+  <div id="lkLocal" style="margin-top:18px"></div>
+
+</div>
+
+
+
+<div class="modal" id="mAccount"><button class="icon-btn x" onclick="closeAll()">✕</button><div id="mAccountBody"></div></div>
+
+
+
+<div class="modal" id="mPw"><button class="icon-btn x" onclick="closeAll()">✕</button>
+
+  <h3>🔑 Đổi mật khẩu</h3>
+
+  <form onsubmit="changePw(event)" style="margin-top:14px">
+
+    <div class="field"><label>Mật khẩu hiện tại</label><input class="input" type="password" id="pwOld" required autocomplete="current-password"></div>
+
+    <div class="field"><label>Mật khẩu mới</label><input class="input" type="password" id="pwNew" required minlength="6" autocomplete="new-password" data-meter></div>
+
+    <button class="btn pri block" id="pwBtn">Cập nhật</button>
+
+  </form>
+
+</div>
+
+
+
+<script>window.APP_URL = "https://script.google.com/macros/s/AKfycbwzfud5732Z-J9zf1lyP0JaqwMpG447TPCiuW2p7y1j1h0Aa9r065888GdmPRdubcrG/exec";</script>
+
+<script>
+ 
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('tth_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('tth_' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('tth_' + k); } catch (e) {} }
+};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ 
+let _pending = 0;
+function progress(d) {
+  let bar = document.getElementById('progress');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar); }
+  _pending = Math.max(0, _pending + d);
+  if (_pending) { bar.style.transition = 'transform 8s cubic-bezier(.1,.8,.2,1),opacity .2s'; bar.style.opacity = 1; bar.style.transform = 'scaleX(.85)'; }
+  else { bar.style.transition = 'transform .25s,opacity .4s .25s'; bar.style.transform = 'scaleX(1)'; bar.style.opacity = 0;
+    setTimeout(() => { if (!_pending) { bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; } }, 700); }
+}
+
+  function api(action, data) {
+  progress(1);
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (fn, value) => { if (settled) return; settled = true; clearTimeout(timer); progress(-1); fn(value); };
+    const timer = setTimeout(() => finish(reject, new Error('Mất kết nối máy chủ. Vui lòng thử tải lại.')), 15000);
+    const DEV = (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 150);
+    const body = Object.assign({}, data || {});
+    if (action === 'login' || action === 'register') body.device = DEV;
+    fetch(window.APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow',
+      body: JSON.stringify({ v: 2, action: action, data: body, token: LS.get('token', '') }) })
+      .then(r => r.text()).then(t => { let r; try { r = JSON.parse(t); } catch (e) { return finish(reject, new Error('Máy chủ không phản hồi. Thử tải lại trang.')); }
+        r && r.ok ? finish(resolve, r.data) : finish(reject, new Error(r ? r.error : 'Lỗi không xác định')); })
+      .catch(e => finish(reject, new Error('Mất kết nối máy chủ')));
+  });
+}
+
+ 
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.theme-ico').forEach(el => el.textContent = t === 'dark' ? '🌙' : '☀️');
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#09090f' : '#f6f6fb';
+}
+(function initTheme() {
+  const saved = LS.get('theme', null);
+  applyTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+})();
+function toggleTheme(ev) {
+  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  LS.set('theme', t);
+  if (!document.startViewTransition || reduceMotion) return applyTheme(t);
+  const x = ev && ev.clientX != null ? ev.clientX : innerWidth - 60, y = ev && ev.clientY != null ? ev.clientY : 30;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(() => applyTheme(t));
+  vt.finished.catch(() => {});
+  vt.ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+}
+
+ 
+function toast(msg, type) {
+  let box = document.getElementById('toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  while (box.children.length > 3) box.firstChild.remove();
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.innerHTML = `<span>${type === 'ok' ? '✅' : type === 'err' ? '⚠️' : '💬'}</span><span></span>`;
+  el.lastChild.textContent = msg;
+  const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+  el.onclick = kill;
+  box.appendChild(el);
+  setTimeout(kill, 3500);
+}
+
+ 
+let _lastFocus = null;
+function openModal(id) {
+  _lastFocus = document.activeElement;
+  document.getElementById('overlay').classList.add('show');
+  const m = document.getElementById(id);
+  if (m.classList.contains('modal') && !m.querySelector('.grab')) { const g = document.createElement('div'); g.className = 'grab'; m.prepend(g); bindGrab(m, g); }
+  m.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { const f = m.querySelector('input:not([type=hidden]):not([readonly]),textarea'); if (f && matchMedia('(min-width:641px)').matches) f.focus(); }, 350);
+}
+function closeAll() {
+  document.querySelectorAll('.modal.show,.drawer.show,.overlay.show').forEach(el => { el.classList.remove('show'); el.style.transform = ''; });
+  document.body.style.overflow = '';
+  if (_lastFocus && _lastFocus.focus) try { _lastFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+function bindGrab(m, g) {
+  let y0 = null, dy = 0;
+  g.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; m.style.transition = 'none'; g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); m.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; m.style.transition = ''; m.style.transform = ''; if (dy > 110) closeAll(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const a = document.querySelector('.modal.ask.show'); a ? a.querySelector('.no').click() : closeAll(); } });
+
+ 
+function ask(msg, okText, icon) {
+  let box = document.getElementById('mAskC');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'mAskC'; box.className = 'modal ask';
+    box.innerHTML = '<div class="ask-ic"></div><h3 style="padding:0">Xác nhận</h3><p class="muted"></p><div class="ask-b"><button class="btn no">Thôi</button><button class="btn pri ok">Đồng ý</button></div>';
+    const ov = document.createElement('div'); ov.id = 'ovAsk'; ov.className = 'overlay'; ov.style.zIndex = 110;
+    document.body.append(ov, box);
+  }
+  box.querySelector('.ask-ic').textContent = icon || '🤔';
+  box.querySelector('p').textContent = msg;
+  box.querySelector('.ok').textContent = okText || 'Đồng ý';
+  return new Promise(res => {
+    const done = v => { box.classList.remove('show'); document.getElementById('ovAsk').classList.remove('show'); res(v); };
+    box.querySelector('.ok').onclick = () => done(true);
+    box.querySelector('.no').onclick = () => done(false);
+    document.getElementById('ovAsk').onclick = () => done(false);
+    document.getElementById('ovAsk').classList.add('show'); box.classList.add('show');
+    setTimeout(() => box.querySelector('.ok').focus(), 100);
+  });
+}
+
+ 
+const money = n => (Number(n) || 0).toLocaleString('vi-VN') + 'đ';
+const fdate = t => t ? new Date(Number(t)).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+const fday = t => t ? new Date(Number(t)).toLocaleDateString('vi-VN') : '—';
+function ago(t) {
+  const s = (Date.now() - Number(t)) / 1000;
+  if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước';
+  if (s < 86400) return Math.floor(s / 3600) + ' giờ trước'; if (s < 2592000) return Math.floor(s / 86400) + ' ngày trước';
+  return fday(t);
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+
+const BRAND_LOGOS = [
+  [/chat\s*gpt|openai|sora/i, 'chatgpt.com'],
+  [/gemini/i, 'gemini.google.com'],
+  [/claude/i, 'claude.ai'],
+  [/\bveo\b/i, 'deepmind.google'],
+  [/grok/i, 'grok.com'],
+  [/eleven\s*labs/i, 'elevenlabs.io'],
+  [/heygen/i, 'heygen.com'],
+  [/gamma/i, 'gamma.app'],
+  [/canva/i, 'canva.com'],
+  [/capcut/i, 'capcut.com'],
+  [/meitu/i, 'meitu.com'],
+  [/\bwink\b/i, 'wink.ai'],
+  [/photoroom/i, 'photoroom.com'],
+  [/youtube/i, 'youtube.com'],
+  [/netflix/i, 'netflix.com'],
+  [/fpt\s*play/i, 'fptplay.vn'],
+  [/duolingo/i, 'duolingo.com'],
+  [/elsa/i, 'elsaspeak.com'],
+  [/skillshare/i, 'skillshare.com'],
+  [/turnitin/i, 'turnitin.com'],
+  [/zoom/i, 'zoom.us'],
+  [/trading\s*view/i, 'tradingview.com'],
+  [/\bhma\b|hide\s*my\s*ass/i, 'hidemyass.com'],
+  [/surfshark/i, 'surfshark.com'],
+  [/express\s*vpn/i, 'expressvpn.com'],
+  [/nord\s*vpn/i, 'nordvpn.com'],
+  [/\bpia\b|private\s*internet/i, 'privateinternetaccess.com'],
+  [/pure\s*vpn/i, 'purevpn.com'],
+  [/turbo\s*vpn/i, 'turbovpn.com'],
+  [/adguard/i, 'adguard-vpn.com'],
+  [/hotspot\s*shield/i, 'hotspotshield.com'],
+  [/norton/i, 'norton.com'],
+  [/proton/i, 'protonvpn.com'],
+  [/ipvanish/i, 'ipvanish.com'],
+  [/copilot/i, 'copilot.microsoft.com'],
+  [/microsoft|\bm365\b|office\s*365|\boffice\b/i, 'microsoft365.com'],
+  [/adobe|photoshop|illustrator|lightroom|premiere/i, 'adobe.com'],
+  [/figma/i, 'figma.com'],
+  [/cursor/i, 'cursor.com'],
+  [/google\s*one/i, 'one.google.com'],
+  [/notion/i, 'notion.so'],
+  [/spotify/i, 'spotify.com'],
+  [/grammarly/i, 'grammarly.com'],
+  [/quizlet/i, 'quizlet.com'],
+  [/coursera/i, 'coursera.org'],
+  [/perplexity/i, 'perplexity.ai'],
+  [/midjourney/i, 'midjourney.com'],
+  [/github/i, 'github.com'],
+  [/linkedin/i, 'linkedin.com'],
+  [/kling/i, 'klingai.com'],
+  [/suno/i, 'suno.com'],
+  [/freepik/i, 'freepik.com'],
+  [/picsart/i, 'picsart.com'],
+  [/vieon/i, 'vieon.vn'],
+  [/galaxy\s*play/i, 'galaxyplay.vn'],
+  [/chegg/i, 'chegg.com']
+];
+const brandLogo = (name, icon) => {
+  const ic = String(icon || '').trim();
+  if (/^https?:\/\//i.test(ic)) return ic;
+  const hit = BRAND_LOGOS.find(b => b[0].test(String(name || '')));
+  return hit ? 'https://www.google.com/s2/favicons?domain=' + hit[1] + '&sz=128' : '';
+};
+const pIcon = p => {
+  p = p || {};
+  const ic = String(p.icon || '');
+  const url = brandLogo(p.name, ic);
+  const fb = /^https?:/i.test(ic) ? '🛍️' : ic;
+  if (!url) return esc(fb);
+  return '<img class="brand-ico" src="' + esc(url) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-f="' + esc(fb) + '" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.f))">';
+};
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+function hl(text, q) {
+  const t = String(text || ''); if (!q) return esc(t);
+  const i = norm(t).indexOf(norm(q)); if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+}
+const STATUS = {
+  pending: 'Chờ thanh toán', paid: 'Đã thanh toán', delivered: 'Đã giao hàng',
+  warranty: 'Đang bảo hành', cancelled: 'Đã hủy', refunded: 'Đã hoàn tiền'
+};
+const STATUS_IC = { pending: '⏳', paid: '💳', delivered: '📦', warranty: '🛡️', cancelled: '✖️', refunded: '↩️' };
+const statusBadge = s => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
+const CATS = {
+  all: '🛒 Tất cả', ai: '🤖 AI', design: '🎨 Thiết kế', entertainment: '🎬 Giải trí',
+  study: '📚 Học tập', pro: '📈 Chuyên nghiệp', vpn: '🔐 VPN', food: '🍢 Đồ ăn vặt'
+};
+
+async function busy(btn, fn) {
+  if (!btn) return fn();
+  const html = btn.innerHTML, w = btn.offsetWidth;
+  btn.disabled = true; btn.style.minWidth = w + 'px'; btn.innerHTML = '<span class="spin"></span>';
+  try { return await fn(); } catch (e) { toast(e.message, 'err'); throw e; }
+  finally { btn.disabled = false; btn.innerHTML = html; btn.style.minWidth = ''; }
+}
+
+function copyText(t, btn) {
+  const done = () => {
+    toast('Đã sao chép', 'ok');
+    if (btn) { const h = btn.innerHTML; btn.innerHTML = '✓ Đã chép'; setTimeout(() => btn.innerHTML = h, 1400); }
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(fallback); else fallback();
+  function fallback() { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = 0; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} a.remove(); }
+}
+
+function orderTimeline(o) {
+  return '<div class="tl">' + (o.history || []).slice().reverse().map((h, i) => `
+    <div class="tl-i" style="animation-delay:${i * .05}s"><b>${STATUS_IC[h.s] || '•'} ${esc(STATUS[h.s] || h.s)}</b> <span class="muted" style="font-size:12px">· ${fdate(h.t)} · ${h.by === 'shop' ? 'Shop' : h.by === 'customer' ? 'Khách' : 'Hệ thống'}</span>
+    ${h.m ? `<div class="muted">${esc(h.m)}</div>` : ''}</div>`).join('') + '</div>';
+}
+
+/* ===== Hiệu ứng tương tác ===== */
+function revealOnScroll(root) {
+  if (!('IntersectionObserver' in window)) return;
+  if (!window._io) window._io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); window._io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+  (root || document).querySelectorAll('.reveal:not(.in)').forEach(el => window._io.observe(el));
+}
+function countUp(el, to, fmt, dur) {
+  if (reduceMotion) { el.textContent = fmt ? fmt(to) : to; return; }
+  const t0 = performance.now(); dur = dur || 1000;
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+    el.textContent = fmt ? fmt(v) : v.toLocaleString('vi-VN');
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn,.chip,.icon-btn'); if (!b || reduceMotion) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, d = document.createElement('span');
+  d.className = 'ripple'; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  b.appendChild(d); setTimeout(() => d.remove(), 650);
+});
+
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.addEventListener('pointermove', e => {
+  if (!finePointer) return;
+  const s = e.target.closest && e.target.closest('.spot');
+  if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', e.clientX - r.left + 'px'); s.style.setProperty('--my', e.clientY - r.top + 'px'); }
+  const t = e.target.closest && e.target.closest('.tilt');
+  if (t && !reduceMotion) {
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    t.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-6px)`;
+  }
+}, { passive: true });
+document.addEventListener('pointerout', e => {
+  const t = e.target.closest && e.target.closest('.tilt');
+  if (t && !t.contains(e.relatedTarget)) t.style.transform = '';
+});
+
+function pwStrength(v) {
+  let s = 0; if (v.length >= 6) s++; if (v.length >= 10) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/\d/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+  return Math.min(4, s);
+}
+function enhancePw(root) {
+  (root || document).querySelectorAll('input[type=password]:not([data-pw])').forEach(inp => {
+    inp.dataset.pw = 1;
+    const w = document.createElement('div'); w.className = 'pw-wrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    inp.style.paddingRight = '42px';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.textContent = '👁️'; b.setAttribute('aria-label', 'Hiện mật khẩu');
+    b.onclick = () => { const s = inp.type === 'password'; inp.type = s ? 'text' : 'password'; b.textContent = s ? '🙈' : '👁️'; inp.focus(); };
+    w.appendChild(b);
+    if (inp.dataset.meter !== undefined) {
+      const m = document.createElement('div'); m.className = 'meter'; m.innerHTML = '<i></i>'; w.after(m);
+      const cols = ['#ef4444', '#f59e0b', '#eab308', '#10b981', '#059669'];
+      inp.addEventListener('input', () => { const s = pwStrength(inp.value); m.firstChild.style.width = (inp.value ? (s + 1) * 20 : 0) + '%'; m.firstChild.style.background = cols[s]; });
+    }
+  });
+}
+function markBad(el) { el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); setTimeout(() => el.classList.remove('bad'), 600); }
+
+ 
+(function techBackground() {
+  const cv = document.createElement('canvas');
+  cv.id = 'techBg';
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block';
+  document.body.insertBefore(cv, document.body.firstChild);
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const ICONS = ['💻', '📱', '🎧', '⌨️', '🖱️', '🔌', '🔋', '📷', '⌚', '🎮', '💾', '🛰️', '⚡', '🔒', '🖥️', '📡'];
+  const mouse = { x: -9999, y: -9999, on: false };
+  let W = 0, H = 0, dpr = 1, dots = [], icons = [], running = true, last = 0;
+
+  function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const small = W < 700;
+    const nd = Math.round(Math.min(130, Math.max(30, W * H / 14000)) * (small ? .6 : 1));
+    const ni = small ? 7 : 14;
+    dots = [];
+    for (let i = 0; i < nd; i++) dots.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-.25, .25), vy: rnd(-.25, .25), r: rnd(1, 2.2) });
+    icons = [];
+    for (let i = 0; i < ni; i++) icons.push({
+      e: ICONS[i % ICONS.length], x: rnd(0, W), y: rnd(0, H), vx: rnd(-.25, .25), vy: rnd(-.3, -.08),
+      s: rnd(22, 40), rot: rnd(-.5, .5), vr: rnd(-.004, .004), ph: rnd(0, 6.28), ox: 0, oy: 0
+    });
+  }
+
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(2, (t - last) / 16.7 || 1); last = t;
+    const isDark = dark();
+    ctx.clearRect(0, 0, W, H);
+
+     
+    if (mouse.on) {
+      const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
+      g.addColorStop(0, isDark ? 'rgba(168,85,247,.20)' : 'rgba(124,58,237,.12)');
+      g.addColorStop(1, 'rgba(124,58,237,0)');
+      ctx.fillStyle = g; ctx.fillRect(mouse.x - 260, mouse.y - 260, 520, 520);
+    }
+
+    const dotC = isDark ? '190,160,255' : '124,58,237';
+    const lineC = isDark ? '150,120,255' : '124,58,237';
+    const LINK = 120, MR = 170;
+
+    for (const d of dots) {
+      d.x += d.vx * dt; d.y += d.vy * dt;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      if (mouse.on) {
+        const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < MR && dist > 1) { const f = (1 - dist / MR) * .9; d.x += dx / dist * f * dt; d.y += dy / dist * f * dt; }
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) {
+      const a = dots[i];
+      for (let j = i + 1; j < dots.length; j++) {
+        const b = dots[j], dx = a.x - b.x, dy = a.y - b.y;
+        if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
+        const dist = Math.hypot(dx, dy);
+        if (dist < LINK) {
+          ctx.strokeStyle = 'rgba(' + lineC + ',' + ((1 - dist / LINK) * (isDark ? .35 : .28)).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse.on) {
+        const dx = a.x - mouse.x, dy = a.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < 200) {
+          ctx.strokeStyle = 'rgba(236,72,153,' + ((1 - dist / 200) * .55).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + dotC + ',' + (isDark ? .75 : .55) + ')';
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+    }
+
+     
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const o of icons) {
+      o.ph += .012 * dt;
+      o.x += (o.vx + Math.sin(o.ph) * .15) * dt;
+      o.y += o.vy * dt;
+      o.rot += o.vr * dt;
+      if (mouse.on) {
+        const dx = o.x - mouse.x, dy = o.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < 170 && dist > 1) { const f = (1 - dist / 170) * 5; o.ox += dx / dist * f * dt; o.oy += dy / dist * f * dt; }
+      }
+      o.ox *= .92; o.oy *= .92;
+      if (o.y < -60) { o.y = H + 60; o.x = rnd(0, W); }
+      if (o.x < -60) o.x = W + 60; else if (o.x > W + 60) o.x = -60;
+      ctx.save();
+      ctx.translate(o.x + o.ox, o.y + o.oy);
+      ctx.rotate(o.rot + Math.sin(o.ph) * .12);
+      ctx.globalAlpha = isDark ? .55 : .5;
+      ctx.shadowColor = isDark ? 'rgba(168,85,247,.6)' : 'rgba(124,58,237,.25)';
+      ctx.shadowBlur = 14;
+      ctx.font = o.s + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+      ctx.fillText(o.e, 0, 0);
+      ctx.restore();
+    }
+    if (!reduceMotion) requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
+  document.addEventListener('mouseleave', () => { mouse.on = false; });
+  window.addEventListener('blur', () => { mouse.on = false; });
+   
+  window.addEventListener('mousedown', e => {
+    for (const d of dots) {
+      const dx = d.x - e.clientX, dy = d.y - e.clientY, dist = Math.hypot(dx, dy);
+      if (dist < 220 && dist > 1) { d.vx += dx / dist * 1.6; d.vy += dy / dist * 1.6; }
+    }
+  }, { passive: true });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduceMotion) frame(performance.now()); }, 150); });
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running && !reduceMotion) { last = performance.now(); requestAnimationFrame(frame); }
+  });
+   
+  setInterval(() => { for (const d of dots) { const sp = Math.hypot(d.vx, d.vy); if (sp > .3) { d.vx *= .9; d.vy *= .9; } } }, 400);
+
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+ 
+const S = {
+  products: [], settings: {}, me: null, cat: 'all', q: '', sort: '',
+  cart: LS.get('cart', []), favs: LS.get('favs', []), recent: LS.get('recent', []),
+  authMode: 'login', ofilter: 'all', orders: [], pal: { items: [], i: 0 }
+};
+
+const CAT_INFO = [
+  { k: 'ai', em: '🤖', t: 'AI – Trợ lý thông minh', q: 'Biến deadline thành chuyện của… ngày mai :)))',
+    tags: ['ChatGPT', 'Gemini Pro', 'Claude', 'Veo 3', 'Veo 4', 'Grok', 'ElevenLabs', 'HeyGen', 'Gamma', 'Cursor'],
+    d: 'Viết nội dung, nghiên cứu, lập trình, tạo ảnh, video, thuyết trình, lồng tiếng — một chiếc AI đúng lúc có thể cứu cả buổi deadline.' },
+  { k: 'design', em: '🎨', t: 'Thiết kế – Edit – Creator', q: '“Làm cho nó đẹp hơn một chút” :)))',
+    tags: ['Canva Pro', 'CapCut Pro', 'Adobe', 'Figma', 'Meitu VIP', 'Wink', 'Photoroom'],
+    d: 'Poster, chỉnh ảnh, dựng video, CV, presentation hay content social… cứ có công cụ là có cách làm.' },
+  { k: 'entertainment', em: '🎬', t: 'Giải trí – Xem gì cũng có', q: '“Ủa sao video lại có quảng cáo?” :)))',
+    tags: ['YouTube Premium', 'Netflix', 'FPT Play'],
+    d: 'Deadline xong rồi thì phải giải trí chứ. Không còn cảnh bị quảng cáo cắt ngang.' },
+  { k: 'study', em: '📚', t: 'Học tập – Làm việc – Nâng cấp bản thân', q: 'Học thì học cho tới nơi tới chốn.',
+    tags: ['Microsoft 365', 'Duolingo', 'ELSA Speak', 'Skillshare', 'Turnitin', 'Zoom', 'Google One'],
+    d: 'Ngoại ngữ, lưu trữ, họp online, kỹ năng mới — cần công cụ nào thì ghé tiệm tìm công cụ đó.' },
+  { k: 'pro', em: '📈', t: 'Công cụ chuyên nghiệp', q: 'Cho người cần nhiều hơn một tài khoản bình thường.',
+    tags: ['TradingView', 'Cursor', 'Figma', 'Adobe', 'Google One', 'Microsoft 365'],
+    d: 'Phân tích, lập trình, thiết kế, quản lý công việc — có đúng công cụ thì đỡ “đau đầu” hơn rất nhiều.' },
+  { k: 'vpn', em: '🔐', t: 'VPN & Bảo mật', q: '“Cánh cửa” kết nối Internet.',
+    tags: ['HMA', 'Surfshark', 'ExpressVPN', 'NordVPN', 'Proton VPN'],
+    d: 'Tăng quyền riêng tư, bảo mật kết nối, máy chủ ở nhiều khu vực.' },
+  { k: 'food', em: '🍢', t: 'Đồ ăn vặt – Nạp năng lượng', q: 'Học khuya mà bụng đói thì chịu sao nổi :)))',
+    tags: ['Bánh tráng trộn', 'Bánh tráng cuộn', 'Bánh tráng nướng', 'Đồ ăn vặt'],
+    d: 'Bánh tráng và đồ ăn vặt cho ca học khuya, đặt là có, ăn là ghiền.' }
+];
+const VPNS = ['HMA', 'Surfshark', 'ExpressVPN', 'NordVPN', 'PIA', 'PureVPN', 'Turbo VPN', 'AdGuard VPN', 'Hotspot Shield', 'Norton VPN', 'Proton VPN', 'IPVanish'];
+const STORE = [['🤖', 'Công cụ AI', 'ai'], ['🎨', 'Phần mềm thiết kế', 'design'], ['🎬', 'Công cụ edit video', 'CapCut'], ['📚', 'Nền tảng học tập', 'study'], ['🎧', 'Dịch vụ giải trí', 'entertainment'], ['☁️', 'Cloud & lưu trữ', 'Google One'], ['💻', 'Công cụ làm việc', 'pro'], ['🔐', 'VPN & bảo mật', 'vpn'], ['📈', 'Công cụ chuyên ngành', 'TradingView']];
+const RULES = [
+  'Kiểm tra kỹ <b>tên sản phẩm, loại gói, thời hạn và thiết bị hỗ trợ</b> trước khi đặt.',
+  'Với sản phẩm có nhiều loại tài khoản/gói dịch vụ, vui lòng đọc kỹ mô tả để chọn đúng nhu cầu.',
+  'Không chia sẻ thông tin truy cập cho người khác khi sản phẩm có quy định giới hạn sử dụng.',
+  'Không tự ý thay đổi thông tin bảo mật, mật khẩu hoặc các thiết lập của tài khoản khi sản phẩm không cho phép.',
+  'Nếu gặp vấn đề trong quá trình sử dụng, hãy liên hệ shop để được hỗ trợ.',
+  'Một số dịch vụ có thể thay đổi chính sách, tính năng hoặc khả năng hỗ trợ theo quy định của nhà cung cấp. Shop sẽ thông báo khi có thay đổi ảnh hưởng đến sản phẩm.',
+  'Tụi mình ưu tiên cung cấp các dịch vụ có nguồn gốc và điều kiện sử dụng rõ ràng; khách hàng vui lòng sử dụng đúng <b>điều khoản của nhà cung cấp dịch vụ</b>.'
+];
+const $ = id => document.getElementById(id);
+const byId = id => S.products.find(p => p.id === id);
+const inCat = (p, k) => k === 'all' || String(p.category).split(',').includes(k);
+
+ 
+function renderStatic() {
+  $('yr').textContent = new Date().getFullYear();
+  const shelf = [['🤖', 'ChatGPT', 6, 8], ['🎨', 'Canva', 60, 0], ['✂️', 'CapCut', 74, 42], ['▶️', 'YouTube', 10, 60], ['🛡️', 'VPN', 46, 72], ['🧠', 'Claude', 36, 28], ['📘', 'M365', 0, 34]];
+  $('shelf').insertAdjacentHTML('beforeend', shelf.map((s, i) =>
+    `<button class="fl" style="left:${s[2]}%;top:${s[3]}%;animation-delay:${-i * 0.9}s" data-depth="${(i % 3 + 1) * 8}" onclick="setQuery('${s[1]}')" aria-label="${s[1]}"><i style="animation-delay:${-i * 0.9}s">${pIcon({ icon: s[0], name: s[1] })}</i><span>${s[1]}</span></button>`).join(''));
+  const names = ['ChatGPT', 'Gemini', 'Claude', 'Veo', 'Canva', 'CapCut', 'Adobe', 'Figma', 'YouTube', 'Netflix', 'Microsoft 365', 'Duolingo', 'ELSA', 'TradingView', 'Cursor', 'ElevenLabs', 'HeyGen', 'Gamma', 'NordVPN', 'ExpressVPN'];
+  const m = names.map(n => `<button onclick="setQuery('${n}')">${pIcon({ icon: '✦', name: n })} ${n}</button>`).join('');
+  $('marq').innerHTML = m + m;
+  $('vpnGrid').innerHTML = VPNS.map(v => `<button onclick="setQuery('${v}')">${v}</button>`).join('');
+  $('store').innerHTML = STORE.map((s, i) => `<button class="reveal" style="--d:${i * .05}s" onclick="${CATS[s[2]] ? `pickCat('${s[2]}')` : `setQuery('${s[2]}')`}"><i>${s[0]}</i>${s[1]}</button>`).join('');
+  renderRules();
+  // typing
+  const words = ['Canva Pro', 'CapCut Pro', 'ChatGPT', 'Gemini', 'Claude', 'Veo 3', 'một chiếc VPN'];
+  let wi = 0, ci = words[0].length, del = true;
+  const el = $('typing');
+  (function tick() {
+    el.textContent = words[wi].slice(0, ci);
+    if (del) { ci--; if (ci < 0) { del = false; wi = (wi + 1) % words.length; ci = 0; } }
+    else { ci++; if (ci > words[wi].length) { del = true; setTimeout(tick, 1600); return; } }
+    setTimeout(tick, del ? 40 : 85);
+  })();
+  el.style.cursor = 'pointer'; el.onclick = () => setQuery(el.textContent.replace('một chiếc ', ''));
+}
+
+function renderCats() {
+  $('cats').innerHTML = CAT_INFO.map((c, i) => {
+    const n = S.products.filter(p => inCat(p, c.k)).length;
+    return `<div class="card cat spot tilt reveal" style="--d:${i * 0.07}s" onclick="pickCat('${c.k}')" tabindex="0" onkeydown="if(event.key==='Enter')pickCat('${c.k}')">
+      ${n ? `<span class="cnum">${n} món</span>` : ''}
+      <span class="em">${c.em}</span><h3>${c.t}</h3><div class="q">${c.q}</div>
+      <div class="tags">${c.tags.map(t => `<button onclick="event.stopPropagation();setQuery('${t}')">${t}</button>`).join('')}</div>
+      <p class="muted" style="font-size:14px">${c.d}</p>
+      <div class="more" style="margin-top:12px">Xem kệ hàng <i>→</i></div></div>`;
+  }).join('');
+  revealOnScroll($('cats'));
+}
+
+function renderChips() {
+  const favN = S.favs.filter(byId).length;
+  const keys = Object.keys(CATS).concat(favN ? ['fav'] : []);
+  $('chips').innerHTML = keys.map(k => {
+    const n = k === 'fav' ? favN : S.products.filter(p => inCat(p, k)).length;
+    return `<button class="chip ${k === S.cat ? 'on' : ''}" data-k="${k}" onclick="pickCat('${k}',true)">${k === 'fav' ? '❤️ Yêu thích' : CATS[k]}<span class="c">${n}</span></button>`;
+  }).join('');
+}
+
+function renderRules() {
+  const read = LS.get('rulesRead', []);
+  $('rules').innerHTML = RULES.map((r, i) => `<div class="card rule reveal ${read.includes(i) ? 'ok' : ''}" style="--d:${i * .05}s" onclick="toggleRule(${i},this)"><div>${r}</div></div>`).join('');
+  updRules(read);
+  revealOnScroll($('rules'));
+}
+function toggleRule(i, el) {
+  let read = LS.get('rulesRead', []);
+  read = read.includes(i) ? read.filter(x => x !== i) : read.concat(i);
+  LS.set('rulesRead', read); el.classList.toggle('ok'); updRules(read);
+  if (read.length === RULES.length) { toast('Cảm ơn bạn đã đọc hết quy tắc 💜', 'ok'); confetti(30); }
+}
+function updRules(read) {
+  $('rulesTxt').textContent = `Đã đọc ${read.length}/${RULES.length}`;
+  $('rulesBar').style.width = read.length / RULES.length * 100 + '%';
+  $('rulesBar').style.background = read.length === RULES.length ? 'var(--ok)' : 'var(--grad)';
+}
+
+ 
+function pickCat(k, stay) {
+  S.cat = k; renderChips(); renderProducts();
+  const c = document.querySelector(`#chips .chip[data-k="${k}"]`); if (c) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  if (!stay) goShelf();
+}
+function setQuery(t) {
+  closeAll(); S.q = t; $('q').value = t; S.cat = 'all'; renderChips(); renderProducts(); if (t) goShelf();
+}
+function pickSort(v) { S.sort = v; $('sort').value = v; renderProducts(); goShelf(); }
+function goShelf() { $('san-pham').scrollIntoView({ behavior: 'smooth' }); }
+
+function filtered() {
+  const q = norm(S.q.trim());
+  let list = S.products.filter(p =>
+    (S.cat === 'fav' ? S.favs.includes(p.id) : inCat(p, S.cat)) &&
+    (!q || norm(p.name + ' ' + p.description + ' ' + p.category).includes(q)));
+  if (S.sort === 'asc') list.sort((a, b) => a.price - b.price);
+  if (S.sort === 'desc') list.sort((a, b) => b.price - a.price);
+  if (S.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  return list;
+}
+
+function productCard(p, i) {
+  const out = p.stock === 0, inCart = S.cart.find(c => c.id === p.id), fav = S.favs.includes(p.id);
+  const off = p.oldPrice > p.price && p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  return `<div class="card prod spot tilt ${out ? 'out' : ''}" style="animation-delay:${Math.min(i, 12) * 0.04}s" data-id="${p.id}" onclick="showProduct('${p.id}')" tabindex="0" onkeydown="if(event.key==='Enter')showProduct('${p.id}')">
+    <div class="prod-top"><div class="ic">${p.imageUrl ? `<img class="prod-image" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="prod-fallback">${pIcon(p)}</span>` : pIcon(p)}</div>
+      <div class="tr">${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}
+      <button class="fav ${fav ? 'on' : ''}" onclick="event.stopPropagation();toggleFav('${p.id}',this)" aria-label="Yêu thích">${fav ? '❤️' : '🤍'}</button></div></div>
+    <h4>${hl(p.name, S.q.trim())}</h4>
+    <div class="desc">${esc(p.description)}</div>
+    <div class="meta">${p.duration ? `<span>⏳ ${esc(p.duration)}</span>` : ''}${p.warrantyDays ? `<span>🛡️ BH ${p.warrantyDays} ngày</span>` : ''}${p.stock > 0 && p.stock < 10 ? `<span class="low">🔥 Còn ${p.stock}</span>` : ''}${out ? '<span class="low">Hết hàng</span>' : ''}</div>
+    <div class="prod-b">
+      <div class="price">${p.oldPrice > p.price ? `<s>${money(p.oldPrice)}</s>` : ''}<b class="grad-text">${p.price ? money(p.price) : 'Liên hệ'}</b>${off ? `<span class="off">-${off}%</span>` : ''}</div>
+      <button class="add ${inCart ? 'in-cart' : ''}" ${out ? 'disabled' : ''} onclick="event.stopPropagation();addCart('${p.id}',this)" aria-label="Thêm vào giỏ">${inCart ? `✓<span class="q">${inCart.qty}</span>` : '+'}</button>
+    </div></div>`;
+}
+
+function renderProducts() {
+  const list = filtered(), g = $('grid');
+  $('searchBox').classList.toggle('has', !!S.q);
+  const parts = [];
+  if (S.cat !== 'all') parts.push(S.cat === 'fav' ? '❤️ Yêu thích' : CATS[S.cat]);
+  if (S.q) parts.push(`“${esc(S.q)}”`);
+  $('resultInfo').innerHTML = `<b style="color:var(--text)">${list.length}</b> món${parts.length ? ' · ' + parts.join(' · ') + ` · <a href="#" onclick="resetFilter();return false" style="color:var(--pri);font-weight:600">Xóa lọc</a>` : ''}`;
+  if (!list.length) {
+    g.innerHTML = `<div class="empty" style="grid-column:1/-1"><span class="e">🧺</span><b>Chưa thấy món này trên kệ.</b><br>Cứ thử hỏi tiệm trước đã :)))
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn sm" onclick="resetFilter()">Xem tất cả</button>${contactHtml()}</div></div>`;
+    return;
+  }
+  const doIt = () => { g.innerHTML = list.map(productCard).join(''); };
+  if (window._vt) { try { window._vt.skipTransition(); } catch (e) {} }
+  if (document.startViewTransition && !reduceMotion && g.children.length && g.children.length < 60) {
+    const vt = document.startViewTransition(doIt); window._vt = vt;
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {}));
+    vt.finished.finally(() => { if (window._vt === vt) window._vt = null; });
+  } else doIt();
+}
+function resetFilter() { S.q = ''; $('q').value = ''; S.cat = 'all'; S.sort = ''; $('sort').value = ''; renderChips(); renderProducts(); }
+function refreshCard(id) {
+  const el = document.querySelector(`.prod[data-id="${id}"]`), p = byId(id);
+  if (el && p) { const i = [...el.parentNode.children].indexOf(el); el.outerHTML = productCard(p, i).replace(/animation-delay:[^;"]+/, 'animation:none'); }
+}
+
+function toggleFav(id, btn) {
+  const on = !S.favs.includes(id);
+  S.favs = on ? S.favs.concat(id) : S.favs.filter(x => x !== id);
+  LS.set('favs', S.favs);
+  if (btn) { btn.classList.toggle('on', on); btn.textContent = on ? '❤️' : '🤍'; if (on) burst(btn, ['❤️', '💖', '✨']); }
+  toast(on ? 'Đã thêm vào Yêu thích' : 'Đã bỏ khỏi Yêu thích');
+  renderChips(); if (S.cat === 'fav') renderProducts();
+}
+
+/* ================= PRODUCT DETAIL ================= */
+function showProduct(id) {
+  const p = byId(id); if (!p) return;
+  S.recent = [id].concat(S.recent.filter(x => x !== id)).slice(0, 8); LS.set('recent', S.recent);
+  const out = p.stock === 0, fav = S.favs.includes(id);
+  const related = S.products.filter(x => x.id !== id && String(x.category).split(',').some(c => String(p.category).split(',').includes(c))).slice(0, 4);
+  let qty = 1;
+  $('mProductBody').innerHTML = `
+    <div class="pd-hero"><div class="ic">${p.imageUrl ? `<img class="pd-image" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>${pIcon(p)}</span>` : pIcon(p)}</div><div><h3 style="padding:0">${esc(p.name)}</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${String(p.category).split(',').map(c => `<button class="chip" style="padding:3px 10px;font-size:12px" onclick="pickCat('${c}');closeAll()">${CATS[c] || c}</button>`).join('')}${p.badge ? `<span class="badge st-warranty">${esc(p.badge)}</span>` : ''}</div></div></div>
+    <div class="kv"><span class="muted">Giá</span><b><span class="grad-text" style="font-size:22px">${p.price ? money(p.price) : 'Liên hệ'}</span>${p.oldPrice > p.price ? `<s class="muted" style="font-weight:400">${money(p.oldPrice)}</s>` : ''}</b>
+      ${p.duration ? `<span class="muted">Thời hạn</span><b>⏳ ${esc(p.duration)}</b>` : ''}
+      <span class="muted">Bảo hành</span><b>🛡️ ${p.warrantyDays ? p.warrantyDays + ' ngày kể từ khi giao' : 'Không'}</b>
+      <span class="muted">Tình trạng</span><b>${out ? '🔴 Hết hàng' : p.stock > 0 ? '🟠 Còn ' + p.stock : '🟢 Còn hàng'}</b></div>
+    <p style="white-space:pre-wrap;font-size:15px">${esc(p.description)}</p>
+    ${p.images && p.images.length ? `<div class="product-gallery">${p.images.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
+    <div class="note warn">Vui lòng đọc kỹ mô tả, loại gói và thiết bị hỗ trợ trước khi đặt. Sử dụng đúng điều khoản của nhà cung cấp dịch vụ.</div>
+    <div class="pd-row">
+      <div class="qty lg"><button onclick="pdQty(-1)">−</button><span id="pdQ">1</span><button onclick="pdQty(1)">+</button></div>
+      <button class="btn pri" ${out ? 'disabled' : ''} id="pdAdd" onclick="addCart('${id}',this,+pdQ.textContent)">🛒 Thêm · <span id="pdT">${money(p.price)}</span></button>
+      <button class="icon-btn fav ${fav ? 'on' : ''}" onclick="toggleFav('${id}',this)" aria-label="Yêu thích">${fav ? '❤️' : '🤍'}</button>
+    </div>
+    <button class="btn ghost block" style="margin-top:8px" ${out ? 'disabled' : ''} onclick="buyNow('${id}')">⚡ Mua ngay</button>
+    ${related.length ? `<h4 style="margin:20px 0 10px">Có thể bạn cũng cần</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">
+      ${related.map(r => `<button class="orow" style="margin:0;flex-direction:column;align-items:flex-start;gap:2px" onclick="showProduct('${r.id}')"><span style="font-size:22px">${pIcon(r)}</span><b style="font-size:13px">${esc(r.name)}</b><span class="grad-text" style="font-weight:700;font-size:13px">${money(r.price)}</span></button>`).join('')}</div>` : ''}`;
+  window.pdQty = d => { qty = Math.max(1, Math.min(20, qty + d)); $('pdQ').textContent = qty; $('pdT').textContent = money(p.price * qty); };
+  if (!$('mProduct').classList.contains('show')) openModal('mProduct'); else $('mProduct').scrollTop = 0;
+}
+function buyNow(id) { if (!S.cart.find(c => c.id === id)) addCart(id, null, 1, true); closeAll(); setTimeout(openCheckout, 200); }
+
+/* ================= CART ================= */
+function saveCart() { LS.set('cart', S.cart); updateCartCount(); }
+function updateCartCount() {
+  const n = S.cart.reduce((a, b) => a + b.qty, 0);
+  ['cartCnt', 'cartCntM'].forEach(id => { const c = $(id); c.textContent = n; c.classList.toggle('on', n > 0); });
+}
+function addCart(id, btn, qty, silent) {
+  const p = byId(id); if (!p) return;
+  qty = qty || 1;
+  const it = S.cart.find(x => x.id === id);
+  const cur = it ? it.qty : 0, max = p.stock >= 0 ? Math.min(20, p.stock) : 20;
+  if (cur >= max) return toast('Đã đạt số lượng tối đa cho món này', 'err');
+  if (it) it.qty = Math.min(max, it.qty + qty); else S.cart.push({ id, qty: Math.min(max, qty) });
+  saveCart();
+  if (btn) flyToCart(btn, p.icon);
+  ['cartBtn', 'cartBtnM'].forEach(k => { const cb = $(k); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); });
+  refreshCard(id);
+  if (!silent) toast('Đã thêm ' + p.name + ' vào giỏ', 'ok');
+  if ($('cart').classList.contains('show')) renderCart();
+}
+function flyToCart(from, icon) {
+  if (reduceMotion) return;
+  const target = $(getComputedStyle($('bnav')).display !== 'none' ? 'cartBtnM' : 'cartBtn');
+  const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.textContent = icon;
+  el.style.cssText = `position:fixed;left:${a.left + a.width / 2 - 16}px;top:${a.top}px;font-size:32px;z-index:400;pointer-events:none`;
+  document.body.appendChild(el);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top - a.top;
+  el.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 120}px) scale(1.3)`, opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px,${dy}px) scale(.3)`, opacity: .4 }], { duration: 800, easing: 'cubic-bezier(.5,0,.5,1)' }).onfinish = () => el.remove();
+}
+function burst(el, chars) {
+  if (reduceMotion) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('span'); s.textContent = chars[i % chars.length];
+    s.style.cssText = `position:fixed;left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;z-index:400;pointer-events:none;font-size:14px`;
+    document.body.appendChild(s);
+    const a = i / 8 * Math.PI * 2, d = 40 + Math.random() * 20;
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d - 7}px,${Math.sin(a) * d - 7}px) scale(1)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => s.remove();
+  }
+}
+function cartLines() { return S.cart.map(c => ({ ...c, p: byId(c.id) })).filter(c => c.p); }
+function openCart() { renderCart(); openModal('cart'); }
+function renderCart() {
+  const lines = cartLines();
+  S.cart = lines.map(l => ({ id: l.id, qty: l.qty })); saveCart();
+  const n = lines.reduce((a, l) => a + l.qty, 0);
+  $('cartN').textContent = n ? `(${n})` : '';
+  const body = $('cartBody'), foot = $('cartFoot');
+  if (!lines.length) {
+    const sug = S.products.filter(p => p.badge).slice(0, 3);
+    body.innerHTML = `<div class="empty"><span class="e">🛒</span>Giỏ đang trống trơn :)))<br>Ghé kệ hàng chọn vài món nhé.</div>
+      ${sug.length ? `<b style="font-size:14px">🔥 Đang bán chạy</b>${sug.map(p => `<div class="ci"><div class="ic">${pIcon(p)}</div><div class="n"><b>${esc(p.name)}</b><span class="muted" style="font-size:13px">${money(p.price)}</span></div><button class="btn sm" onclick="addCart('${p.id}',this)">+ Thêm</button></div>`).join('')}` : ''}`;
+    foot.innerHTML = `<button class="btn block" onclick="closeAll();goShelf()">Xem kệ hàng</button>`;
+    return;
+  }
+  body.innerHTML = lines.map((l, i) => `<div class="ci" style="animation-delay:${i * .04}s" data-id="${l.id}"><div class="ic">${pIcon(l.p)}</div>
+    <div class="n"><b>${esc(l.p.name)}</b><span class="muted" style="font-size:13px">${money(l.p.price)}${l.p.duration ? ' · ' + esc(l.p.duration) : ''}</span></div>
+    <div class="qty"><button onclick="chQty('${l.id}',-1)" aria-label="Bớt">−</button><span>${l.qty}</span><button onclick="chQty('${l.id}',1)" aria-label="Thêm">+</button></div>
+    <button class="del" onclick="rmLine('${l.id}')" aria-label="Xóa">🗑️</button></div>`).join('');
+  const total = lines.reduce((a, l) => a + l.p.price * l.qty, 0);
+  const saved = lines.reduce((a, l) => a + (l.p.oldPrice > l.p.price ? (l.p.oldPrice - l.p.price) * l.qty : 0), 0);
+  foot.innerHTML = `${saved ? `<div class="sum sm"><span>Tiết kiệm</span><span style="color:var(--ok);font-weight:700">−${money(saved)}</span></div>` : ''}
+    <div class="sum"><span>Tạm tính</span><span class="grad-text" id="cartTotal">${money(total)}</span></div>
+    <button class="btn pri block lg" onclick="openCheckout()">Đặt hàng →</button>
+    <button class="btn ghost block sm" style="margin-top:6px" onclick="clearCart()">Xóa giỏ hàng</button>`;
+}
+function chQty(id, d) {
+  const it = S.cart.find(x => x.id === id), p = byId(id); if (!it) return;
+  if (it.qty + d <= 0) return rmLine(id);
+  const max = p && p.stock >= 0 ? Math.min(20, p.stock) : 20;
+  if (it.qty + d > max) return toast('Đã đạt số lượng tối đa', 'err');
+  it.qty += d; saveCart(); renderCart(); refreshCard(id);
+}
+function rmLine(id) {
+  const el = document.querySelector(`.ci[data-id="${id}"]`);
+  const prev = S.cart.slice();
+  const done = () => { S.cart = S.cart.filter(x => x.id !== id); saveCart(); renderCart(); refreshCard(id); undoToast(prev); };
+  if (el) { el.classList.add('rm'); setTimeout(done, 250); } else done();
+}
+async function clearCart() {
+  if (!await ask('Xóa hết món trong giỏ?', 'Xóa hết', '🗑️')) return;
+  const prev = S.cart.slice(); S.cart = []; saveCart(); renderCart(); renderProducts(); undoToast(prev);
+}
+function undoToast(prev) {
+  toast('Đã xóa khỏi giỏ · bấm để hoàn tác');
+  const t = document.querySelector('#toasts .toast:last-child');
+  if (t) t.onclick = () => { S.cart = prev; saveCart(); renderCart(); renderProducts(); t.remove(); toast('Đã hoàn tác', 'ok'); };
+}
+
+/* ================= CHECKOUT ================= */
+function openCheckout() {
+  const lines = cartLines(); if (!lines.length) return;
+  closeAll();
+  $('coWho').innerHTML = S.me
+    ? `Đặt với tài khoản <b>${esc(S.me.username)}</b> – đơn sẽ lưu vào lịch sử của bạn.`
+    : `Bạn đang mua <b>ẩn danh</b>. Đơn được lưu trên trình duyệt này kèm mã bí mật. <a href="#" style="color:var(--pri);font-weight:600" onclick="closeAll();openAuth('register');return false">Tạo tài khoản</a> để lưu lịch sử bảo hành lâu dài.`;
+  const total = lines.reduce((a, l) => a + l.p.price * l.qty, 0);
+  $('coItems').innerHTML = lines.map(l =>
+    `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px"><span>${pIcon(l.p)} ${esc(l.p.name)} <span class="muted">× ${l.qty}</span></span><b>${money(l.p.price * l.qty)}</b></div>`).join('') +
+    `<div class="sum" style="margin-top:12px"><span>Tổng</span><span class="grad-text" id="coTotal">0đ</span></div>`;
+  $('coContact').value = LS.get('lastContact', '');
+  $('coAgree').checked = LS.get('rulesRead', []).length === RULES.length;
+  setTimeout(() => { openModal('mCheckout'); countUp($('coTotal'), total, money, 600); }, 60);
+}
+
+async function placeOrder(btn) {
+  if (!$('coAgree').checked) { markBad($('coAgree')); return toast('Vui lòng xác nhận đã đọc quy tắc', 'err'); }
+  const contact = $('coContact').value.trim();
+  const r = await busy(btn, () => api('placeOrder', { items: S.cart, contact, note: $('coNote').value }));
+  LS.set('lastContact', contact);
+  if (r.guestKey) { const g = LS.get('guestOrders', []); g.unshift({ code: r.order.code, key: r.guestKey }); LS.set('guestOrders', g.slice(0, 50)); }
+  S.cart = []; saveCart(); renderProducts();
+  $('coNote').value = ''; $('noteCnt').textContent = '0/500';
+  closeAll(); confetti(90);
+  const o = r.order;
+  const saveTxt = `Tiệm Tạp Hóa Công Nghệ\nMã đơn: ${o.code}${r.guestKey ? '\nMã bí mật: ' + r.guestKey : ''}\nTổng: ${money(o.total)}\nTra cứu: ${APP_URL}`;
+  $('mSuccessBody').innerHTML = `
+    <div class="stepper"><div class="on"></div><div class="on"></div><div class="on"></div></div>
+    <div class="check">✓</div>
+    <h3 style="text-align:center;padding:0">Đặt hàng thành công!</h3>
+    <p class="muted" style="text-align:center">Tiệm đã nhận đơn của bạn :&gt;&gt;</p>
+    <div class="kv" style="margin-top:16px"><span class="muted">Mã đơn</span><b>${esc(o.code)} <button class="btn sm" onclick="copyText('${o.code}',this)">📋 Chép</button></b>
+    ${r.guestKey ? `<span class="muted">Mã bí mật</span><b>${esc(r.guestKey)} <button class="btn sm" onclick="copyText('${r.guestKey}',this)">📋 Chép</button></b>` : ''}
+    <span class="muted">Tổng tiền</span><b class="grad-text" style="font-size:18px">${money(o.total)}</b></div>
+    ${r.guestKey ? `<div class="note warn">⚠️ Hãy <b>lưu lại mã đơn + mã bí mật</b>. Đây là cách duy nhất để xem đơn và bảo hành nếu bạn xóa dữ liệu trình duyệt. Tiệm không lưu danh tính của bạn nên không thể tra ra giúp.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="svCopy">📋 Chép tất cả</button><button class="btn sm" id="svFile">⬇️ Tải file .txt</button></div>` : ''}
+    ${paymentBox(o)}
+    <button class="btn pri block" style="margin-top:12px" onclick="closeAll();showOrder('${o.code}')">Xem chi tiết đơn →</button>`;
+  if (r.guestKey) {
+    $('svCopy').onclick = e => copyText(saveTxt, e.currentTarget);
+    $('svFile').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([saveTxt], { type: 'text/plain' })); a.download = 'don-' + o.code + '.txt'; a.click(); };
+  }
+  setTimeout(() => openModal('mSuccess'), 80);
+}
+
+function payPoints(code, btn) { // dùng tài khoản TGU (điểm nạp) để trả đơn — xử lý ở /congcu/tai-khoan.js
+  if (!window.CCTK) return toast('Đang tải tài khoản, thử lại sau giây lát', 'err');
+  window.CCTK.payShop(code).then(() => { if (btn) { btn.disabled = true; btn.textContent = '✓ Đã trả bằng điểm — chờ tiệm xác nhận'; } }).catch(() => {});
+}
+function paymentBox(o) {
+  const s = S.settings;
+  if (o.status !== 'pending') return '';
+  let h = '<div class="card" style="margin-top:14px;box-shadow:none;background:var(--card2)"><b>💳 Thanh toán</b>';
+  if (S.me) { const pts = Math.ceil((+o.total || 0) / 1000);
+    h += `<div style="margin:10px 0 12px;padding:12px;border-radius:14px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1)"><b>⭐ Trả bằng điểm nạp TGU</b><div class="muted" style="font-size:13px;margin:2px 0 8px">Cần <b>${pts.toLocaleString('vi-VN')} điểm</b> (1 điểm = 1.000đ). Điểm trừ ngay, tiệm xác nhận rồi giao hàng.</div><button class="btn pri block" onclick="payPoints('${esc(o.code)}',this)">⭐ Thanh toán ${pts.toLocaleString('vi-VN')} điểm</button></div><div class="muted" style="text-align:center;font-size:12.5px;margin-bottom:8px">— hoặc chuyển khoản —</div>`; }
+  if (s.bankCode && s.bankAccount) {
+    const url = `https://img.vietqr.io/image/${encodeURIComponent(s.bankCode)}-${encodeURIComponent(s.bankAccount)}-compact2.png?amount=${o.total}&addInfo=${encodeURIComponent(o.code)}&accountName=${encodeURIComponent(s.bankOwner || '')}`;
+    h += `<img class="qr" src="${url}" alt="QR thanh toán" referrerpolicy="no-referrer" loading="lazy">
+      <div class="kv"><span class="muted">Ngân hàng</span><b>${esc(s.bankCode)}</b>
+      <span class="muted">Số TK</span><b>${esc(s.bankAccount)} <button class="btn sm" onclick="copyText('${esc(s.bankAccount)}',this)">📋</button></b>
+      ${s.bankOwner ? `<span class="muted">Chủ TK</span><b>${esc(s.bankOwner)}</b>` : ''}
+      <span class="muted">Số tiền</span><b>${money(o.total)} <button class="btn sm" onclick="copyText('${o.total}',this)">📋</button></b>
+      <span class="muted">Nội dung</span><b>${esc(o.code)} <button class="btn sm" onclick="copyText('${o.code}',this)">📋</button></b></div>`;
+  }
+  h += `<p class="muted" style="font-size:13px">${esc(s.paymentNote || '')}</p>${contactHtml()}</div>`;
+  return h;
+}
+function contactHtml() {
+  const s = S.settings, a = [];
+  if (s.zalo) a.push(`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(/^https?:/.test(s.zalo) ? s.zalo : 'https://zalo.me/' + s.zalo)}">💬 Zalo</a>`);
+  if (s.telegram) a.push(`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(/^https?:/.test(s.telegram) ? s.telegram : 'https://t.me/' + s.telegram.replace('@', ''))}">✈️ Telegram</a>`);
+  if (s.facebook) a.push(`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(s.facebook)}">📘 Facebook</a>`);
+  if (s.email) a.push(`<a class="btn sm" href="mailto:${esc(s.email)}">✉️ Email</a>`);
+  return a.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;justify-content:inherit">${a.join('')}</div>` : '';
+}
+function confetti(n) {
+  if (reduceMotion) return;
+  const colors = ['#7c3aed', '#ec4899', '#06b6d4', '#f59e0b', '#10b981'];
+  for (let i = 0; i < (n || 70); i++) {
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % 5];
+    c.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    c.style.animationDuration = 1.8 + Math.random() * 1.8 + 's'; c.style.animationDelay = Math.random() * .4 + 's';
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4400);
+  }
+}
+
+/* ================= AUTH ================= */
+function renderUser() {
+  const box = $('userBox');
+  if (!S.me) { box.innerHTML = `<div style="display:flex;gap:6px"><button class="btn sm" onclick="openAuth('login')">Đăng nhập</button><button class="btn pri sm" onclick="openAuth('register')">Đăng ký</button></div>`; $('accBtnM').innerHTML = '<b>👤</b>Đăng nhập / Đăng ký'; return; }
+  const nm = S.me.displayName || S.me.username;
+  $('accBtnM').innerHTML = `<b><span class="avatar" style="width:24px;height:24px;font-size:11px;margin:auto">${esc(nm[0].toUpperCase())}</span></b>Tài khoản`;
+  box.innerHTML = `<button class="btn sm" style="padding:5px 12px 5px 5px" onclick="$('dd').classList.toggle('show')" aria-haspopup="true"><span class="avatar">${esc(nm[0].toUpperCase())}</span><span>${esc(nm)}</span> ▾</button>
+    <div class="dropdown" id="dd">${accountMenu()}</div>`;
+}
+function accountMenu() {
+  return `<div class="hd"><b>${esc(S.me.displayName || S.me.username)}</b><div class="muted" style="font-size:12px">@${esc(S.me.username)}</div></div>
+    <button onclick="openOrders()">📜 Lịch sử đơn hàng</button>
+    <button onclick="pickCat('fav');closeAll();$('dd')&&$('dd').classList.remove('show')">❤️ Yêu thích (${S.favs.length})</button>
+    <button onclick="openPw()">🔑 Đổi mật khẩu</button>
+    <button onclick="closeAll();$('dd')&&$('dd').classList.remove('show');window.openSellApply&&window.openSellApply()">🏪 Đăng ký bán hàng</button>
+    ${S.me.role === 'admin' ? `<button onclick="window.open(APP_URL + '?page=admin','_top')">🛠️ Trang quản trị</button>` : ''}
+    <button onclick="logout()" style="color:var(--err)">🚪 Đăng xuất</button>`;
+}
+function openAccount() { $('mAccountBody').innerHTML = `<div class="dropdown show" style="position:static;box-shadow:none;border:0;padding:0">${accountMenu()}</div>`; openModal('mAccount'); }
+document.addEventListener('click', e => { const d = $('dd'); if (d && !e.target.closest('.user-menu')) d.classList.remove('show'); });
+
+function openAuth(mode) {
+  // Một tài khoản cho cả web: dùng tài khoản TGU (tự liên kết Tiệm)
+  if (window.CCTK && !window.CCTK.user()) { return mode === 'register' ? window.CCTK.register() : window.CCTK.login(); }
+  if (window.CCTK && window.CCTK.user() && !window.CCTK.linked().shop) { return window.CCTK.open('lk'); }
+  authTab(mode || 'login'); openModal('mAuth');
+}
+function authTab(m) {
+  S.authMode = m;
+  $('authTabs').classList.toggle('r', m === 'register');
+  $('tLogin').classList.toggle('on', m === 'login'); $('tReg').classList.toggle('on', m === 'register');
+  ['auFullNameF', 'auEmailF', 'auPhoneF', 'auConsentF', 'auWarn', 'auHint'].forEach(id => $(id).classList.toggle('hidden', m === 'login'));
+  ['auFullName', 'auEmail', 'auPhone', 'auConsent'].forEach(id => { const el = $(id); if (el) el.required = m === 'register'; });
+  $('auPass').minLength = m === 'register' ? 8 : 6;
+  $('auPass').placeholder = m === 'register' ? 'Tối thiểu 8 ký tự' : 'Nhập mật khẩu';
+  const meter = document.querySelector('#mAuth .meter'); if (meter) meter.classList.toggle('hidden', m === 'login');
+  $('auBtn').textContent = m === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
+  $('auPass').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+}
+function randomName() {
+  const a = ['Mèo', 'Cú', 'Gấu', 'Cáo', 'Thỏ', 'Rồng', 'Chim cánh cụt'], b = ['Deadline', 'Chăm chỉ', 'Bí ẩn', 'Ngủ gật', 'Tốc độ', 'Siêu cấp', 'Cà phê'];
+  $('auName').value = a[Math.random() * a.length | 0] + ' ' + b[Math.random() * b.length | 0];
+  if (!$('auUser').value) $('auUser').value = norm($('auName').value).replace(/[^a-z0-9]+/g, '_') + '_' + (Math.random() * 90 + 10 | 0);
+}
+async function doAuth(e) {
+  e.preventDefault();
+  const u = $('auUser'), p = $('auPass');
+  if (!/^[a-zA-Z0-9_.]{3,24}$/.test(u.value.trim())) { markBad(u); return toast('Tên đăng nhập 3–24 ký tự không dấu', 'err'); }
+  if (S.authMode === 'register') {
+    if ($('auFullName').value.trim().length < 2) { markBad($('auFullName')); return toast('Vui lòng nhập họ và tên', 'err'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('auEmail').value.trim())) { markBad($('auEmail')); return toast('Email chưa hợp lệ', 'err'); }
+    if (!/^(?:0[0-9]{9}|\+84[0-9]{9})$/.test($('auPhone').value.replace(/[\s().-]/g, ''))) { markBad($('auPhone')); return toast('Số điện thoại cần 10 số hoặc đầu +84', 'err'); }
+    if (!$('auConsent').checked) { markBad($('auConsent')); return toast('Vui lòng đồng ý thông báo sử dụng dữ liệu', 'err'); }
+  }
+  if (p.value.length < (S.authMode === 'register' ? 8 : 6)) { markBad(p); return toast(S.authMode === 'register' ? 'Mật khẩu tối thiểu 8 ký tự' : 'Mật khẩu tối thiểu 6 ký tự', 'err'); }
+  const r = await busy($('auBtn'), () => api(S.authMode, {
+    username: u.value, password: p.value,
+    fullName: $('auFullName').value, displayName: $('auFullName').value,
+    email: $('auEmail').value, phone: $('auPhone').value, consent: $('auConsent').checked
+  }));
+  LS.set('token', r.token); S.me = r.me; renderUser(); closeAll();
+  if (S.authMode === 'register') {
+    $('auFullName').value = $('auEmail').value = $('auPhone').value = '';
+    $('auConsent').checked = false; confetti(40);
+  }
+  p.value = ''; p.dispatchEvent(new Event('input'));
+  const g = LS.get('guestOrders', []);
+  if (g.length) { try { const n = await api('claimOrders', { list: g }); if (n) toast('Đã gộp ' + n + ' đơn ẩn danh vào tài khoản', 'ok'); } catch (err) {} }
+}
+async function logout() {
+  if (!await ask('Đăng xuất khỏi tài khoản?', 'Đăng xuất', '👋')) return;
+  try { await api('logout'); } catch (e) {}
+  LS.del('token'); S.me = null; renderUser(); closeAll(); toast('Đã đăng xuất');
+}
+function openPw() { closeAll(); openModal('mPw'); }
+async function changePw(e) {
+  e.preventDefault();
+  await busy($('pwBtn'), () => api('changePassword', { oldPassword: pwOld.value, newPassword: pwNew.value }));
+  pwOld.value = pwNew.value = ''; closeAll(); toast('Đã đổi mật khẩu', 'ok');
+}
+
+/* ================= ORDERS ================= */
+async function openOrders() {
+  closeAll();
+  $('ordersSub').textContent = S.me ? 'Tất cả đơn của tài khoản @' + S.me.username : 'Đơn ẩn danh lưu trên trình duyệt này';
+  $('ordersFilter').innerHTML = '';
+  $('ordersBody').innerHTML = '<div class="skeleton" style="height:72px;margin-bottom:10px"></div>'.repeat(3);
+  openModal('mOrders');
+  try {
+    S.orders = S.me ? await api('myOrders') : await api('guestOrders', { list: LS.get('guestOrders', []) });
+    S.ofilter = 'all'; renderOrderList();
+  } catch (e) { $('ordersBody').innerHTML = `<div class="empty"><span class="e">😵</span>${esc(e.message)}</div>`; }
+}
+function renderOrderList() {
+  const list = S.orders.filter(o => S.ofilter === 'all' || o.status === S.ofilter);
+  const keys = ['all'].concat(Object.keys(STATUS).filter(k => S.orders.some(o => o.status === k)));
+  $('ordersFilter').innerHTML = S.orders.length ? keys.map(k => `<button class="chip ${S.ofilter === k ? 'on' : ''}" onclick="S.ofilter='${k}';renderOrderList()">${k === 'all' ? 'Tất cả' : STATUS_IC[k] + ' ' + STATUS[k]}<span class="c">${k === 'all' ? S.orders.length : S.orders.filter(o => o.status === k).length}</span></button>`).join('') : '';
+  $('ordersBody').innerHTML = list.length ? list.map((o, i) => `
+    <div class="orow" style="animation-delay:${i * .04}s" onclick="showOrder('${o.code}')">
+      <div style="min-width:0"><b>${esc(o.code)}</b><div class="muted" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ago(o.createdAt)} · ${o.items.map(i => pIcon(i) + ' ' + esc(i.name)).join(', ')}</div></div>
+      <div style="text-align:right;flex:none">${statusBadge(o.status)}<div style="font-weight:700;margin-top:4px">${money(o.total)}</div></div></div>`).join('')
+    : `<div class="empty"><span class="e">📭</span>Chưa có đơn nào.${S.me ? '' : '<br><small>Đơn đặt ở trình duyệt khác? Dùng <a href="#" onclick="openLookup();return false" style="color:var(--pri)">Tra cứu đơn</a>.</small>'}<div style="margin-top:14px"><button class="btn sm pri" onclick="closeAll();goShelf()">Đi mua sắm</button></div></div>`;
+}
+function guestKeyOf(code) { const g = LS.get('guestOrders', []).find(x => x.code === code); return g ? g.key : ''; }
+async function showOrder(code, key) {
+  key = key || guestKeyOf(code);
+  closeAll();
+  $('mOrderBody').innerHTML = '<div class="skeleton" style="height:40px;width:60%;margin-bottom:14px"></div><div class="skeleton" style="height:240px"></div>';
+  openModal('mOrder');
+  try { renderOrder(await api('lookupOrder', { code, key }), key); }
+  catch (e) { $('mOrderBody').innerHTML = `<div class="empty"><span class="e">🤔</span>${esc(e.message)}<div style="margin-top:14px"><button class="btn sm" onclick="openLookup()">Thử lại</button></div></div>`; }
+}
+function renderOrder(o, key) {
+  const canWarranty = ['delivered', 'warranty'].includes(o.status) && (!o.warrantyUntil || o.warrantyUntil > Date.now());
+  const flow = ['pending', 'paid', 'delivered'], idx = flow.indexOf(o.status === 'warranty' ? 'delivered' : o.status);
+  const wLeft = o.warrantyUntil ? Math.ceil((o.warrantyUntil - Date.now()) / 864e5) : null;
+  $('mOrderBody').innerHTML = `
+    <h3 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Đơn ${esc(o.code)} ${statusBadge(o.status)}</h3>
+    ${idx >= 0 ? `<div class="stepper" style="margin:14px 0 4px">${flow.map((s, i) => `<div class="${i <= idx ? 'on' : ''}"></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:10px">${flow.map(s => `<span>${STATUS_IC[s]} ${STATUS[s]}</span>`).join('')}</div>` : ''}
+    <div class="kv"><span class="muted">Ngày đặt</span><b>${fdate(o.createdAt)} <span class="muted" style="font-weight:400">(${ago(o.createdAt)})</span></b>
+      <span class="muted">Tổng tiền</span><b class="grad-text" style="font-size:17px">${money(o.total)}</b>
+      <span class="muted">Bảo hành</span><b>${o.warrantyUntil ? fday(o.warrantyUntil) + (wLeft > 0 ? ` <span class="badge st-delivered">còn ${wLeft} ngày</span>` : ' <span class="badge st-cancelled">hết hạn</span>') : (o.status === 'delivered' ? 'Không' : 'Tính từ khi giao hàng')}</b>
+      ${o.contact ? `<span class="muted">Liên hệ</span><b>${esc(o.contact)}</b>` : ''}</div>
+    <div style="margin:10px 0">${o.items.map(i => `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px"><span>${pIcon(i)} ${esc(i.name)} <span class="muted">× ${i.qty}${i.duration ? ' · ' + esc(i.duration) : ''}</span></span><b>${money(i.price * i.qty)}</b></div>`).join('')}</div>
+    ${o.delivery ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b>📦 Thông tin bàn giao</b><div style="display:flex;gap:6px"><button class="btn sm" id="dvEye">👁️ Hiện</button><button class="btn sm" id="dvCopy">📋 Chép</button></div></div>
+      <div class="pre" id="dvBox" style="margin:8px 0;filter:blur(6px);transition:filter .3s;cursor:pointer;user-select:none">${esc(o.delivery)}</div>` : ''}
+    ${paymentBox(o)}
+    <h4 style="margin:20px 0 12px">🕓 Lịch sử xử lý</h4>${orderTimeline(o)}
+    ${canWarranty ? `<div class="card" style="box-shadow:none;margin-top:12px;background:var(--card2)"><b>🛡️ Yêu cầu bảo hành</b>
+      <div class="chipline" style="margin:8px 0">${['Không đăng nhập được', 'Tài khoản bị đăng xuất', 'Hết hạn sớm', 'Mất tính năng Premium'].map(t => `<button type="button" onclick="wMsg.value=wMsg.value?wMsg.value+'; '+'${t}':'${t}';wMsg.focus()">${t}</button>`).join('')}</div>
+      <textarea class="input" id="wMsg" style="margin-bottom:8px" maxlength="1000" placeholder="Mô tả thêm lỗi bạn gặp…"></textarea>
+      <button class="btn pri sm" id="wBtn" onclick="reqWarranty('${o.code}','${esc(key || '')}')">Gửi yêu cầu</button></div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      ${o.status === 'pending' ? `<button class="btn sm danger" id="cBtn" onclick="cancelOrder('${o.code}','${esc(key || '')}')">✖️ Hủy đơn</button>` : ''}
+      ${key ? `<button class="btn sm" onclick="copyText('Mã đơn: ${o.code} | Mã bí mật: ${esc(key)}',this)">📋 Chép mã đơn + mã bí mật</button>` : ''}
+      <button class="btn sm" onclick="reorder(${esc(JSON.stringify(o.items.map(i => ({ id: i.id, qty: i.qty }))))})">🔁 Mua lại</button>
+      <button class="btn sm ghost" onclick="openOrders()">← Tất cả đơn</button>
+    </div>`;
+  if (o.delivery) {
+    const box = $('dvBox'), eye = $('dvEye');
+    const tog = () => { const h = box.style.filter !== 'none'; box.style.filter = h ? 'none' : 'blur(6px)'; box.style.userSelect = h ? 'text' : 'none'; eye.textContent = h ? '🙈 Ẩn' : '👁️ Hiện'; };
+    box.onclick = () => { if (box.style.filter !== 'none') tog(); }; eye.onclick = tog;
+    $('dvCopy').onclick = e => copyText(o.delivery, e.currentTarget);
+  }
+}
+function reorder(items) {
+  let n = 0;
+  items.forEach(it => { const p = byId(it.id); if (p && p.stock !== 0) { addCart(it.id, null, it.qty, true); n++; } });
+  if (!n) return toast('Các món này hiện đã ngừng bán', 'err');
+  toast('Đã thêm ' + n + ' món vào giỏ', 'ok'); closeAll(); setTimeout(openCart, 200);
+}
+async function reqWarranty(code, key) {
+  const m = $('wMsg'); if (m.value.trim().length < 5) { markBad(m); return toast('Mô tả vấn đề ít nhất 5 ký tự', 'err'); }
+  const o = await busy($('wBtn'), () => api('requestWarranty', { code, key, message: m.value }));
+  toast('Đã gửi yêu cầu bảo hành', 'ok'); renderOrder(o, key);
+}
+async function cancelOrder(code, key) {
+  if (!await ask('Hủy đơn ' + code + '? Bạn có thể đặt lại bất cứ lúc nào.', 'Hủy đơn', '🗑️')) return;
+  const o = await busy($('cBtn'), () => api('cancelOrder', { code, key }));
+  toast('Đã hủy đơn'); renderOrder(o, key);
+}
+
+function openLookup() {
+  const g = LS.get('guestOrders', []);
+  $('lkLocal').innerHTML =
+    (g.length ? `<b style="font-size:14px">Đơn ẩn danh trên trình duyệt này</b><div style="margin-top:8px">${g.slice(0, 8).map((x, i) =>
+      `<div class="orow" style="animation-delay:${i * .04}s" onclick="showOrder('${esc(x.code)}','${esc(x.key)}')"><b>${esc(x.code)}</b><span class="muted">Xem →</span></div>`).join('')}</div>` : '') +
+    `<button class="btn sm" style="margin-top:6px" onclick="openOrders()">📜 ${S.me ? 'Lịch sử đơn của tài khoản' : 'Tất cả đơn trên trình duyệt này'}</button>`;
+  closeAll(); openModal('mLookup');
+}
+function parsePaste(inp) {
+  const m = inp.value.match(/(TH[0-9A-Z]{6,})\W+.*?(?:bí mật|key)\W*([0-9A-Z]{6,})/i);
+  if (m) { inp.value = m[1].toUpperCase(); $('lkKey').value = m[2].toUpperCase(); toast('Đã tự điền mã bí mật', 'ok'); }
+}
+function doLookup(e) {
+  e.preventDefault();
+  const code = lkCode.value.trim().toUpperCase(), key = lkKey.value.trim().toUpperCase();
+  if (!/^TH[0-9A-Z]{6,}$/.test(code)) { markBad(lkCode); return toast('Mã đơn có dạng TH + ký tự, ví dụ TH250101ABCDE', 'err'); }
+  if (key) { const g = LS.get('guestOrders', []); if (!g.find(x => x.code === code)) { g.unshift({ code, key }); LS.set('guestOrders', g.slice(0, 50)); } }
+  showOrder(code, key);
+}
+
+ 
+function openPalette() {
+  closeAll();
+  $('overlay').classList.add('show'); $('pal').classList.add('show'); document.body.style.overflow = 'hidden';
+  $('palQ').value = ''; renderPalette(); setTimeout(() => $('palQ').focus(), 60);
+}
+function renderPalette() {
+  const q = norm($('palQ').value.trim());
+  const acts = [
+    ['🛍️', 'Mở giỏ hàng', 'Lệnh', () => openCart()], ['📜', 'Lịch sử đơn hàng', 'Lệnh', () => openOrders()],
+    ['📦', 'Tra cứu đơn hàng', 'Lệnh', () => openLookup()], ['🌓', 'Đổi giao diện sáng / tối', 'Lệnh', () => { closeAll(); toggleTheme(); }],
+    [S.me ? '🔑' : '👤', S.me ? 'Đổi mật khẩu' : 'Đăng nhập / Tạo tài khoản', 'Lệnh', () => S.me ? openPw() : openAuth('login')],
+    ['📌', 'Xem quy tắc của tiệm', 'Lệnh', () => { closeAll(); $('quy-tac').scrollIntoView({ behavior: 'smooth' }); }]
+  ].concat(CAT_INFO.map(c => [c.em, 'Danh mục: ' + c.t, 'Danh mục', () => { closeAll(); pickCat(c.k); }]));
+  let prods, cmds;
+  if (!q) {
+    const rec = S.recent.map(byId).filter(Boolean);
+    prods = (rec.length ? rec : S.products.filter(p => p.badge)).slice(0, 6);
+    cmds = acts.slice(0, 6);
+  } else {
+    prods = S.products.filter(p => norm(p.name + ' ' + p.description + ' ' + p.category).includes(q)).slice(0, 8);
+    cmds = acts.filter(a => norm(a[1]).includes(q)).slice(0, 5);
+  }
+  S.pal.items = prods.map(p => ({ p, run: () => showProduct(p.id) })).concat(cmds.map(c => ({ run: c[3] })));
+  S.pal.i = 0;
+  let html = '', k = 0;
+  if (prods.length) html += `<div class="pal-g">${q ? 'Sản phẩm' : S.recent.length ? 'Xem gần đây' : 'Nổi bật'}</div>` + prods.map(p => `<div class="pal-i" data-i="${k++}"><div class="ic">${pIcon(p)}</div><div class="t"><b>${hl(p.name, $('palQ').value.trim())}</b><small>${esc(p.duration || '')} · ${money(p.price)}</small></div><button class="btn sm" onclick="event.stopPropagation();addCart('${p.id}',this)">+ Giỏ</button></div>`).join('');
+  if (cmds.length) html += `<div class="pal-g">${q ? 'Lệnh & danh mục' : 'Lối tắt'}</div>` + cmds.map(c => `<div class="pal-i" data-i="${k++}"><div class="ic">${c[0]}</div><div class="t"><b>${esc(c[1])}</b><small>${c[2]}</small></div></div>`).join('');
+  if (!k) html = `<div class="empty" style="padding:30px"><span class="e">🔎</span>Không thấy “${esc($('palQ').value)}”. <a href="#" style="color:var(--pri)" onclick="setQuery('');return false">Xem cả kệ</a></div>`;
+  $('palL').innerHTML = html; palMark();
+}
+function palMark() {
+  document.querySelectorAll('.pal-i').forEach(el => el.classList.toggle('on', +el.dataset.i === S.pal.i));
+  const on = document.querySelector('.pal-i.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function palRun(i, shift) {
+  const it = S.pal.items[i]; if (!it) return;
+  if (shift && it.p) { addCart(it.p.id); return; }
+  closeAll(); setTimeout(it.run, 120);
+}
+
+ 
+function initNav() {
+  const links = [...document.querySelectorAll('#navLinks a')], ind = $('navInd');
+  const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; };
+  links.forEach(a => a.addEventListener('mouseenter', () => moveInd(a)));
+  $('navLinks').addEventListener('mouseleave', () => moveInd(links.find(l => l.classList.contains('on'))));
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('on', l.dataset.s === e.target.id));
+      moveInd(links.find(l => l.classList.contains('on')));
+      const ix = ['danh-muc', 'san-pham', 'thong-tin', 'vpn', 'cau-hoi', 'quy-tac'].indexOf(e.target.id);
+      document.querySelectorAll('#bnav button').forEach((b, i) => b.classList.toggle('on', e.target.id === 'san-pham' ? i === 1 : e.target.id === 'top' ? i === 0 : false));
+    }
+  }), { rootMargin: '-42% 0px -50% 0px' });
+  links.forEach(l => { const s = $(l.dataset.s); if (s) sio.observe(s); });
+  sio.observe($('top'));
+  let tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight, k = h > 0 ? y / h : 0;
+      $('nav').classList.toggle('scrolled', y > 10);
+      $('scrollbar').style.transform = `scaleX(${k})`;
+      $('toTop').classList.toggle('show', y > 700);
+      $('ttRing').style.strokeDashoffset = 138.2 * (1 - k);
+  $('bnav').firstElementChild.classList.toggle('on', y < 300);
+      tick = false;
+    });
+  }, { passive: true });
+  
+  if (finePointer && !reduceMotion) {
+    const hero = $('top');
+    hero.addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      document.querySelectorAll('.fl').forEach(f => { const d = +f.dataset.depth; f.style.transform = `translate(${x * d * 2}px,${y * d * 2}px)`; });
+    });
+    hero.addEventListener('pointerleave', () => document.querySelectorAll('.fl').forEach(f => f.style.transform = ''));
+  }
+}
+
+
+async function submitProductRequest(e) {
+  e.preventDefault();
+  const data={name:$('requestName').value.trim(),details:$('requestDetails').value.trim(),contact:$('requestContact').value.trim()};
+  try {
+    await busy($('requestSubmit'),()=>api('requestProduct',data));
+    $('requestForm').reset(); toast('Đã gửi đề xuất đến tiệm. Cảm ơn bạn!','ok');
+  } catch(err) { toast(err.message,'err'); }
+}
+
+ 
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('pal').classList.contains('show') ? closeAll() : openPalette(); return; }
+  if ($('pal').classList.contains('show')) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); S.pal.i = Math.min(S.pal.items.length - 1, S.pal.i + 1); palMark(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); S.pal.i = Math.max(0, S.pal.i - 1); palMark(); }
+    if (e.key === 'Enter') { e.preventDefault(); palRun(S.pal.i, e.shiftKey); }
+    return;
+  }
+  if (typing || document.querySelector('.modal.show,.drawer.show')) return;
+  if (e.key === '/') { e.preventDefault(); $('q').focus(); goShelf(); }
+  if (e.key.toLowerCase() === 'c') openCart();
+});
+const _closeAll = closeAll;
+closeAll = function () { $('pal').classList.remove('show'); _closeAll(); };
+
+ 
+async function boot() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  renderStatic(); renderUser(); updateCartCount(); initNav(); enhancePw();
+  if ('IntersectionObserver' in window && !reduceMotion) document.documentElement.classList.add('motion-ready');
+  revealOnScroll();
+  let deb;
+  $('q').addEventListener('input', e => { clearTimeout(deb); deb = setTimeout(() => { S.q = e.target.value; renderProducts(); }, 160); });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Escape') { setQuery(''); e.target.blur(); } });
+  $('sort').addEventListener('change', e => { S.sort = e.target.value; renderProducts(); });
+  $('palQ').addEventListener('input', renderPalette);
+  $('palL').addEventListener('click', e => { const it = e.target.closest('.pal-i'); if (it) palRun(+it.dataset.i); });
+  $('palL').addEventListener('mousemove', e => { const it = e.target.closest('.pal-i'); if (it && +it.dataset.i !== S.pal.i) { S.pal.i = +it.dataset.i; palMark(); } });
+  $('grid').innerHTML = '<div class="skeleton" style="height:250px"></div>'.repeat(8);
+  $('cats').innerHTML = '<div class="skeleton" style="height:280px"></div>'.repeat(3);
+  revealOnScroll();
+  try {
+    const r = await api('init');
+    S.products = r.products; S.settings = r.settings; S.me = r.me;
+    if (!r.me && LS.get('token', '')) LS.del('token');
+    renderUser(); renderCats(); renderChips(); renderProducts(); updateCartCount();
+    countUp($('statProd'), r.products.length, v => v + '+');
+    countUp($('statCat'), CAT_INFO.length);
+    if (r.settings.slogan) $('slogan').textContent = r.settings.slogan;
+    if (r.settings.notice && LS.get('bannerOff', '') !== r.settings.notice) { const b = $('banner'); b.firstElementChild.textContent = r.settings.notice; b.classList.remove('hidden'); }
+    $('contactBtns').innerHTML = contactHtml();
+    const h = location.hash; if (h && $(h.slice(1))) setTimeout(() => $(h.slice(1)).scrollIntoView(), 100);
+    else if (!h) { scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 100); }
+  } catch (e) {
+    $('grid').innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:32px"><div style="font-size:40px">🧺</div><h3 style="margin:8px 0">Kệ hàng đang tạm nghỉ</h3><p class="muted">Trang chưa kết nối được kho hàng. Tải lại sau ít phút hoặc liên hệ tiệm để được hỗ trợ.</p><button class="btn pri" style="margin-top:14px" onclick="location.reload()">🔄 Tải lại kệ hàng</button></div>`;
+    $('cats').innerHTML = CAT_INFO.map((c, i) => `<div class="card cat" onclick="$('q').value='${c.tags[0]}';$('q').dispatchEvent(new Event('input'));goShelf()"><span class="em">${c.em}</span><h3>${c.t}</h3><p class="muted">${c.d}</p><div class="more" style="margin-top:10px">Tìm ${c.tags[0]} →</div></div>`).join('');
+    $('resultInfo').textContent = 'Lỗi kết nối kho hàng';
+  }
+}
+boot();
+</script>
+
+
+<style>
+#sellFab{position:fixed;left:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;transition:opacity .2s,transform .2s;border:none;border-radius:999px;padding:12px 16px;font:800 14px system-ui,sans-serif;background:linear-gradient(120deg,#fde68a,#f59e0b);color:#1a1024;box-shadow:0 10px 26px -8px rgba(245,158,11,.8);cursor:pointer}
+@media(min-width:901px){#sellFab{bottom:20px}}
+#sellFab.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+#sellDlg{position:fixed;inset:0;z-index:2000;background:rgba(10,6,20,.6);display:none;align-items:flex-end;justify-content:center}
+#sellDlg.on{display:flex}@media(min-width:640px){#sellDlg{align-items:center}}
+#sellDlg .bx{background:#fff;color:#1f1830;width:100%;max-width:520px;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;font:15px/1.5 system-ui,sans-serif}
+@media(min-width:640px){#sellDlg .bx{border-radius:22px}}
+#sellDlg h3{margin:0 0 6px;font-size:20px}#sellDlg p{margin:0 0 12px;color:#6b6580;font-size:14px}
+#sellDlg label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+#sellDlg input,#sellDlg select,#sellDlg textarea{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:12px;padding:11px;font:16px system-ui,sans-serif}
+#sellDlg .row{display:flex;gap:8px;margin-top:14px}#sellDlg .row button{flex:1;border:none;border-radius:12px;padding:13px;font-weight:800;cursor:pointer}
+#sellDlg .go{background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff}#sellDlg .no{background:#eee}
+#sellMsg{color:#dc2626;font-size:13px;margin-top:8px}
+</style>
+<button id="sellFab" type="button">🏪 Đăng ký bán hàng</button>
+<div id="sellDlg"><div class="bx">
+  <h3>🏪 Đăng ký bán hàng tại Tiệm</h3>
+  <p>Muốn bán đồ ăn vặt, tài khoản số, đồ handmade… qua Tiệm? Gửi hồ sơ, Owner xem xét và liên hệ qua SĐT/email tài khoản của bạn.</p>
+  <div id="sellMine"></div>
+  <form id="sellForm" novalidate>
+    <label for="sName">Tên gian hàng / người bán</label><input id="sName" maxlength="80" placeholder="VD: Bánh tráng cô Ba K47">
+    <label for="sCat">Nhóm hàng</label><select id="sCat"><option>Đồ ăn vặt</option><option>Tài khoản số / phần mềm</option><option>Học tập / tài liệu</option><option>Đồ handmade / phụ kiện</option><option>Khác</option></select>
+    <label for="sItems">Bạn muốn bán những gì?</label><input id="sItems" maxlength="300" placeholder="VD: bánh tráng trộn, bánh tráng nướng, 15–30k">
+    <label for="sDesc">Giới thiệu thêm (nguồn hàng, cách giao…)</label><textarea id="sDesc" rows="3" maxlength="1500"></textarea>
+    <label for="sContact">Liên hệ khác (Zalo, Facebook — tuỳ chọn)</label><input id="sContact" maxlength="120">
+    <div id="sellMsg"></div>
+    <div class="row"><button type="button" class="no" id="sellNo">Đóng</button><button type="submit" class="go" id="sellGo">Gửi hồ sơ</button></div>
+  </form>
+  <p style="margin-top:12px;font-size:12px">Mọi lượt đăng ký, đăng nhập và gửi hồ sơ đều được hệ thống ghi lại để chống lừa đảo.</p>
+</div></div>
+<script>
+(function () {
+  var CFS = 'https://script.google.com/macros/s/AKfycbzVqs37MWmJnUKUQVd_R8YDyOvCpoCdDMIGvhUC_ztZsAL0SqnhTUGr3lzejMirPdi6-g/exec';
+  var g = function (id) { return document.getElementById(id); };
+  var esc2 = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* chỉ mở khi admin đã bật tiệm */
+  var gate = g('fgate');
+  function closed(m) { g('fg-tag').textContent = 'Chưa mở'; g('fg-p').textContent = m; g('fg-a').style.display = 'inline-block'; }
+  fetch(CFS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'features' }), credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.ok && j.features && j.features.shop) gate.remove(); else closed('Tính năng này chưa được mở. Bạn quay lại sau nhé!'); })
+    .catch(function () { closed('Không kiểm tra được trạng thái, bạn tải lại trang sau ít phút nhé.'); });
+  /* đăng ký bán hàng */
+  var ST = { 'new': '⏳ Đang chờ duyệt', approved: '✅ Đã duyệt', rejected: '❌ Chưa phù hợp' };
+  async function openSell() {
+    if (!LS.get('token', '')) {
+      if (typeof toast === 'function') toast('Đăng nhập hoặc đăng ký tài khoản Tiệm trước để gửi hồ sơ bán hàng.');
+      if (typeof openAuth === 'function') openAuth('login');
+      return;
+    }
+    g('sellDlg').classList.add('on'); g('sellMsg').textContent = ''; g('sellMine').innerHTML = '';
+    try {
+      var a = await api('sellerMine', {});
+      if (a && a.length) g('sellMine').innerHTML = '<div style="background:#f5f3ff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px"><b>Hồ sơ của bạn</b>' +
+        a.map(function (x) { return '<div style="margin-top:6px">' + (ST[x.status] || x.status) + ' · ' + esc2(x.shopName) + (x.adminNote ? '<br><small>Owner: ' + esc2(x.adminNote) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+    } catch (e) { g('sellMsg').textContent = e.message; }
+  }
+  g('sellFab').onclick = openSell;
+  window.openSellApply = openSell;
+  /* ẩn nút nổi khi đang mở bảng tài khoản, giỏ hàng, đơn hàng… để không che nội dung */
+  var fab = g('sellFab');
+  function syncFab() { fab.classList.toggle('hide', !!document.querySelector('.modal.show, .drawer.show, .overlay.show, .modal.open, .drawer.open, .overlay.open') || g('sellDlg').classList.contains('on')); }
+  new MutationObserver(syncFab).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  syncFab();
+  g('sellNo').onclick = function () { g('sellDlg').classList.remove('on'); };
+  g('sellDlg').onclick = function (e) { if (e.target.id === 'sellDlg') g('sellDlg').classList.remove('on'); };
+  g('sellForm').onsubmit = async function (e) {
+    e.preventDefault(); var m = g('sellMsg');
+    var d = { shopName: g('sName').value.trim(), category: g('sCat').value, items: g('sItems').value.trim(), description: g('sDesc').value.trim(), contact: g('sContact').value.trim(),
+      device: (navigator.userAgent || '').slice(0, 150) };
+    if (d.shopName.length < 2) { m.textContent = 'Nhập tên gian hàng.'; return; }
+    if (d.items.length < 3) { m.textContent = 'Cho biết bạn muốn bán gì.'; return; }
+    var b = g('sellGo'); b.disabled = true; b.textContent = 'Đang gửi…';
+    try { await api('sellerApply', d); g('sellForm').reset(); if (typeof toast === 'function') toast('🎉 Đã gửi hồ sơ! Owner sẽ liên hệ bạn.'); openSell(); }
+    catch (ex) { m.textContent = ex.message; }
+    finally { b.disabled = false; b.textContent = 'Gửi hồ sơ'; }
+  };
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+
+</html>
+

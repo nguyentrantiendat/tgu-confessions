@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kiểm duyệt TGU Chat — Quản trị</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0a16;color:#f3eefb;font:15px/1.45 system-ui,-apple-system,sans-serif;padding:14px}
+.w{max-width:980px;margin:0 auto}h1{font-size:20px;margin:4px 0 10px}
+.in{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#1a1326;color:inherit;font-size:16px;margin:6px 0}
+.b{border:none;border-radius:12px;padding:9px 13px;font-weight:800;background:linear-gradient(120deg,#a78bfa,#f472b6);color:#1a1024;cursor:pointer;font-size:14px}
+.b.g{background:#231a33;color:#f3eefb;border:1px solid #ffffff22}.b.r{background:#fb7185;color:#1a1024}.b.sm{padding:6px 10px;font-size:13px}
+.c{background:#1a1326;border:1px solid #ffffff18;border-radius:16px;padding:12px 14px;margin:8px 0}
+.c.done{opacity:.55}.meta{font-size:12px;color:#a99bbd}.txt{white-space:pre-wrap;background:#0006;border-radius:10px;padding:10px;margin:8px 0;word-break:break-word}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.tabs button{border:1px solid #ffffff22;background:transparent;color:#a99bbd;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(120deg,#a78bfa,#f472b6);color:#1a1024;border-color:transparent}
+.it{display:flex;gap:10px;align-items:center;cursor:pointer}.it:hover{border-color:#a78bfa66}
+.it .t{flex:1;min-width:0}.it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk{font-size:11px;font-weight:800;background:#fb718533;color:#fb7185;border-radius:99px;padding:2px 8px;margin-left:6px}
+.msgs{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding:6px 2px}
+.m{background:#231a33;border-radius:14px;padding:8px 12px;max-width:85%}.m .who{font-size:12px;font-weight:800;margin-bottom:2px}
+.m.r2{align-self:flex-end;background:#3b1d5e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.stats .c{text-align:center}.stats b{font-size:26px;display:block}
+.q{margin-bottom:6px}
+</style><script src="/theme.js" data-nobtn></script>
+</head><body><div class="w">
+<h1>💬 Kiểm duyệt TGU Chat</h1>
+<div id="login"><p class="meta">Nhập khoá quản trị chat (biến ADMIN_KEY trên Cloudflare).</p><input class="in" id="k" type="password" placeholder="Khoá quản trị chat"><button class="b" id="go">Vào</button></div>
+<div id="ui" hidden>
+  <div class="tabs" id="tabs">
+    <button data-t="reports" class="on">🚩 Báo cáo</button><button data-t="groups">👥 Nhóm</button><button data-t="dms">💌 Chat riêng</button><button data-t="bots">🤖 Chat với Bot</button><button data-t="files">📎 Tệp đã lưu</button><button data-t="rnd">🎲 Chat ngẫu nhiên</button>
+  </div>
+  <p class="meta">Dữ liệu trên máy chủ tự xoá sau 7 ngày. Khoá = không ai gửi thêm tin vào cuộc trò chuyện đó. Xoá = xoá vĩnh viễn tin và tệp đang lưu trên máy chủ (không xoá được bản đã nằm trên máy người dùng).</p>
+  <div id="view"></div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('vi',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+const fmtS=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
+const an=u=>'Ẩn danh #'+String(u).slice(0,4).toUpperCase();
+let CFS='';try{if(window.parent!==window)CFS=window.parent.sessionStorage.getItem('cfs-admin-session')||''}catch(e){}
+let KEY=sessionStorage.getItem('chatAdminKey')||'', TAB='reports', DATA=null;
+async function A(path,body){const r=await fetch('/api/admin/'+path,{method:body?'POST':'GET',headers:Object.assign(CFS?{'x-cfs-token':CFS}:{'x-admin-key':KEY},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({ok:false,error:'Lỗi mạng'}));if(!j.ok)throw new Error(j.error||'Lỗi');return j}
+async function enter(){try{await A('convs');if(!CFS)sessionStorage.setItem('chatAdminKey',KEY);$('#login').hidden=true;$('#ui').hidden=false;show(TAB)}catch(e){if(CFS){CFS='';$('#login').querySelector('p').textContent='Không xác minh được phiên Owner — nhập khoá quản trị chat.';}else alert(e.message)}}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.t)});
+async function show(t){TAB=t;const V=$('#view');V.innerHTML='<p class="meta">Đang tải…</p>';
+ try{
+  if(t==='reports')return reports();
+  if(t==='files')return files();
+  if(t==='rnd'){const r=await A('rnd');V.innerHTML=`<div class="stats"><div class="c"><b>${r.waiting}</b><span class="meta">đang chờ ghép</span></div><div class="c"><b>${r.live}</b><span class="meta">cặp đang trò chuyện</span></div><div class="c"><b>${r.today}</b><span class="meta">lượt ghép 24h</span></div><div class="c"><b>${r.matched}</b><span class="meta">cặp thích nhau 24h → chat riêng</span></div><div class="c"><b>${r.botToday}</b><span class="meta">phiên chat với Bot 24h</span></div></div>
+   <div class="c"><b>Cách hoạt động</b><p class="meta">Ghép 2 người đang chờ; không có ai sau ~12 giây thì Bot TGU trò chuyện (vẫn tiếp tục tìm người). Nút "Đổi" để qua người khác. Sau 90 giây hiện câu hỏi Thích/Không: cả hai Thích → tạo chat riêng; một người Không → cả hai được ghép người khác. Đã gặp nhau thì 15 phút sau mới ghép lại. Tin nhắn của chat ngẫu nhiên nằm ở tab 💌 Chat riêng, chat với Bot nằm ở tab 🤖.</p></div>`;return}
+  DATA=await A('convs');const L=DATA.locks;
+  let items=[];
+  if(t==='groups')items=DATA.groups.map(g=>({k:g.box,title:g.name||'Nhóm '+g.box.slice(2,8),sub:g.n+' tin · '+fmt(g.last),ico:'👥'}));
+  if(t==='dms')items=DATA.dms.map(d=>({k:d.k,title:an(d.a)+' ↔ '+an(d.b),sub:d.n+' tin · '+fmt(d.last),ico:'💌'}));
+  if(t==='bots')items=DATA.bots.map(b=>({k:'b:'+b.sid,title:'Phiên Bot '+b.sid.slice(0,6),sub:b.n+' tin · '+fmt(b.last),ico:'🤖',bot:1}));
+  V.innerHTML=`<input class="in q" id="q" placeholder="Lọc theo tên / mã…">`+(items.length?items.map(i=>`<div class="c it" data-k="${esc(i.k)}"><span style="font-size:22px">${i.ico}</span><div class="t"><b>${esc(i.title)}${L.includes(i.k)?'<span class="lk">ĐÃ KHOÁ</span>':''}</b><span class="meta">${esc(i.sub)}</span></div><span class="meta">›</span></div>`).join(''):'<p class="meta">Chưa có dữ liệu trong 7 ngày qua.</p>');
+  $('#q').oninput=e=>{const v=e.target.value.toLowerCase();V.querySelectorAll('.it').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(v)||x.dataset.k.toLowerCase().includes(v)?'':'none')};
+  V.querySelectorAll('.it').forEach(x=>x.onclick=()=>{const i=items.find(y=>y.k===x.dataset.k);openConv(i)});
+ }catch(e){V.innerHTML='<p>'+esc(e.message)+'</p>'}}
+async function openConv(i){const V=$('#view');V.innerHTML='<p class="meta">Đang tải…</p>';
+ const r=await A('msgs?k='+encodeURIComponent(i.k)), locked=(DATA.locks||[]).includes(i.k);
+ const first=r.msgs.length?r.msgs[0].sender:'';
+ V.innerHTML=`<div class="row" style="margin-bottom:8px"><button class="b g sm" id="bk">‹ Quay lại</button><b style="flex:1">${esc(i.ico+' '+i.title)}${locked?'<span class="lk">ĐÃ KHOÁ</span>':''}</b>
+  ${i.bot?'':`<button class="b ${locked?'':'r'} sm" id="lock">${locked?'🔓 Mở khoá':'🔒 Khoá'}</button>`}<button class="b r sm" id="del">🗑 Xoá dữ liệu máy chủ</button></div>
+  <div class="c"><div class="msgs">${r.msgs.map(m=>{const p=m.p||{};let body;
+   if(p.t==='enc')body='<i class="meta">(tin mã hoá cũ — không đọc được)</i>';
+   else if(p.t==='f'){const f=p.f||{};body=`📎 <b>${esc(f.n)}</b> <span class="meta">${fmtS(f.s||0)}</span><br>${f.alive&&!f.k?`<button class="b g sm" data-f="${esc(f.id)}" data-c="${f.c}" data-n="${esc(f.n)}" data-m="${esc(f.m||'')}">⬇ Tải / xem</button>`:'<span class="meta">'+(f.k?'(tệp mã hoá cũ)':'(đã hết hạn)')+'</span>'}`}
+   else if(p.t==='r')body=`<i class="meta">${p.e?'thả cảm xúc '+esc(p.e):'bỏ cảm xúc'} cho một tin nhắn</i>`;
+   else body=esc(p.text);
+   const who=i.bot?m.sender:(p.n?esc(p.n)+' · ':'')+an(m.sender);
+   return `<div class="m ${(i.bot?m.sender==='Bot TGU':m.sender!==first)?'r2':''}"><div class="who">${esc(who)}</div>${body}<div class="meta">${fmt(m.ts)}</div></div>`}).join('')||'<p class="meta">Không còn tin nào.</p>'}</div></div>`;
+ $('#bk').onclick=()=>show(TAB);
+ if($('#lock'))$('#lock').onclick=async()=>{await A('lock',{k:i.k,on:!locked});DATA=await A('convs');openConv(i)};
+ $('#del').onclick=async()=>{if(!confirm('Xoá vĩnh viễn toàn bộ tin và tệp của cuộc trò chuyện này trên máy chủ? Không hoàn tác được.'))return;const x=await A('purge',{k:i.k});alert('Đã xoá'+(x.deleted!=null?' '+x.deleted+' tin':''));show(TAB)};
+ V.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>dl(b.dataset.f,+b.dataset.c,b.dataset.n,b.dataset.m,b));}
+async function dl(id,c,n,mime,btn){if(btn)btn.textContent='Đang tải…';
+ try{const parts=[];for(let i=0;i<c;i++){const r=await fetch('/api/file/'+id+'/'+i);if(!r.ok)throw new Error('Tệp đã hết hạn');parts.push(await r.arrayBuffer())}
+  const u=URL.createObjectURL(new Blob(parts,{type:mime||'application/octet-stream'}));
+  if(/^(image|video)\//.test(mime)){const w=window.open('','_blank');if(w){w.document.write(/^image/.test(mime)?`<img src="${u}" style="max-width:100%">`:`<video src="${u}" controls autoplay style="max-width:100%"></video>`);}}
+  const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();if(btn)btn.textContent='⬇ Tải / xem'}
+ catch(e){alert(e.message);if(btn)btn.textContent='⬇ Tải / xem'}}
+async function files(){const r=await A('files');const V=$('#view');
+ V.innerHTML=r.files.length?r.files.map(f=>`<div class="c row"><span style="font-size:22px">${/^video/.test(f.mime)?'🎬':/^image/.test(f.mime)?'🖼':'📄'}</span><div style="flex:1;min-width:0"><b>${esc(f.name||'(không tên)')}</b><div class="meta">${fmtS(f.size)} · ${fmt(f.ts)} · tự xoá ${fmt(f.ts+7*864e5)}</div></div><button class="b g sm" data-f="${f.id}" data-c="${f.chunks}" data-n="${esc(f.name)}" data-m="${esc(f.mime)}">⬇ Tải</button></div>`).join(''):'<p class="meta">Chưa có tệp nào (chỉ hiện tệp gửi từ bản mới).</p>';
+ V.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>dl(b.dataset.f,+b.dataset.c,b.dataset.n,b.dataset.m,b));}
+async function reports(){const r=await A('reports');const V=$('#view');
+ V.innerHTML=r.reports.length?r.reports.map(x=>{const fm=String(x.content).match(/#fid:([a-f0-9]{32})/);return `<div class="c ${x.status!=='new'?'done':''}"><div class="meta">#${x.id} · ${fmt(x.ts)} · ${x.box.startsWith('g:')?'Trong nhóm':'Tin riêng'} · trạng thái: <b>${esc(x.status)}</b></div>
+  <div class="txt">${esc(String(x.content).replace(/ #fid:[a-f0-9]{32}/,''))}</div><div class="meta">Người gửi: ${esc(an(x.sender))} (${esc(x.sender)})</div>
+  <div class="row" style="margin-top:8px">${fm?`<button class="b g sm" data-dl="${fm[1]}">⬇ Tải tệp bị báo cáo</button>`:''}${x.box.startsWith('g:')?`<button class="b g sm" data-open="${esc(x.box)}">Xem cả nhóm</button>`:''}
+  ${x.status==='new'?`<button class="b g sm" data-id="${x.id}" data-s="${esc(x.sender)}" data-ban="0">Bỏ qua</button><button class="b r sm" data-id="${x.id}" data-s="${esc(x.sender)}" data-ban="1">Khoá người gửi</button>`:''}</div></div>`}).join(''):'<p class="meta">Chưa có báo cáo nào.</p>';
+ V.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{if(b.dataset.ban==='1'&&!confirm('Khoá danh tính này? Họ không gửi tin được nữa và mọi tin họ còn trên máy chủ bị xoá.'))return;await A('resolve',{id:+b.dataset.id,sender:b.dataset.s,ban:b.dataset.ban==='1'});reports()});
+ V.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{const f=(await A('files')).files.find(x=>x.id===b.dataset.dl);if(!f)return alert('Tệp đã hết hạn hoặc là tệp mã hoá cũ');dl(f.id,f.chunks,f.name,f.mime,b)});
+ V.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{DATA=await A('convs');const g=DATA.groups.find(x=>x.box===b.dataset.open);openConv({k:b.dataset.open,title:(g&&g.name)||'Nhóm',ico:'👥'})});}
+$('#go').onclick=()=>{KEY=$('#k').value.trim();enter()};
+$('#k').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+if(CFS||KEY){$('#login').hidden=true;enter().then(()=>{if($('#ui').hidden)$('#login').hidden=false})}
+</script></body></html>
