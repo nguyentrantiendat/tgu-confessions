@@ -2,11 +2,20 @@
 
 An open-source community platform for students of Tien Giang University (TGU), Vietnam: an anonymous confession board, a moderation dashboard for volunteer admins, and a free toolbox of Vietnamese-language web tools that replace expensive paid software.
 
+**Live site:** https://tgu-confessions.pages.dev
+
 > 🇻🇳 Nền tảng cộng đồng mã nguồn mở cho sinh viên TGU: gửi confession ẩn danh, trang quản trị cho đội admin tình nguyện, và bộ công cụ web tiếng Việt miễn phí thay cho các phần mềm tính phí cao.
 
 ## Why
 
 Design and engineering students are expected to use Adobe Creative Cloud, AutoCAD, Substance, Canva Pro, CapCut Pro, AI voice/image tools and more. Together that costs far more than most Vietnamese students can afford. This project builds affordable, Vietnamese-language alternatives that run in the browser. The core stays free; a very low-cost tier may later cover server and AI costs.
+
+## Usage so far
+
+- About 775 confessions processed and about 400 published posts tracked on the Facebook Page
+- 605 accounts on the anonymous chat
+- 8 volunteer student moderators using the admin dashboard
+- About 700 page views in the first 3 days of built-in traffic counting (Dec 2026)
 
 ## Features
 
