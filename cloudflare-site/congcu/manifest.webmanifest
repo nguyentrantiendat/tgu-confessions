@@ -1,0 +1,66 @@
+{
+ "id": "/congcu/",
+ "name": "TGU Công cụ",
+ "short_name": "Công cụ",
+ "description": "Bộ công cụ Studio, Kỹ thuật, Văn phòng của TGU — chỉnh ảnh, video, CAD, Word, Excel, PowerPoint, PDF. Đăng nhập tài khoản để dùng.",
+ "start_url": "/congcu/?app=1",
+ "scope": "/congcu/",
+ "display": "standalone",
+ "background_color": "#0d0a17",
+ "theme_color": "#0d0a17",
+ "lang": "vi",
+ "categories": [
+  "productivity",
+  "utilities",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "/congcu/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/congcu/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/congcu/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Ví điểm",
+   "url": "/congcu/?app=1#vi",
+   "icons": [
+    {
+     "src": "/congcu/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Studio",
+   "url": "/congcu/?app=1&nhom=studio"
+  },
+  {
+   "name": "Văn phòng",
+   "url": "/congcu/?app=1&nhom=vanphong"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://tgu-confessions.pages.dev/congcu/manifest.webmanifest"
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ }
+}

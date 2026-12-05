@@ -1,0 +1,674 @@
+{
+  "_ghi_chu": "Danh sách CÔNG CỤ. Thêm nhóm mới vào 'nhom'; thêm công cụ vào 'congcu'. Mỗi công cụ: id (không dấu, không cách), ten, nhom (id của nhóm), icon (emoji), mota, the (từ khoá tìm kiếm), url (để trống = 'Sắp ra mắt'; ứng dụng đặt ở /congcu/<id>/ thì url là '/congcu/<id>/'), mo ('khung' = mở ngay trong trang, 'tab' = mở tab mới), nhan ('MỚI', 'HOT', 'BETA'... tuỳ chọn), c1/c2 (2 màu gradient của biểu tượng). Đặt \"an\": true để ẩn.",
+  "phi": {
+    "_ghi_chu": "mien_phi: true = mọi người dùng miễn phí hết. Khi bắt đầu tính phí: đổi thành false và đặt \"pro\": true cho công cụ cần trả phí (sẽ hiện nhãn PRO). nhan = chữ ở đầu trang; loi_nhan = dòng thông báo dưới ô tìm kiếm (để trống để ẩn).",
+    "mien_phi": true,
+    "nhan": "Miễn phí giai đoạn thử nghiệm",
+    "loi_nhan": "🎁 Hiện tại mọi công cụ đều miễn phí cho tất cả mọi người để thử nghiệm và tối ưu. Dùng thoải mái và góp ý giúp tụi mình nhé!"
+  },
+  "nhom": [
+    {
+      "id": "ai",
+      "ten": "Công cụ AI",
+      "icon": "✨",
+      "mota": "Tạo video, tạo ảnh, viết content bằng trí tuệ nhân tạo",
+      "c1": "#a855f7",
+      "c2": "#06b6d4"
+    },
+    {
+      "id": "studio",
+      "ten": "Studio",
+      "icon": "🎨",
+      "mota": "Chỉnh sửa ảnh, video, thiết kế đồ hoạ & sáng tạo nội dung",
+      "c1": "#f472b6",
+      "c2": "#8b5cf6"
+    },
+    {
+      "id": "kythuat",
+      "ten": "Kỹ thuật",
+      "icon": "🛠️",
+      "mota": "Bản vẽ CAD, mô hình 3D, mô phỏng & tính toán kỹ thuật",
+      "c1": "#38bdf8",
+      "c2": "#0ea5e9"
+    },
+    {
+      "id": "vanphong",
+      "ten": "Văn phòng",
+      "icon": "💼",
+      "mota": "Soạn thảo, bảng tính, trình chiếu và xử lý PDF",
+      "c1": "#34d399",
+      "c2": "#0891b2"
+    }
+  ],
+  "congcu": [
+    {
+      "id": "ai-video",
+      "ten": "Tạo video AI",
+      "nhom": "ai",
+      "icon": "🎬",
+      "mota": "Nhập mô tả → AI dựng video ngắn, clip TikTok/Reels",
+      "the": [
+        "video",
+        "ai",
+        "tạo video",
+        "text to video",
+        "reels",
+        "tiktok"
+      ],
+      "url": "/congcu/tao-video/",
+      "mo": "khung",
+      "c1": "#8b5cf6",
+      "c2": "#ec4899"
+    },
+    {
+      "id": "ai-anh",
+      "ten": "Tạo ảnh AI",
+      "nhom": "ai",
+      "icon": "🎨",
+      "mota": "Mô tả bằng chữ → AI vẽ ảnh, poster, avatar, minh hoạ",
+      "the": [
+        "ảnh",
+        "ai",
+        "tạo ảnh",
+        "text to image",
+        "vẽ",
+        "poster"
+      ],
+      "url": "/congcu/tao-anh/",
+      "mo": "khung",
+      "c1": "#f472b6",
+      "c2": "#f59e0b"
+    },
+    {
+      "id": "ai-prompt",
+      "ten": "Thư viện Prompt",
+      "nhom": "ai",
+      "icon": "💡",
+      "mota": "Kho prompt mẫu cho ChatGPT, Gemini, tạo ảnh, tạo video — sao chép 1 chạm",
+      "the": [
+        "prompt",
+        "ai",
+        "chatgpt",
+        "gemini",
+        "thư viện",
+        "mẫu"
+      ],
+      "url": "/congcu/thu-vien-prompt/",
+      "mo": "khung",
+      "c1": "#8b5cf6",
+      "c2": "#ec4899"
+    },
+    {
+      "id": "ai-content",
+      "ten": "Tạo content AI",
+      "nhom": "ai",
+      "icon": "📝",
+      "mota": "Viết caption, bài đăng, kịch bản, email, bài thuyết trình",
+      "the": [
+        "content",
+        "viết",
+        "caption",
+        "kịch bản",
+        "ai",
+        "bài đăng"
+      ],
+      "url": "/congcu/tao-content/",
+      "mo": "khung",
+      "c1": "#06b6d4",
+      "c2": "#6366f1"
+    },
+    {
+      "id": "ai-giong",
+      "ten": "Giọng đọc AI",
+      "nhom": "ai",
+      "icon": "🎙️",
+      "mota": "Chuyển văn bản thành giọng nói tiếng Việt tự nhiên",
+      "the": [
+        "giọng",
+        "tts",
+        "voice",
+        "đọc",
+        "ai"
+      ],
+      "url": "/congcu/giong-doc/",
+      "mo": "khung",
+      "c1": "#14b8a6",
+      "c2": "#22c55e"
+    },
+    {
+      "id": "ai-tomtat",
+      "ten": "Tóm tắt & dịch AI",
+      "nhom": "ai",
+      "icon": "🧠",
+      "mota": "Tóm tắt PDF, Word, slide; dịch Anh–Việt; hỏi đáp theo tài liệu",
+      "the": [
+        "tóm tắt",
+        "dịch",
+        "pdf",
+        "ai",
+        "translate",
+        "docx",
+        "pptx",
+        "hỏi đáp",
+        "ôn thi"
+      ],
+      "url": "/congcu/tom-tat/",
+      "mo": "khung",
+      "c1": "#f97316",
+      "c2": "#ef4444",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "ai-taivideo",
+      "ten": "Tải video",
+      "nhom": "ai",
+      "icon": "⬇️",
+      "mota": "Tải video YouTube, TikTok, Facebook, Instagram, Douyin, Bilibili… chọn chất lượng hoặc MP3",
+      "the": [
+        "tải video",
+        "download",
+        "youtube",
+        "tiktok",
+        "facebook",
+        "douyin",
+        "mp3",
+        "mp4"
+      ],
+      "url": "/congcu/tai-video/",
+      "mo": "khung",
+      "c1": "#6c5ce7",
+      "c2": "#00cec9",
+      "nhan": "MỚI",
+      "nguon": "Máy chủ riêng chạy yt-dlp (mã nguồn mở, Unlicense)."
+    },
+    {
+      "id": "anh",
+      "ten": "Chỉnh sửa ảnh",
+      "nhom": "studio",
+      "icon": "🖼️",
+      "mota": "Cắt, xoay, 12 bộ lọc, chỉnh màu, cọ vẽ, thêm chữ & sticker — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "photo",
+        "photoshop",
+        "ảnh",
+        "filter",
+        "crop",
+        "photocraft"
+      ],
+      "url": "/congcu/anh/",
+      "mo": "khung",
+      "c1": "#fb7185",
+      "c2": "#f472b6",
+      "nhan": "MỚI",
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: PhotoCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "tai": {
+        "mac": {
+          "ver": "0.23.1",
+          "size": "273 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "PhotoCraft cho macOS."
+        }
+      }
+    },
+    {
+      "id": "video",
+      "ten": "Chỉnh sửa video",
+      "nhom": "studio",
+      "icon": "🎬",
+      "mota": "Cắt ghép clip, chèn nhạc, phụ đề, xuất video",
+      "the": [
+        "video",
+        "capcut",
+        "premiere",
+        "clip",
+        "phim"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#f97316",
+      "c2": "#ef4444"
+    },
+    {
+      "id": "thietke",
+      "ten": "Thiết kế đồ hoạ",
+      "nhom": "studio",
+      "icon": "✏️",
+      "mota": "Poster, banner, thiệp, bài đăng mạng xã hội theo mẫu, xuất PNG/SVG/PDF — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "design",
+        "canva",
+        "poster",
+        "banner",
+        "figma",
+        "designcraft"
+      ],
+      "url": "/congcu/thietke/",
+      "mo": "khung",
+      "c1": "#a78bfa",
+      "c2": "#ec4899",
+      "nhan": "MỚI",
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: DesignCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "tai": {
+        "mac": {
+          "ver": "0.21.1",
+          "size": "272 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "DesignCraft cho macOS."
+        }
+      }
+    },
+    {
+      "id": "xoaphong",
+      "ten": "Xoá phông nền",
+      "nhom": "studio",
+      "icon": "🪄",
+      "mota": "Tách chủ thể khỏi nền ảnh chỉ một chạm",
+      "the": [
+        "remove bg",
+        "tách nền",
+        "background"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#22d3ee",
+      "c2": "#a78bfa"
+    },
+    {
+      "id": "amthanh",
+      "ten": "Âm thanh",
+      "nhom": "studio",
+      "icon": "🎧",
+      "mota": "Cắt ghép, fade, chuẩn hoá, lọc tạp âm, ghi âm, xuất WAV — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "audio",
+        "mp3",
+        "nhạc",
+        "ghi âm",
+        "soundcraft"
+      ],
+      "url": "/congcu/amthanh/",
+      "mo": "khung",
+      "c1": "#facc15",
+      "c2": "#f97316",
+      "nhan": "MỚI",
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: SoundCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "tai": {
+        "mac": {
+          "ver": "0.20.1",
+          "size": "30 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "SoundCraft cho macOS."
+        }
+      }
+    },
+    {
+      "id": "hoathinh",
+      "ten": "Hoạt hình 2D",
+      "nhom": "studio",
+      "icon": "🎞️",
+      "mota": "Vẽ từng khung hình, giấy can (onion skin), xuất GIF / video WebM / sprite sheet",
+      "the": [
+        "animation",
+        "hoạt hình",
+        "gif",
+        "sticker",
+        "anicraft"
+      ],
+      "url": "/congcu/hoathinh/",
+      "mo": "khung",
+      "c1": "#f59e0b",
+      "c2": "#ef4444",
+      "tai": {
+        "mac": {
+          "ver": "0.3.0",
+          "size": "81 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "AniCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: AniCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "hieuung",
+      "ten": "Hiệu ứng chuyển động",
+      "nhom": "studio",
+      "icon": "✨",
+      "mota": "Intro, chữ chuyển động, hạt bay, lower third theo mẫu — xuất video/GIF",
+      "the": [
+        "motion",
+        "after effects",
+        "intro",
+        "hiệu ứng",
+        "effectcraft"
+      ],
+      "url": "/congcu/hieuung/",
+      "mo": "khung",
+      "c1": "#22d3ee",
+      "c2": "#a855f7",
+      "tai": {
+        "mac": {
+          "ver": "0.25.1",
+          "size": "96 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "EffectCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: EffectCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "uiux",
+      "ten": "Thiết kế UI/UX",
+      "nhom": "studio",
+      "icon": "🧩",
+      "mota": "Dựng giao diện app/web với thành phần có sẵn, khung thiết bị, xuất PNG/SVG/CSS",
+      "the": [
+        "figma",
+        "ui",
+        "ux",
+        "wireframe",
+        "mockup",
+        "figcraft"
+      ],
+      "url": "/congcu/uiux/",
+      "mo": "khung",
+      "c1": "#a259ff",
+      "c2": "#0acf83",
+      "tai": {
+        "mac": {
+          "ver": "0.18.1",
+          "size": "113 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "FigCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: FigCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "vector",
+      "ten": "Vẽ vector",
+      "nhom": "studio",
+      "icon": "✒️",
+      "mota": "Bút vẽ đường cong, hình khối, logo, icon — xuất SVG/PNG/PDF",
+      "the": [
+        "vector",
+        "svg",
+        "logo",
+        "illustrator",
+        "vectorcraft"
+      ],
+      "url": "/congcu/vector/",
+      "mo": "khung",
+      "c1": "#e8573f",
+      "c2": "#f59e0b",
+      "tai": {
+        "mac": {
+          "ver": "0.24.1",
+          "size": "176 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "VectorCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: VectorCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "craft",
+      "ten": "Craft Anything",
+      "nhom": "studio",
+      "icon": "🪄",
+      "mota": "Trung tâm bộ ứng dụng sáng tạo: ảnh, thiết kế, vector, hoạt hình, hiệu ứng, âm thanh, 3D, văn phòng",
+      "the": [
+        "craft",
+        "artcraft",
+        "bộ công cụ",
+        "sáng tạo"
+      ],
+      "url": "/congcu/craft/",
+      "mo": "khung",
+      "c1": "#f472b6",
+      "c2": "#22d3ee",
+      "tai": {
+        "mac": {
+          "ver": "0.6.1",
+          "size": "144 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "Craft Anything cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: Craft Anything — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "cad",
+      "ten": "CAD 2D",
+      "nhom": "kythuat",
+      "icon": "📐",
+      "mota": "Vẽ bản vẽ kỹ thuật 2D, ghi kích thước, mở/lưu DXF, xuất PDF — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "autocad",
+        "dxf",
+        "dwg",
+        "bản vẽ",
+        "cadcraft",
+        "pdf"
+      ],
+      "url": "/congcu/cad/",
+      "mo": "khung",
+      "c1": "#38bdf8",
+      "c2": "#2563eb",
+      "tai": {
+        "mac": {
+          "ver": "0.18.0",
+          "size": "81 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "Bản đầu tiên trên TGU Công cụ."
+        }
+      },
+      "nguon": "Bản web: TGU CAD 2D. Bản tải về macOS: CADCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "vatlieu",
+      "ten": "Vật liệu 3D (PBR)",
+      "nhom": "kythuat",
+      "icon": "🧱",
+      "mota": "Tạo vật liệu thủ tục: gạch, gỗ, đá, kim loại… xem 3D, xuất bộ map PBR / GLB",
+      "the": [
+        "material",
+        "pbr",
+        "texture",
+        "blender",
+        "unity",
+        "materialcraft"
+      ],
+      "url": "/congcu/vatlieu/",
+      "mo": "khung",
+      "c1": "#178a9c",
+      "c2": "#2dd4bf",
+      "tai": {
+        "mac": {
+          "ver": "0.4.1",
+          "size": "28 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "MaterialCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: MaterialCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "texture",
+      "ten": "Vẽ texture 3D",
+      "nhom": "kythuat",
+      "icon": "🖌️",
+      "mota": "Vẽ trực tiếp lên mô hình 3D, mở OBJ/GLB, xuất texture PNG & GLB",
+      "the": [
+        "texture",
+        "3d",
+        "painting",
+        "substance",
+        "glb",
+        "texturecraft"
+      ],
+      "url": "/congcu/texture/",
+      "mo": "khung",
+      "c1": "#c2672b",
+      "c2": "#f59e0b",
+      "tai": {
+        "mac": {
+          "ver": "0.6.1",
+          "size": "64 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "TextureCraft cho macOS."
+        }
+      },
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: TextureCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "nhan": "MỚI"
+    },
+    {
+      "id": "3d",
+      "ten": "Mô hình 3D",
+      "nhom": "kythuat",
+      "icon": "🧊",
+      "mota": "Dựng và xem mô hình 3D, xoay, đo, xuất STL",
+      "the": [
+        "3d",
+        "solidworks",
+        "stl",
+        "blender",
+        "mô hình"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#818cf8",
+      "c2": "#06b6d4"
+    },
+    {
+      "id": "mach",
+      "ten": "Mô phỏng mạch",
+      "nhom": "kythuat",
+      "icon": "🔌",
+      "mota": "Lắp và chạy thử mạch điện, điện tử",
+      "the": [
+        "điện",
+        "proteus",
+        "circuit",
+        "linh kiện"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#34d399",
+      "c2": "#14b8a6"
+    },
+    {
+      "id": "dothi",
+      "ten": "Đồ thị & tính toán",
+      "nhom": "kythuat",
+      "icon": "📈",
+      "mota": "Vẽ đồ thị hàm số, máy tính khoa học, đổi đơn vị",
+      "the": [
+        "toán",
+        "geogebra",
+        "casio",
+        "đơn vị"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#60a5fa",
+      "c2": "#22d3ee"
+    },
+    {
+      "id": "word",
+      "ten": "Soạn thảo (Word)",
+      "nhom": "vanphong",
+      "icon": "📝",
+      "mota": "Soạn văn bản, báo cáo, tiểu luận — mở/lưu DOCX, xuất PDF — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "word",
+        "docx",
+        "văn bản",
+        "tiểu luận",
+        "wordcraft"
+      ],
+      "url": "/congcu/word/",
+      "mo": "khung",
+      "c1": "#3b82f6",
+      "c2": "#1d4ed8",
+      "nhan": "MỚI",
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: WordCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "tai": {
+        "mac": {
+          "ver": "0.19.1",
+          "size": "144 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "WordCraft cho macOS."
+        }
+      }
+    },
+    {
+      "id": "excel",
+      "ten": "Bảng tính (Excel)",
+      "nhom": "vanphong",
+      "icon": "📊",
+      "mota": "Bảng tính, công thức, biểu đồ — mở/xuất XLSX",
+      "the": [
+        "excel",
+        "xlsx",
+        "bảng tính",
+        "sheet"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#22c55e",
+      "c2": "#15803d"
+    },
+    {
+      "id": "powerpoint",
+      "ten": "Trình chiếu (PowerPoint)",
+      "nhom": "vanphong",
+      "icon": "📽️",
+      "mota": "Tạo slide thuyết trình đẹp — mở/xuất PPTX",
+      "the": [
+        "powerpoint",
+        "pptx",
+        "slide",
+        "thuyết trình"
+      ],
+      "url": "",
+      "mo": "khung",
+      "c1": "#f97316",
+      "c2": "#dc2626"
+    },
+    {
+      "id": "pdf",
+      "ten": "Công cụ PDF",
+      "nhom": "vanphong",
+      "icon": "📑",
+      "mota": "Gộp, tách, xoay, sắp xếp trang, nén, PDF ⇄ ảnh, đánh số trang — dùng ngay trên web hoặc tải về máy",
+      "the": [
+        "pdf",
+        "gộp",
+        "nén",
+        "chuyển đổi",
+        "pdfcraft"
+      ],
+      "url": "/congcu/pdf/",
+      "mo": "khung",
+      "c1": "#f43f5e",
+      "c2": "#be123c",
+      "nhan": "MỚI",
+      "nguon": "Bản web: TGU Công cụ. Bản tải về macOS: PdfCraft — mã nguồn mở (MIT / Apache-2.0) của ArtCraft Team & cộng đồng.",
+      "tai": {
+        "mac": {
+          "ver": "0.22.0",
+          "size": "145 MB",
+          "req": "macOS 11 trở lên (Intel & Apple Silicon)",
+          "note": "PdfCraft cho macOS."
+        }
+      }
+    }
+  ]
+}

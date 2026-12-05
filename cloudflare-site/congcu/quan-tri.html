@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi" data-modes><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Quản trị Công cụ</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#0e0a16;--card:#1a1326;--card2:#231a33;--ink:#f3eefb;--muted:#a99bbd;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--a:#8b5cf6;--b:#38bdf8}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.w{max-width:1000px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;display:flex;align-items:center;gap:10px}
+h1 i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b))}
+.meta{font-size:12.5px;color:var(--muted);margin:0}
+.in{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line2);background:var(--card2);outline:none;font-size:15px}
+.in:focus{border-color:var(--a)}
+textarea.in{min-height:64px;resize:vertical}
+.b{border:none;border-radius:11px;padding:9px 14px;font-weight:800;font-size:14px;background:linear-gradient(120deg,#a78bfa,#38bdf8);color:#120b1f;white-space:nowrap}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.b.g{background:var(--card2);color:var(--ink);border:1px solid var(--line2)}.b.r{background:#fb7185;color:#1a1024}.b.sm{padding:6px 10px;font-size:13px}
+.ib{border:1px solid var(--line);background:var(--card2);border-radius:9px;width:32px;height:32px;display:inline-grid;place-items:center;font-size:14px;flex:none}
+.ib:hover{border-color:var(--line2)}.ib:disabled{opacity:.3}
+.bar{position:sticky;top:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;margin-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}
+.st{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--card2);color:var(--muted)}
+.st.dirty{background:#f59e0b26;color:#fbbf24}.st.ok{background:#22c55e22;color:#4ade80}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.c h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}.c h2 .sp{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;user-select:none}
+.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#ffffff26;position:relative;transition:.2s;flex:none;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:#22c55e}.sw input:checked::after{left:21px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;border:1px solid var(--line);background:var(--card2);margin-top:8px}
+.row.off{opacity:.5}
+.ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:21px;background:linear-gradient(135deg,var(--c1,#8b5cf6),var(--c2,#38bdf8))}
+.row .t{flex:1;min-width:0}.row .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.tg.live{background:#22c55e22;color:#4ade80}.tg.soon{background:#ffffff14;color:var(--muted)}.tg.hid{background:#fb718526;color:#fb7185}
+.tg.pro{background:#facc1526;color:#facc15}.tg.lb{background:#f9731626;color:#fb923c}
+.acts{display:flex;gap:4px;flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px}
+.chip.on{background:linear-gradient(120deg,var(--a),var(--b));color:#120b1f;border-color:transparent}
+.empty{text-align:center;color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--muted)}
+/* Hộp sửa */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(5,3,10,.7);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.dlg.open{display:flex}
+.dlg .box{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;box-shadow:0 30px 80px -20px #000}
+.tai{border:1px dashed var(--line2);border-radius:14px;padding:12px;display:grid;gap:10px}.tai>b{font-size:14.5px}.taio{border-top:1px solid var(--line);padding-top:10px}
+.dlg h3{margin:0 0 12px;display:flex;align-items:center;gap:8px}.dlg h3 .sp{flex:1}
+.fs{display:grid;gap:10px}
+.pv{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px dashed var(--line2);margin-bottom:12px}
+.pv .ic{width:52px;height:52px;font-size:26px;border-radius:15px}
+.pv b{display:block;font-size:16px}.pv small{color:var(--muted)}
+.cols{display:flex;gap:10px;align-items:center}.cols input[type=color]{width:44px;height:36px;border:1px solid var(--line2);border-radius:10px;background:none;padding:2px}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;z-index:99;padding:11px 16px;border-radius:12px;background:#231a33;border:1px solid var(--line2);font-weight:700;font-size:14px;transition:.25s;pointer-events:none;max-width:calc(100vw - 30px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{border-color:#fb7185;color:#fda4af}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}.row .t small{display:none}}
+</style><script src="/theme.js" data-nobtn></script>
+</head><body><div class="w">
+<h1><i>🧰</i>Quản trị Công cụ</h1>
+<p class="meta">Thêm, sửa, ẩn công cụ và nhóm trên trang <a href="/congcu/" target="_blank" style="color:#a78bfa">/congcu</a>. Bấm <b>Lưu</b> để áp dụng cho mọi người.</p>
+
+<div id="login" hidden class="c">
+  <p class="meta">Không nhận được phiên đăng nhập Owner. Nhập khoá quản trị (biến ADMIN_KEY trên Cloudflare).</p>
+  <input class="in" id="k" type="password" placeholder="Khoá quản trị" style="margin:8px 0"><button class="b" id="go">Vào</button>
+</div>
+
+<div id="ui" hidden>
+  <div data-need="congcu" class="bar">
+    <span class="st" id="st">Đang tải…</span><span class="sp"></span>
+    <a class="b g sm" href="/congcu/" target="_blank">👁 Xem trang</a>
+    <button class="b g sm" id="more" type="button">⋯ Thêm</button>
+    <button class="b" id="save" type="button" disabled>💾 Lưu</button>
+  </div>
+  <div data-need="congcu" class="c" id="moreBox" hidden>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="b g sm" id="exp" type="button">⤓ Xuất JSON</button>
+      <label class="b g sm" style="cursor:pointer">⤒ Nhập JSON<input type="file" id="imp" accept=".json,application/json" hidden></label>
+      <button class="b g sm" id="undo" type="button">↶ Bỏ thay đổi chưa lưu</button>
+      <button class="b r sm" id="reset" type="button">↺ Về danh sách gốc</button>
+    </div>
+    <p class="meta" style="margin-top:8px">"Về danh sách gốc" xoá bản đã lưu trên máy chủ, trang sẽ dùng lại file <code>congcu/danh-sach.json</code>.</p>
+  </div>
+
+  <div data-need="congcu" class="kpi" id="kpi"></div>
+  <div data-need="congcu" class="c" id="vidFee" style="border:2px solid #6c5ce7">
+    <h2>⬇️ Tải video — thu phí gói Pro</h2>
+    <label class="sw"><input type="checkbox" id="pVid"> <span id="pVidTx">Đang thu phí</span></label>
+    <p class="meta" style="margin-top:6px"><b>Bật</b>: YouTube &amp; Facebook miễn phí, trang khác (TikTok, Instagram, Douyin…) cần gói Pro 20 điểm/ngày hoặc 99 điểm/năm. <b>Tắt</b>: tải miễn phí mọi trang, ẩn gói Pro. Gạt xong bấm <b>💾 Lưu</b>; máy chủ tải video áp dụng sau tối đa 5 phút.</p>
+  </div>
+
+  <div data-need="congcu" class="c">
+    <h2>💰 Miễn phí / tính phí</h2>
+    <label class="sw"><input type="checkbox" id="pFree"> <span id="pFreeTx">Đang miễn phí cho mọi người</span></label>
+    <div class="grid2" style="margin-top:10px">
+      <label class="f">Chữ ở đầu trang<input class="in" id="pTag" maxlength="80"></label>
+      <label class="f">Thông báo dưới ô tìm kiếm (để trống để ẩn)<input class="in" id="pMsg" maxlength="300"></label>
+    </div>
+    <p class="meta" style="margin-top:8px">Khi tắt miễn phí, công cụ được đánh dấu PRO sẽ hiện nhãn PRO (chưa khoá — phần trừ điểm làm sau).</p>
+    <h2 style="margin-top:16px">🏦 Tài khoản nhận tiền nạp điểm <span class="meta" style="font-weight:600">(1 điểm = 1.000đ)</span></h2>
+    <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+      <label class="f">Mã ngân hàng (VietQR)<input class="in" id="pBank" maxlength="20" placeholder="MB, VCB, TCB, ACB…"></label>
+      <label class="f">Số tài khoản<input class="in" id="pAcc" maxlength="30" inputmode="numeric"></label>
+      <label class="f">Chủ tài khoản<input class="in" id="pName" maxlength="60" placeholder="NGUYEN VAN A"></label>
+    </div>
+    <p class="meta" style="margin-top:8px">Người dùng sẽ thấy mã QR chuyển khoản kèm nội dung riêng (VD <b>CC12NABCDE</b>). Khi tiền về, duyệt ở mục “Tài khoản &amp; nạp điểm” bên dưới để cộng điểm. Để trống = chưa mở nạp.</p>
+  </div>
+
+  <div data-need="thongbao" class="c">
+    <h2>📣 Thông báo đẩy <span class="sp"></span><span class="meta" id="pnSubs"></span></h2>
+    <p class="meta" style="margin:-4px 0 10px">Confession mới và ảnh TGU Library mới được duyệt sẽ <b>tự gửi thông báo</b>. Dùng ô dưới để gửi thông báo riêng (sự kiện, tin quan trọng…) tới mọi người đã bật chuông 🔔.</p>
+    <div class="grid2"><label class="f">Tiêu đề<input class="in" id="pnT" maxlength="120" placeholder="VD: 🎉 Hội thao TGU chiều nay!"></label>
+      <label class="f">Mở trang khi bấm<input class="in" id="pnU" maxlength="200" placeholder="/ hoặc /thuvien/ hoặc /giaidau"></label></div>
+    <label class="f" style="margin-top:10px">Nội dung<textarea class="in" id="pnB" maxlength="240" style="min-height:48px"></textarea></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select class="in" id="pnTp" style="width:auto"><option value="cfs">Gửi cho người nhận tin Confession</option><option value="tv">Gửi cho người nhận tin TGU Library</option></select>
+      <button class="b" id="pnGo" type="button">📣 Gửi thông báo</button><button class="b g" id="pnChk" type="button">🔄 Kiểm tra confession mới ngay</button></div>
+    <div id="pnList" style="margin-top:10px"></div>
+  </div>
+
+  <div data-need="congcu" class="c">
+    <h2>📦 File phần mềm (lưu trên web) <span class="sp"></span><span class="meta" id="upUsed"></span></h2>
+    <p class="meta" style="margin:-4px 0 10px">Tải file cài đặt (.zip, .dmg, .exe…) lên thẳng web. Người dùng phải đăng nhập mới tải về được, không có link nào để chia sẻ ra ngoài. Tải bản mới cùng công cụ + hệ điều hành sẽ thay bản cũ và người đã tải sẽ được hỏi cập nhật.</p>
+    <div class="grid2" style="grid-template-columns:2fr 1fr 1fr">
+      <label class="f">Công cụ<select class="in" id="upCc"></select></label>
+      <label class="f">Hệ điều hành<select class="in" id="upOs"><option value="mac">🍎 macOS</option><option value="win">🪟 Windows</option></select></label>
+      <label class="f">Phiên bản<input class="in" id="upVer" maxlength="20" placeholder="VD: 0.18.0"></label>
+    </div>
+    <label class="f" style="margin-top:10px">Có gì mới (hiện khi hỏi cập nhật)<textarea class="in" id="upNote" maxlength="500" style="min-height:44px"></textarea></label>
+    <div class="row" style="background:transparent;border-style:dashed">
+      <span class="ic">📤</span><div class="t"><b id="upName">Chưa chọn file</b><small id="upInfo">Tối đa 300 MB · chia nhỏ 1 MB mỗi mảnh</small></div>
+      <label class="b g sm" style="cursor:pointer">Chọn file<input type="file" id="upFile" hidden></label>
+      <button class="b sm" id="upGo" type="button" disabled>⤒ Tải lên</button>
+    </div>
+    <div id="upBar" hidden style="margin-top:10px;height:10px;border-radius:99px;background:var(--card2);overflow:hidden"><div id="upFill" style="height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#38bdf8);transition:width .2s"></div></div>
+    <div id="upList"></div>
+  </div>
+
+  <div data-need="taikhoan" class="c">
+    <h2>👥 Tài khoản &amp; nạp điểm <span class="sp"></span><button class="b g sm" id="tkReload" type="button">↻ Tải lại</button></h2>
+    <div class="chips" id="tkTabs"><button class="chip on" data-tkt="cho">⏳ Chờ duyệt</button><button class="chip" data-tkt="xong">✓ Đã duyệt</button><button class="chip" data-tkt="huy">✕ Đã huỷ</button><button class="chip" data-tkt="tiem">🏪 Trả đơn Tiệm</button><button class="chip" data-tkt="users">👥 Người dùng</button><button class="chip" data-tkt="tai" data-need="congcu">⤓ Lượt tải</button></div>
+    <input class="in" id="tkQ" type="search" placeholder="Tìm tên, số điện thoại, Gmail…" hidden style="margin-top:6px">
+    <div id="tkList"><div class="empty">Đang tải…</div></div>
+  </div>
+
+  <div data-need="congcu" class="c">
+    <h2>🗂️ Nhóm <span class="sp"></span><button class="b sm" id="addG" type="button">＋ Thêm nhóm</button></h2>
+    <div id="groups"></div>
+  </div>
+
+  <div data-need="congcu" class="c">
+    <h2>🧩 Công cụ <span class="sp"></span><button class="b sm" id="addT" type="button">＋ Thêm công cụ</button></h2>
+    <div class="chips" id="fchips"></div>
+    <input class="in" id="fq" type="search" placeholder="Lọc theo tên…" style="margin-top:6px">
+    <div id="tools"></div>
+  </div>
+</div>
+</div>
+
+<div class="dlg" id="dlg"><div class="box" id="dbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var CFS = ''; try { if (window.parent !== window) CFS = window.parent.sessionStorage.getItem('cfs-admin-session') || ''; } catch (e) {}
+  var KEY = sessionStorage.getItem('ccAdminKey') || '';
+  var D = null, SAVED = '', FG = 'all', FQ = '';
+
+  function toast(m, err) { var t = $('toast'); t.textContent = m; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toast.k); toast.k = setTimeout(function () { t.className = 'toast'; }, 2800); }
+  function api(method, body) {
+    var h = CFS ? { 'x-cfs-token': CFS } : { 'x-admin-key': KEY };
+    if (body) h['content-type'] = 'application/json';
+    return fetch('/api/admin/congcu', { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Máy chủ không trả lời (HTTP ' + r.status + ')' }; }).then(function (j) { if (!j.ok) { var e = new Error(j.error || 'Lỗi'); e.status = r.status; throw e; } return j; }); });
+  }
+  function def() { return fetch('/congcu/danh-sach.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); }
+  function norm(o) {
+    o = o || {}; o.phi = o.phi || { mien_phi: true }; o.nhom = o.nhom || []; o.congcu = o.congcu || []; return o;
+  }
+  function dirty() { return JSON.stringify(D) !== SAVED; }
+  function mark() {
+    var d = dirty(), s = $('st');
+    $('save').disabled = !d;
+    s.className = 'st ' + (d ? 'dirty' : 'ok'); s.textContent = d ? '● Có thay đổi chưa lưu' : '✓ Đã lưu';
+  }
+  function grp(id) { return D.nhom.filter(function (g) { return g.id === id; })[0]; }
+  function cols(o) { return '--c1:' + esc(o.c1 || '#8b5cf6') + ';--c2:' + esc(o.c2 || '#38bdf8'); }
+  function slug(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+  function taiTags(t) { var h = ''; if (t.tai) ['mac', 'win'].forEach(function (k) { var b = t.tai[k]; if (b && (b.url || b.file)) h += '<span class="tg live">⤓ ' + (k === 'mac' ? 'macOS' : 'Win') + ' ' + esc(b.ver) + '</span>'; else if (b) h += '<span class="tg soon">⤓ ' + (k === 'mac' ? 'macOS' : 'Win') + ' chưa có link</span>'; }); return h; }
+  function taiBlock(k, name, b) {
+    b = b || {}; var id = function (f) { return 't' + k + f; };
+    return '<div class="taio"><div class="meta" style="font-weight:800;color:var(--ink);margin-bottom:6px">' + name + '</div><div class="grid2">' +
+      field('Phiên bản', inp(id('Ver'), b.ver || '', 'VD: 0.18.0', ' maxlength="20"')) + field('Dung lượng', inp(id('Size'), b.size || '', 'VD: 81 MB', ' maxlength="20"')) + '</div>' +
+      (b.file ? '<div class="meta" style="color:#4ade80;font-weight:700">✓ Đang dùng file lưu trên web: ' + esc(b.fname || b.file) + ' — tải bản mới ở mục 📦 File phần mềm</div>' : '') + field('Hoặc link Google Drive (không bắt buộc)', inp(id('Url'), b.url || '', 'https://drive.google.com/file/d/…/view')) +
+      field('Yêu cầu máy', inp(id('Req'), b.req || '', 'VD: macOS 11 trở lên', ' maxlength="80"')) +
+      field('Có gì mới ở bản này (hiện khi hỏi cập nhật)', '<textarea class="in" id="' + id('Note') + '" maxlength="500" style="min-height:48px">' + esc(b.note || '') + '</textarea>') + '</div>';
+  }
+  function okUrl(u) { return !u || /^(\/(?!\/)|https:\/\/)/.test(u); }
+
+  /* ---------- Vẽ ---------- */
+  function render() {
+    var P = D.phi;
+    $('pVid').checked = P.video_thu_phi !== false; $('pVidTx').textContent = P.video_thu_phi !== false ? 'Đang thu phí (trang ngoài YouTube/Facebook cần Pro)' : 'Đang miễn phí mọi trang';
+    $('pFree').checked = !!P.mien_phi; $('pFreeTx').textContent = P.mien_phi ? 'Đang miễn phí cho mọi người' : 'Đang tính phí (công cụ PRO hiện nhãn PRO)';
+    if (document.activeElement !== $('pTag')) $('pTag').value = P.nhan || '';
+    if (document.activeElement !== $('pMsg')) $('pMsg').value = P.loi_nhan || '';
+    ['pBank:ngan_hang', 'pAcc:so_tk', 'pName:chu_tk'].forEach(function (x) { x = x.split(':'); if (document.activeElement !== $(x[0])) $(x[0]).value = P[x[1]] || ''; });
+    var live = D.congcu.filter(function (t) { return t.url && !t.an; }).length, hid = D.congcu.filter(function (t) { return t.an; }).length;
+    $('kpi').innerHTML = '<div><b>' + D.congcu.length + '</b><span>công cụ</span></div><div><b>' + live + '</b><span>đang hoạt động</span></div><div><b>' + (D.congcu.length - live - hid) + '</b><span>sắp ra mắt</span></div><div><b>' + D.nhom.length + '</b><span>nhóm</span></div>';
+
+    $('groups').innerHTML = D.nhom.length ? D.nhom.map(function (g, i) {
+      var n = D.congcu.filter(function (t) { return t.nhom === g.id; }).length;
+      return '<div class="row' + (g.an ? ' off' : '') + '" style="' + cols(g) + '"><span class="ic">' + esc(g.icon) + '</span><div class="t"><b>' + esc(g.ten) + (g.an ? '<span class="tg hid">ẨN</span>' : '') + '</b><small>' + n + ' công cụ · ' + esc(g.mota) + '</small></div>' +
+        '<div class="acts"><button class="ib" data-g="up" data-i="' + i + '" title="Lên"' + (i ? '' : ' disabled') + '>↑</button><button class="ib" data-g="down" data-i="' + i + '" title="Xuống"' + (i < D.nhom.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="ib" data-g="edit" data-i="' + i + '" title="Sửa">✎</button><button class="ib" data-g="del" data-i="' + i + '" title="Xoá">🗑</button></div></div>';
+    }).join('') : '<div class="empty">Chưa có nhóm nào.</div>';
+
+    $('fchips').innerHTML = '<button class="chip' + (FG === 'all' ? ' on' : '') + '" data-f="all">Tất cả</button>' + D.nhom.map(function (g) { return '<button class="chip' + (FG === g.id ? ' on' : '') + '" data-f="' + esc(g.id) + '">' + esc(g.icon + ' ' + g.ten) + '</button>'; }).join('') +
+      (D.congcu.some(function (t) { return !grp(t.nhom); }) ? '<button class="chip' + (FG === '?' ? ' on' : '') + '" data-f="?">⚠️ Chưa có nhóm</button>' : '');
+    var q = slug(FQ);
+    var list = D.congcu.map(function (t, i) { return { t: t, i: i }; }).filter(function (x) {
+      if (FG === '?' ? grp(x.t.nhom) : (FG !== 'all' && x.t.nhom !== FG)) return false;
+      return !q || slug(x.t.ten + ' ' + x.t.id).indexOf(q) > -1;
+    });
+    $('tools').innerHTML = list.length ? list.map(function (x) {
+      var t = x.t, i = x.i, g = grp(t.nhom);
+      var hasDl = !!(t.tai && ['mac', 'win'].some(function (k) { return t.tai[k] && (t.tai[k].url || t.tai[k].file); }));
+      var tags = (t.an ? '<span class="tg hid">ẨN</span>' : t.url ? '<span class="tg live">HOẠT ĐỘNG</span>' : hasDl ? '' : '<span class="tg soon">SẮP RA MẮT</span>') + (t.pro ? '<span class="tg pro">PRO</span>' : '') + (t.nhan ? '<span class="tg lb">' + esc(t.nhan) + '</span>' : '') + taiTags(t);
+      return '<div class="row' + (t.an ? ' off' : '') + '" style="' + cols(t) + '"><span class="ic">' + esc(t.icon) + '</span><div class="t"><b>' + esc(t.ten) + tags + '</b><small>' + (g ? esc(g.icon + ' ' + g.ten) : '⚠️ chưa có nhóm') + ' · ' + esc(t.url || (t.tai ? 'phần mềm tải về máy tính' : 'chưa có link')) + '</small></div>' +
+        '<div class="acts"><button class="ib" data-t="up" data-i="' + i + '" title="Lên"' + (i ? '' : ' disabled') + '>↑</button><button class="ib" data-t="down" data-i="' + i + '" title="Xuống"' + (i < D.congcu.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="ib" data-t="hide" data-i="' + i + '" title="' + (t.an ? 'Hiện' : 'Ẩn') + '">' + (t.an ? '🙈' : '👁') + '</button><button class="ib" data-t="edit" data-i="' + i + '" title="Sửa">✎</button><button class="ib" data-t="del" data-i="' + i + '" title="Xoá">🗑</button></div></div>';
+    }).join('') : '<div class="empty">Không có công cụ nào' + (FQ ? ' khớp “' + esc(FQ) + '”' : '') + '.</div>';
+    mark(); upOpts();
+  }
+  function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var x = arr[i]; arr[i] = arr[j]; arr[j] = x; }
+
+  /* ---------- Hộp sửa ---------- */
+  var EDIT = null;
+  function close() { $('dlg').classList.remove('open'); EDIT = null; }
+  function field(lbl, html) { return '<label class="f">' + lbl + html + '</label>'; }
+  function inp(id, v, ph, extra) { return '<input class="in" id="' + id + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + (extra || '') + '>'; }
+  function openTool(i) {
+    var isNew = i < 0, t = isNew ? { id: '', ten: '', nhom: FG !== 'all' && FG !== '?' ? FG : (D.nhom[0] || {}).id || '', icon: '🧩', mota: '', the: [], url: '', mo: 'khung', c1: '#8b5cf6', c2: '#38bdf8' } : JSON.parse(JSON.stringify(D.congcu[i]));
+    EDIT = { kind: 't', i: i, o: t };
+    $('dbox').innerHTML = '<h3>' + (isNew ? '＋ Thêm công cụ' : '✎ Sửa công cụ') + '<span class="sp"></span><button class="ib" data-x>✕</button></h3>' +
+      '<div class="pv" id="pv"></div><div class="fs">' +
+      '<div class="grid2">' + field('Tên công cụ *', inp('fTen', t.ten, 'VD: Chỉnh sửa ảnh', ' maxlength="60"')) + field('Mã (id) — dùng trong link, không dấu', inp('fId', t.id, 'VD: anh', ' maxlength="40"')) + '</div>' +
+      '<div class="grid2">' + field('Nhóm', '<select class="in" id="fNhom">' + D.nhom.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === t.nhom ? ' selected' : '') + '>' + esc(g.icon + ' ' + g.ten) + '</option>'; }).join('') + '</select>') + field('Biểu tượng (emoji)', inp('fIc', t.icon, '🧩', ' maxlength="8"')) + '</div>' +
+      field('Mô tả ngắn', '<textarea class="in" id="fMota" maxlength="160">' + esc(t.mota) + '</textarea>') +
+      field('Link ứng dụng — để trống = "Sắp ra mắt"', inp('fUrl', t.url, '/congcu/' + (t.id || 'ten-cong-cu') + '/  hoặc  https://…')) +
+      '<div class="grid2">' + field('Cách mở', '<select class="in" id="fMo"><option value="khung"' + (t.mo !== 'tab' ? ' selected' : '') + '>Mở ngay trong trang</option><option value="tab"' + (t.mo === 'tab' ? ' selected' : '') + '>Mở tab mới</option></select>') + field('Nhãn (tuỳ chọn)', inp('fNhan', t.nhan || '', 'MỚI, HOT, BETA…', ' maxlength="12"')) + '</div>' +
+      field('Từ khoá tìm kiếm (cách nhau bằng dấu phẩy)', inp('fThe', (t.the || []).join(', '), 'photo, photoshop, ảnh')) +
+      '<div class="cols"><span class="meta">Màu biểu tượng</span><input type="color" id="fC1" value="' + esc(t.c1 || '#8b5cf6') + '"><input type="color" id="fC2" value="' + esc(t.c2 || '#38bdf8') + '"></div>' +
+      '<div class="tai"><b>⤓ Bản tải về máy tính</b><p class="meta">Phần mềm chạy trên máy người dùng. Link chỉ đưa cho người <b>đã đăng nhập</b>, không hiện công khai. Khi bạn tăng số phiên bản, người đã tải sẽ được hỏi “Có muốn cập nhật không?”.</p>' +
+        taiBlock('mac', '🍎 macOS', (t.tai || {}).mac) + taiBlock('win', '🪟 Windows', (t.tai || {}).win) + '</div>' +
+      '<label class="sw"><input type="checkbox" id="fPro"' + (t.pro ? ' checked' : '') + '> Công cụ PRO (khi tính phí)</label>' +
+      '<label class="sw"><input type="checkbox" id="fAn"' + (t.an ? ' checked' : '') + '> Ẩn khỏi trang</label>' +
+      '</div><div class="ft"><button class="b g" data-x>Huỷ</button><button class="b" id="fOk">' + (isNew ? 'Thêm' : 'Xong') + '</button></div>';
+    var autoId = isNew;
+    $('fId').addEventListener('input', function () { autoId = false; });
+    $('fTen').addEventListener('input', function () { if (autoId) $('fId').value = slug(this.value); });
+    $('dbox').oninput = preview; preview();
+    $('dlg').classList.add('open'); setTimeout(function () { $('fTen').focus(); }, 30);
+  }
+  function openGroup(i) {
+    var isNew = i < 0, g = isNew ? { id: '', ten: '', icon: '📁', mota: '', c1: '#8b5cf6', c2: '#38bdf8' } : JSON.parse(JSON.stringify(D.nhom[i]));
+    EDIT = { kind: 'g', i: i, o: g };
+    $('dbox').innerHTML = '<h3>' + (isNew ? '＋ Thêm nhóm' : '✎ Sửa nhóm') + '<span class="sp"></span><button class="ib" data-x>✕</button></h3>' +
+      '<div class="pv" id="pv"></div><div class="fs">' +
+      '<div class="grid2">' + field('Tên nhóm *', inp('fTen', g.ten, 'VD: AI', ' maxlength="40"')) + field('Mã (id), không dấu', inp('fId', g.id, 'VD: ai', ' maxlength="40"' + (isNew ? '' : ' readonly title="Không đổi mã nhóm đã có"'))) + '</div>' +
+      field('Biểu tượng (emoji)', inp('fIc', g.icon, '📁', ' maxlength="8"')) +
+      field('Mô tả', '<textarea class="in" id="fMota" maxlength="160">' + esc(g.mota) + '</textarea>') +
+      '<div class="cols"><span class="meta">Màu</span><input type="color" id="fC1" value="' + esc(g.c1 || '#8b5cf6') + '"><input type="color" id="fC2" value="' + esc(g.c2 || '#38bdf8') + '"></div>' +
+      '<label class="sw"><input type="checkbox" id="fAn"' + (g.an ? ' checked' : '') + '> Ẩn nhóm (và các công cụ trong nhóm) khỏi trang</label>' +
+      '</div><div class="ft"><button class="b g" data-x>Huỷ</button><button class="b" id="fOk">' + (isNew ? 'Thêm' : 'Xong') + '</button></div>';
+    var autoId = isNew;
+    $('fId').addEventListener('input', function () { autoId = false; });
+    $('fTen').addEventListener('input', function () { if (autoId) $('fId').value = slug(this.value); });
+    $('dbox').oninput = preview; preview();
+    $('dlg').classList.add('open'); setTimeout(function () { $('fTen').focus(); }, 30);
+  }
+  function preview() {
+    var pv = $('pv'); if (!pv) return;
+    pv.innerHTML = '<span class="ic" style="--c1:' + esc($('fC1').value) + ';--c2:' + esc($('fC2').value) + '">' + esc($('fIc').value || '❔') + '</span><div><b>' + esc($('fTen').value || 'Tên…') + '</b><small>' + esc($('fMota').value || 'Mô tả…') + '</small></div>';
+  }
+  function commit() {
+    var o = EDIT.o, ten = $('fTen').value.trim(), id = slug($('fId').value) || slug(ten);
+    if (!ten) { toast('Nhập tên trước đã', true); $('fTen').focus(); return; }
+    if (!id) { toast('Mã (id) không hợp lệ', true); return; }
+    var list = EDIT.kind === 't' ? D.congcu : D.nhom;
+    if (list.some(function (x, k) { return x.id === id && k !== EDIT.i; })) { toast('Mã "' + id + '" đã tồn tại, đổi mã khác', true); $('fId').focus(); return; }
+    o.id = id; o.ten = ten; o.icon = $('fIc').value.trim() || '🧩'; o.mota = $('fMota').value.trim(); o.c1 = $('fC1').value; o.c2 = $('fC2').value;
+    if ($('fAn').checked) o.an = true; else delete o.an;
+    if (EDIT.kind === 't') {
+      var u = $('fUrl').value.trim();
+      if (!okUrl(u)) { toast('Link phải bắt đầu bằng / (trong web) hoặc https://', true); $('fUrl').focus(); return; }
+      o.url = u; o.nhom = $('fNhom').value; o.mo = $('fMo').value;
+      o.the = $('fThe').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var nh = $('fNhan').value.trim(); if (nh) o.nhan = nh; else delete o.nhan;
+      if ($('fPro').checked) o.pro = true; else delete o.pro;
+      var tai = {}, bad = '';
+      ['mac', 'win'].forEach(function (k) {
+        var prev = (o.tai || {})[k] || {}, g = function (f) { return ($('t' + k + f).value || '').trim(); }, b = { ver: g('Ver'), url: g('Url'), size: g('Size'), req: g('Req'), note: g('Note'), file: prev.file, fname: prev.fname };
+        if (!b.url && !b.ver && !b.file) return;
+        if (b.file && !b.ver) bad = bad || 'Thiếu số phiên bản';
+        if (b.url && !/^https:\/\//.test(b.url)) bad = bad || 'Link tải ' + k + ' phải bắt đầu bằng https://';
+        if ((b.url || b.file) && !/^[0-9A-Za-z._-]{1,20}$/.test(b.ver)) bad = bad || 'Nhập số phiên bản (VD 0.18.0) cho bản ' + (k === 'mac' ? 'macOS' : 'Windows');
+        Object.keys(b).forEach(function (x) { if (!b[x]) delete b[x]; }); tai[k] = b;
+      });
+      if (bad) { toast(bad, true); return; }
+      if (Object.keys(tai).length) o.tai = tai; else delete o.tai;
+    }
+    if (EDIT.i < 0) list.push(o); else list[EDIT.i] = o;
+    close(); render(); toast('Đã cập nhật — nhớ bấm 💾 Lưu');
+  }
+
+  /* ---------- Sự kiện ---------- */
+  document.addEventListener('click', function (e) {
+    var el;
+    if (e.target.closest('[data-x]') || e.target === $('dlg')) { close(); return; }
+    if (e.target.id === 'fOk') { commit(); return; }
+    if ((el = e.target.closest('[data-g]'))) {
+      var i = +el.dataset.i, a = el.dataset.g, g = D.nhom[i];
+      if (a === 'up') move(D.nhom, i, -1); else if (a === 'down') move(D.nhom, i, 1); else if (a === 'edit') return openGroup(i);
+      else if (a === 'del') {
+        var n = D.congcu.filter(function (t) { return t.nhom === g.id; }).length;
+        if (!confirm('Xoá nhóm "' + g.ten + '"?' + (n ? '\n' + n + ' công cụ trong nhóm sẽ không còn nhóm (bị ẩn khỏi trang) cho tới khi bạn chuyển sang nhóm khác.' : ''))) return;
+        D.nhom.splice(i, 1);
+      }
+      render(); return;
+    }
+    if ((el = e.target.closest('[data-t]'))) {
+      var j = +el.dataset.i, b = el.dataset.t, t = D.congcu[j];
+      if (b === 'up') move(D.congcu, j, -1); else if (b === 'down') move(D.congcu, j, 1); else if (b === 'edit') return openTool(j);
+      else if (b === 'hide') { if (t.an) delete t.an; else t.an = true; }
+      else if (b === 'del') { if (!confirm('Xoá công cụ "' + t.ten + '"?')) return; D.congcu.splice(j, 1); }
+      render(); return;
+    }
+    if ((el = e.target.closest('[data-f]'))) { FG = el.dataset.f; render(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && EDIT) close(); if (e.key === 'Enter' && EDIT && e.target.tagName === 'INPUT') { e.preventDefault(); commit(); } });
+  $('addT').onclick = function () { if (!D.nhom.length) { toast('Tạo một nhóm trước đã', true); return; } openTool(-1); };
+  $('addG').onclick = function () { openGroup(-1); };
+  $('fq').oninput = function () { FQ = this.value; render(); };
+  $('pFree').onchange = function () { D.phi.mien_phi = this.checked; if (!D.phi.nhan || /miễn phí|PRO/i.test(D.phi.nhan)) $('pTag').value = D.phi.nhan = this.checked ? 'Miễn phí giai đoạn thử nghiệm' : 'Miễn phí & PRO'; render(); };
+  $('pVid').onchange = function () { D.phi.video_thu_phi = this.checked; $('pVidTx').textContent = this.checked ? 'Đang thu phí (trang ngoài YouTube/Facebook cần Pro)' : 'Đang miễn phí mọi trang'; mark(); };
+  $('pTag').oninput = function () { D.phi.nhan = this.value; mark(); };
+  $('pMsg').oninput = function () { D.phi.loi_nhan = this.value; mark(); };
+  $('pBank').oninput = function () { D.phi.ngan_hang = this.value.trim().toUpperCase(); mark(); };
+  $('pAcc').oninput = function () { D.phi.so_tk = this.value.replace(/\s/g, ''); mark(); };
+  $('pName').oninput = function () { D.phi.chu_tk = this.value.toUpperCase(); mark(); };
+
+  /* ---------- Thông báo đẩy ---------- */
+  function pnApi(body) {
+    return fetch('/api/admin/push', { method: body ? 'POST' : 'GET', headers: hdr(body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Lỗi'); return j; });
+  }
+  function pnLoad() {
+    pnApi().then(function (j) {
+      $('pnSubs').textContent = j.subs + ' máy đang bật thông báo';
+      $('pnList').innerHTML = j.list.length ? j.list.slice(0, 8).map(function (n) { return '<div class="row"><span class="ic">' + (n.topic === 'tv' ? '📸' : '💌') + '</span><div class="t"><b>' + esc(n.title) + '</b><small>' + esc(n.body || '') + ' · ' + fmtT(n.ts) + '</small></div></div>'; }).join('') : '<div class="empty">Chưa gửi thông báo nào.</div>';
+    }).catch(function (e) { $('pnList').innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+  }
+  $('pnGo').onclick = function () {
+    var t = $('pnT').value.trim(); if (!t) { toast('Nhập tiêu đề', true); return; }
+    if (!confirm('Gửi thông báo này tới mọi người đã bật chuông?')) return;
+    var b = this; b.disabled = true;
+    pnApi({ title: t, body: $('pnB').value.trim(), url: $('pnU').value.trim() || '/', topic: $('pnTp').value }).then(function () { toast('✓ Đã gửi thông báo'); $('pnT').value = $('pnB').value = ''; pnLoad(); }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+  };
+  $('pnChk').onclick = function () { pnApi({ check: true }).then(function (j) { toast(j.sent ? 'Đã báo ' + j.sent + ' confession mới' : j.baseline ? 'Đã ghi mốc bài #' + j.baseline + ' — bài mới hơn sẽ được báo' : 'Chưa có confession mới'); pnLoad(); }).catch(function (e) { toast(e.message, true); }); };
+
+  /* ---------- File phần mềm (lưu trên web) ---------- */
+  var upF = null, upBusy = false;
+  var human = function (n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB'; };
+  function hdr(x) { var h = CFS ? { 'x-cfs-token': CFS } : { 'x-admin-key': KEY }; for (var k in x) h[k] = x[k]; return h; }
+  function upApi(path, opt) {
+    return fetch('/api/admin/tk/' + path, opt).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Lỗi'); return j; });
+  }
+  function upOpts() {
+    var cur = $('upCc').value;
+    $('upCc').innerHTML = D.congcu.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === cur || (!cur && t.id === 'cad') ? ' selected' : '') + '>' + esc(t.icon + ' ' + t.ten) + '</option>'; }).join('');
+    upFill();
+  }
+  function upFill() {
+    var t = D.congcu.filter(function (x) { return x.id === $('upCc').value; })[0], b = t && t.tai && t.tai[$('upOs').value];
+    $('upVer').placeholder = b && b.ver ? 'Đang có v' + b.ver + ' — nhập bản mới' : 'VD: 1.0.0';
+  }
+  function upLoad() {
+    upOpts();
+    upApi('files', { headers: hdr({}) }).then(function (j) {
+      $('upUsed').textContent = 'Đã dùng ' + human(j.used) + ' / ~500 MB';
+      $('upList').innerHTML = j.list.length ? j.list.map(function (f) {
+        var t = D.congcu.filter(function (x) { return x.id === f.cc; })[0] || { ten: f.cc, icon: '📦' };
+        return '<div class="row' + (f.done ? '' : ' off') + '" style="' + cols(t) + '"><span class="ic">' + esc(t.icon) + '</span><div class="t"><b>' + esc(t.ten) + ' <span class="tg live">' + (f.os === 'mac' ? 'macOS' : 'Windows') + ' v' + esc(f.ver) + '</span>' + (f.done ? '' : '<span class="tg hid">CHƯA XONG</span>') + '</b><small>' + esc(f.name) + ' · ' + human(f.size) + ' · ' + fmtT(f.ts) + '</small></div>' +
+          '<div class="acts"><button class="ib" data-fdel="' + f.id + '" title="Xoá file">🗑</button></div></div>';
+      }).join('') : '<div class="empty">Chưa có file phần mềm nào trên web.</div>';
+    }).catch(function (e) { $('upList').innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+  }
+  $('upCc').onchange = $('upOs').onchange = upFill;
+  $('upFile').onchange = function () {
+    upF = this.files[0] || null;
+    $('upName').textContent = upF ? upF.name : 'Chưa chọn file';
+    $('upInfo').textContent = upF ? human(upF.size) + ' · ' + Math.ceil(upF.size / 1048576) + ' mảnh' : 'Tối đa 300 MB';
+    $('upGo').disabled = !upF;
+  };
+  $('upList').onclick = function (e) {
+    var b = e.target.closest('[data-fdel]'); if (!b) return;
+    if (!confirm('Xoá file này khỏi web? Người dùng sẽ không tải được bản này nữa.')) return;
+    upApi('file/' + b.dataset.fdel, { method: 'DELETE', headers: hdr({}) }).then(function () { toast('Đã xoá file'); upLoad(); }).catch(function (er) { toast(er.message, true); });
+  };
+  function putChunk(id, i, blob, tries) {
+    return fetch('/api/admin/tk/file/' + id + '/' + i, { method: 'PUT', headers: hdr({ 'content-type': 'application/octet-stream' }), body: blob })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error); })
+      .catch(function (er) { if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return putChunk(id, i, blob, tries - 1); }); throw er; });
+  }
+  $('upGo').onclick = function () {
+    if (!upF || upBusy) return;
+    var cc = $('upCc').value, os = $('upOs').value, ver = $('upVer').value.trim(), note = $('upNote').value.trim();
+    if (!/^[0-9A-Za-z._-]{1,20}$/.test(ver)) { toast('Nhập số phiên bản (VD 0.18.0)', true); $('upVer').focus(); return; }
+    if (dirty()) { toast('Bấm 💾 Lưu danh sách trước khi tải file lên', true); return; }
+    upBusy = true; var btn = this; btn.disabled = true; $('upBar').hidden = false; $('upFill').style.width = '0';
+    upApi('file', { method: 'POST', headers: hdr({ 'content-type': 'application/json' }), body: JSON.stringify({ cc: cc, os: os, ver: ver, name: upF.name, size: upF.size }) })
+      .then(function (j) {
+        var n = j.chunks, CH = j.chunk, done = 0, next = 0;
+        function worker() {
+          if (next >= n) return Promise.resolve();
+          var i = next++;
+          return putChunk(j.id, i, upF.slice(i * CH, Math.min(upF.size, (i + 1) * CH)), 3).then(function () {
+            done++; $('upFill').style.width = (done / n * 100).toFixed(1) + '%'; btn.textContent = 'Đang tải ' + done + '/' + n; return worker();
+          });
+        }
+        return Promise.all([worker(), worker(), worker()]).then(function () {
+          btn.textContent = 'Đang kiểm tra…';
+          return upApi('file/' + j.id + '/xong', { method: 'POST', headers: hdr({ 'content-type': 'application/json' }), body: JSON.stringify({ note: note }) });
+        });
+      }).then(function (r) {
+        // cập nhật danh sách đang mở (không làm mất thay đổi chưa lưu)
+        var sv = JSON.parse(SAVED);
+        [D, sv].forEach(function (o) { var t = o.congcu.filter(function (x) { return x.id === cc; })[0]; if (!t) return; t.tai = t.tai || {}; var b = t.tai[os] || {}; for (var k in r.patch) b[k] = r.patch[k]; t.tai[os] = b; });
+        SAVED = JSON.stringify(sv); render();
+        toast('✓ Đã tải lên v' + ver + (r.removed ? ' · đã xoá ' + r.removed + ' bản cũ' : ''));
+        upF = null; $('upFile').value = ''; $('upName').textContent = 'Chưa chọn file'; $('upInfo').textContent = 'Tối đa 300 MB · chia nhỏ 1 MB mỗi mảnh'; $('upVer').value = ''; $('upNote').value = ''; upLoad();
+      }).catch(function (er) { toast('Tải lên thất bại: ' + er.message, true); })
+      .then(function () { upBusy = false; btn.textContent = '⤒ Tải lên'; btn.disabled = !upF; setTimeout(function () { $('upBar').hidden = true; }, 1500); });
+  };
+
+  /* ---------- Tài khoản & nạp điểm ---------- */
+  var TKT = 'cho', tkQT;
+  function tkApi(path, body) {
+    var h = CFS ? { 'x-cfs-token': CFS } : { 'x-admin-key': KEY }; if (body) h['content-type'] = 'application/json';
+    return fetch('/api/admin/tk/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Lỗi'); return j; });
+  }
+  var fmtT = function (t) { return t ? new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '—'; };
+  var money = function (d) { return (d * 1000).toLocaleString('vi-VN') + 'đ'; };
+  function tkLoad() {
+    var box = $('tkList'); box.innerHTML = '<div class="empty">Đang tải…</div>'; $('tkQ').hidden = TKT !== 'users';
+    if (TKT === 'tiem') return tkApi('tiem?tt=cho').then(function (j) {
+      box.innerHTML = '<p class="meta" style="margin:8px 0">Đơn Tiệm khách đã trả bằng <b>điểm nạp</b>. Vào trang quản trị Tiệm đổi đơn sang <b>Đã thanh toán</b>, rồi bấm “✓ Tiệm đã nhận”. Không giao được thì “↩ Hoàn điểm”.</p>' + (j.list.length ? j.list.map(function (t) {
+        return '<div class="row"><span class="ic" style="--c1:#f59e0b;--c2:#ec4899">🏪</span><div class="t"><b>Đơn ' + esc(t.code) + ' <span class="tg pro">⭐ ' + t.diem.toLocaleString('vi-VN') + ' điểm</span> <span class="tg lb">' + (t.total || 0).toLocaleString('vi-VN') + 'đ</span></b><small>' + esc(t.ten || '?') + ' · ' + esc(t.sdt || '') + ' · ' + fmtT(t.ts) + '</small></div>' +
+          '<div class="acts"><button class="b sm" data-tiemok="' + esc(t.code) + '">✓ Tiệm đã nhận</button><button class="b r sm" data-tiemno="' + esc(t.code) + '">↩ Hoàn điểm</button></div></div>';
+      }).join('') : '<div class="empty">Không có đơn nào trả bằng điểm đang chờ.</div>');
+    }).catch(function (e) { box.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+    if (TKT === 'tai') return tkApi('tai').then(function (j) {
+      box.innerHTML = '<p class="meta" style="margin:8px 0">Tổng ' + j.total + ' lượt tải phần mềm</p>' + (j.list.length ? j.list.map(function (x) {
+        var t = D.congcu.filter(function (c) { return c.id === x.cc; })[0] || { ten: x.cc, icon: '⤓' };
+        return '<div class="row" style="' + cols(t) + '"><span class="ic">' + esc(t.icon) + '</span><div class="t"><b>' + esc(t.ten) + ' <span class="tg live">' + (x.os === 'mac' ? 'macOS' : 'Windows') + ' ' + esc(x.ver) + '</span></b><small>' + esc(x.ten || '?') + ' · ' + esc(x.sdt || '') + ' · ' + esc(x.email || '') + ' · ' + fmtT(x.ts) + '</small></div></div>';
+      }).join('') : '<div class="empty">Chưa có lượt tải nào.</div>');
+    }).catch(function (e) { box.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+    if (TKT === 'users') return tkApi('users?q=' + encodeURIComponent($('tkQ').value)).then(function (j) {
+      box.innerHTML = '<p class="meta" style="margin:8px 0">Tổng ' + j.total + ' tài khoản</p>' + (j.list.length ? j.list.map(function (u) {
+        return '<div class="row' + (u.khoa ? ' off' : '') + '"><span class="ic">👤</span><div class="t"><b>' + esc(u.ten) + (u.khoa ? '<span class="tg hid">KHOÁ</span>' : '') + ' <span class="tg pro">⭐ ' + (u.diem || 0).toLocaleString('vi-VN') + ' điểm</span></b><small>#' + u.id + ' · ' + esc(u.sdt) + ' · ' + esc(u.email) + ' · vào lần cuối ' + fmtT(u.cuoi) + '</small></div>' +
+          '<div class="acts"><button class="b g sm" data-pt="' + u.id + '" data-n="' + esc(u.ten) + '">± Điểm</button><button class="ib" data-lock="' + u.id + '" data-v="' + (u.khoa ? 0 : 1) + '" title="' + (u.khoa ? 'Mở khoá' : 'Khoá') + '">' + (u.khoa ? '🔓' : '🔒') + '</button></div></div>';
+      }).join('') : '<div class="empty">Không có tài khoản nào.</div>');
+    }).catch(function (e) { box.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+    tkApi('nap?tt=' + TKT).then(function (j) {
+      box.innerHTML = j.list.length ? j.list.map(function (t) {
+        return '<div class="row"><span class="ic" style="--c1:#7c3aed;--c2:#f59e0b">' + (t.loai === 'admin' ? '🎁' : '💳') + '</span><div class="t"><b>' + (t.diem > 0 ? '+' : '') + t.diem.toLocaleString('vi-VN') + ' điểm · ' + money(Math.abs(t.diem)) + ' <span class="tg lb">' + esc(t.ma || t.loai) + '</span></b><small>' + esc(t.ten || '?') + ' · ' + esc(t.sdt || '') + ' · ' + esc(t.email || '') + ' · ' + fmtT(t.ts) + (t.ghichu ? ' · ' + esc(t.ghichu) : '') + '</small></div>' +
+          (TKT === 'cho' ? '<div class="acts"><button class="b sm" data-ok="' + t.id + '">✓ Đã nhận tiền</button><button class="b r sm" data-no="' + t.id + '">✕</button></div>' : '') + '</div>';
+      }).join('') : '<div class="empty">' + (TKT === 'cho' ? '🎉 Không có yêu cầu nạp nào đang chờ.' : 'Chưa có gì.') + '</div>';
+    }).catch(function (e) { box.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; });
+  }
+  $('tkTabs').onclick = function (e) { var b = e.target.closest('[data-tkt]'); if (!b) return; TKT = b.dataset.tkt; this.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); }); tkLoad(); };
+  $('tkReload').onclick = tkLoad;
+  $('tkQ').oninput = function () { clearTimeout(tkQT); tkQT = setTimeout(tkLoad, 300); };
+  $('tkList').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tiemok || b.dataset.tiemno) {
+      var ok = !!b.dataset.tiemok, code = b.dataset.tiemok || b.dataset.tiemno;
+      if (!confirm(ok ? 'Xác nhận tiệm đã nhận thanh toán đơn ' + code + '?' : 'Hoàn lại điểm cho khách và huỷ thanh toán bằng điểm của đơn ' + code + '?')) return;
+      tkApi('tiemxl', { code: code, ok: ok, ghichu: ok ? '' : (prompt('Lý do hoàn điểm (khách sẽ thấy):', 'Tiệm không giao được đơn') || '') }).then(function () { toast(ok ? '✓ Đã xác nhận' : '↩ Đã hoàn điểm'); tkLoad(); }).catch(function (er) { toast(er.message, true); });
+      return;
+    }
+    if (b.dataset.ok) { if (!confirm('Xác nhận đã nhận đủ tiền và cộng điểm?')) return; tkApi('duyet', { id: +b.dataset.ok, ok: true }).then(function () { toast('✓ Đã cộng điểm'); tkLoad(); }).catch(function (er) { toast(er.message, true); }); }
+    else if (b.dataset.no) { var why = prompt('Lý do huỷ (người dùng sẽ thấy):', 'Không nhận được tiền'); if (why === null) return; tkApi('duyet', { id: +b.dataset.no, ok: false, ghichu: why }).then(function () { toast('Đã huỷ yêu cầu'); tkLoad(); }).catch(function (er) { toast(er.message, true); }); }
+    else if (b.dataset.pt) { var n = prompt('Cộng/trừ điểm cho ' + b.dataset.n + ' (số âm để trừ, VD -20):', ''); if (!n) return; var d = parseInt(n, 10); if (!d) return toast('Số điểm không hợp lệ', true);
+      var note = prompt('Ghi chú (người dùng sẽ thấy):', d > 0 ? 'Admin tặng điểm' : 'Admin điều chỉnh') || ''; tkApi('diem', { uid: +b.dataset.pt, diem: d, ghichu: note }).then(function () { toast('✓ Đã cập nhật điểm'); tkLoad(); }).catch(function (er) { toast(er.message, true); }); }
+    else if (b.dataset.lock) { var v = +b.dataset.v; if (!confirm(v ? 'Khoá tài khoản này? Người dùng sẽ bị đăng xuất.' : 'Mở khoá tài khoản này?')) return; tkApi('khoa', { uid: +b.dataset.lock, khoa: v }).then(tkLoad).catch(function (er) { toast(er.message, true); }); }
+  };
+  $('more').onclick = function () { $('moreBox').hidden = !$('moreBox').hidden; };
+  $('save').onclick = function () {
+    var btn = this; btn.disabled = true; btn.textContent = 'Đang lưu…';
+    api('POST', D).then(function () { SAVED = JSON.stringify(D); toast('✓ Đã lưu — trang Công cụ cập nhật sau khoảng 30 giây'); })
+      .catch(function (e) { toast('Lưu thất bại: ' + e.message, true); })
+      .then(function () { btn.textContent = '💾 Lưu'; mark(); });
+  };
+  $('undo').onclick = function () { if (!dirty() || confirm('Bỏ mọi thay đổi chưa lưu?')) { D = JSON.parse(SAVED); render(); } };
+  $('reset').onclick = function () {
+    if (!confirm('Xoá bản đã lưu trên máy chủ và dùng lại danh sách gốc (file danh-sach.json)?')) return;
+    api('DELETE').then(def).then(function (j) { D = norm(j); SAVED = JSON.stringify(D); render(); toast('Đã về danh sách gốc'); }).catch(function (e) { toast(e.message, true); });
+  };
+  $('exp').onclick = function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }));
+    a.download = 'danh-sach-cong-cu.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('imp').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    f.text().then(function (s) { var o = JSON.parse(s); if (!Array.isArray(o.nhom) || !Array.isArray(o.congcu)) throw 0; D = norm(o); render(); toast('Đã nhập — kiểm tra rồi bấm 💾 Lưu'); })
+      .catch(function () { toast('File JSON không đúng định dạng', true); });
+  };
+  addEventListener('beforeunload', function (e) { if (D && dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Vào ---------- */
+  var PERM = [];
+  function has(p) { return PERM.indexOf(p) > -1; }
+  function enter() {
+    $('st').textContent = 'Đang tải…';
+    fetch('/api/admin/quyen/toi', { headers: hdr({}) }).then(function (r) { return r.json().then(function (j) { if (!j.ok) { var e = new Error(j.error || 'Không có quyền'); e.status = r.status; throw e; } return j; }); })
+      .then(function (q) {
+        PERM = q.perms || [];
+        if (!PERM.length) { var e = new Error('Bạn chưa được cấp quyền nào ở mục này'); e.status = 403; throw e; }
+        if (!CFS) sessionStorage.setItem('ccAdminKey', KEY);
+        $('login').hidden = true; $('ui').hidden = false;
+        document.querySelectorAll('[data-need]').forEach(function (el) { if (!has(el.dataset.need)) { el.hidden = true; el.dataset.off = '1'; } });
+        D = norm({}); SAVED = JSON.stringify(D);
+        if (has('taikhoan')) tkLoad();
+        if (has('thongbao')) pnLoad();
+        if (!has('congcu')) return;
+        return api('GET').then(function (j) { return j.data ? j.data : def(); }).then(function (o) {
+          D = norm(o); SAVED = JSON.stringify(D);
+          // Tự thêm công cụ mới có trong danh-sach.json mà bản đã lưu chưa có (bỏ qua công cụ admin đã xoá có chủ đích)
+          return def().then(function (g) {
+            var biet = D._biet || [], co = {}, them = [];
+            D.congcu.forEach(function (t) { co[t.id] = 1; });
+            (g.congcu || []).forEach(function (t, gi) {
+              if (co[t.id] || biet.indexOf(t.id) > -1) return;
+              var prev = gi > 0 ? g.congcu[gi - 1].id : null, at = -1;
+              D.congcu.forEach(function (x, k) { if (x.id === prev) at = k; });
+              D.congcu.splice(at + 1, 0, JSON.parse(JSON.stringify(t))); co[t.id] = 1; them.push(t.ten);
+            });
+            (g.nhom || []).forEach(function (n) { if (!D.nhom.some(function (x) { return x.id === n.id; })) D.nhom.push(n); });
+            if (them.length) { D._biet = (g.congcu || []).map(function (t) { return t.id; }); toast('Đã thêm công cụ mới: ' + them.join(', ') + ' — bấm 💾 Lưu'); }
+          }).catch(function () {}).then(function () { render(); mark(); upLoad(); });
+        });
+      })
+      .catch(function (e) {
+        if (e.status === 403 || e.status === 401) {
+          if (CFS) { CFS = ''; }
+          sessionStorage.removeItem('ccAdminKey'); $('ui').hidden = true; $('login').hidden = false;
+          $('login').querySelector('p').textContent = e.message;
+          if (KEY) toast(e.message, true);
+        } else { $('ui').hidden = false; $('login').hidden = true; $('st').textContent = '⚠️ ' + e.message; $('st').className = 'st dirty'; }
+      });
+  }
+  $('go').onclick = function () { KEY = $('k').value.trim(); if (KEY) enter(); };
+  $('k').onkeydown = function (e) { if (e.key === 'Enter') $('go').click(); };
+  if (CFS || KEY) enter(); else $('login').hidden = false;
+})();
+</script>
+</body></html>
