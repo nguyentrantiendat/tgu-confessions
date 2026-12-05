@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Công cụ PDF (PdfCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>
+:root{--acc:#f43f5e;--acc2:#be123c}
+.grid{position:absolute;inset:0;overflow:auto;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;align-content:start}
+.pg{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;user-select:none;transition:border-color .15s}
+.pg:hover{border-color:var(--line2)}.pg.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+.pg.over{outline:3px dashed var(--acc2);outline-offset:3px}
+.pg .th{display:grid;place-items:center;aspect-ratio:3/4;background:#fff;border-radius:6px;overflow:hidden}
+.pg canvas{max-width:100%;max-height:100%;display:block;transition:transform .2s}
+.pg .cap{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.pg .cap b{color:var(--ink)}.pg .cap span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg .acts{position:absolute;top:12px;right:12px;display:none;gap:4px}
+.pg:hover .acts{display:flex}.pg .acts button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);background:rgba(20,17,31,.92);font-size:13px}
+.pg .chk{position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);background:rgba(20,17,31,.85);display:grid;place-items:center;font-size:13px;font-weight:900}
+.pg.sel .chk{background:var(--acc);border-color:var(--acc)}
+.files .it{font-size:12px}
+.prog{height:6px;border-radius:9px;background:var(--bg);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>📑</i>PdfCraft</span>
+  <button class="tb pri" id="bAdd" title="Thêm PDF hoặc ảnh">➕ <span class="t">Thêm PDF / ảnh</span></button>
+  <button class="tb" id="bSave" title="Lưu toàn bộ thành 1 PDF (Ctrl+S)">💾 <span class="t">Lưu PDF</span></button>
+  <span class="sep"></span>
+  <button class="tb" id="bAll" title="Chọn tất cả (Ctrl+A)">☑ <span class="t">Chọn hết</span></button>
+  <button class="tb" id="bRotL" title="Xoay trái trang đã chọn">⟲</button>
+  <button class="tb" id="bRotR" title="Xoay phải trang đã chọn">⟳</button>
+  <button class="tb" id="bDel" title="Xoá trang đã chọn (Delete)">🗑</button>
+  <button class="tb" id="bDup" title="Nhân đôi trang đã chọn">⧉</button>
+  <button class="tb" id="bRev" title="Đảo ngược thứ tự">⇅</button>
+  <button class="tb sideTg" id="bSide">☰</button>
+  <span class="fname" id="fname">0 trang</span>
+</header>
+<div class="mid nol">
+  <main class="stage" id="stage">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><div class="card"><div class="ic">📑</div><b>Kéo thả file PDF hoặc ảnh vào đây</b>Gộp nhiều file, sắp xếp lại trang bằng cách kéo thả, xoay, xoá, tách trang, nén, chuyển ảnh ⇄ PDF.<br><br><button class="btn pri" id="bAdd2">Chọn file</button><p class="help">Mọi xử lý diễn ra ngay trên máy bạn — file không bị tải lên máy chủ.</p></div></div>
+  </main>
+  <aside class="side" id="side">
+    <h4>📂 File đã thêm</h4>
+    <div class="lst files" id="files"><p class="help">Chưa có file.</p></div>
+    <h4 style="margin-top:14px">✂️ Tách trang</h4>
+    <div class="box">
+      <div class="row two"><span>Khoảng trang</span><input class="fld" id="rng" placeholder="VD: 1-3, 5, 8-10"></div>
+      <div class="btns"><button class="btn" id="bSplitR">Lưu khoảng này</button><button class="btn" id="bSplitS">Lưu trang đã chọn</button><button class="btn" id="bSplitE">Mỗi trang 1 file (ZIP)</button></div>
+    </div>
+    <h4>🗜️ Nén PDF</h4>
+    <div class="box">
+      <div class="row"><span>Chất lượng</span><input type="range" id="cq" min="20" max="95" value="60"><output id="cqo">60</output></div>
+      <div class="row"><span>Độ phân giải</span><input type="range" id="cr" min="72" max="200" value="110"><output id="cro">110</output></div>
+      <button class="btn w" id="bComp">Nén & lưu</button>
+      <p class="help">Chuyển mỗi trang thành ảnh JPEG — giảm dung lượng mạnh với file scan/nhiều ảnh, nhưng chữ sẽ không bôi đen/chép được nữa.</p>
+    </div>
+    <h4>🖼️ PDF → ảnh</h4>
+    <div class="box">
+      <div class="row two"><span>Định dạng</span><select class="fld" id="imF"><option value="png">PNG</option><option value="jpeg">JPG</option></select></div>
+      <div class="row"><span>Độ phân giải</span><input type="range" id="imR" min="72" max="300" value="150"><output id="imRo">150</output></div>
+      <button class="btn w" id="bImg">Xuất trang đã chọn (hoặc tất cả)</button>
+    </div>
+    <h4>🔢 Đánh số trang</h4>
+    <div class="box">
+      <div class="row two"><span>Vị trí</span><select class="fld" id="pnP"><option value="bc">Giữa dưới</option><option value="br">Phải dưới</option><option value="tr">Phải trên</option></select></div>
+      <div class="row two"><span>Kiểu</span><select class="fld" id="pnS"><option value="n">1, 2, 3…</option><option value="nt">1 / 10</option><option value="p">- 1 -</option></select></div>
+      <button class="btn w" id="bNum">Đánh số & lưu</button>
+    </div>
+    <div class="prog" id="prog" hidden><i></i></div>
+    <div style="height:10px"></div>
+    <div class="box help">Bấm để chọn trang · <kbd>Shift</kbd>+bấm chọn liền dải · kéo thả để đổi thứ tự · nhấp đúp để xem lớn.<br>💻 Đọc/sửa nâng cao, bảo mật PDF: chọn <b>Tải về máy tính</b> ở trang Công cụ (PdfCraft cho macOS).</div>
+  </aside>
+</div>
+<footer class="bot"><span id="info">Sẵn sàng</span><span class="r" id="size"></span></footer>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/zip.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+(function(){
+var $=K.$;
+if(!window.pdfjsLib||!window.PDFLib){document.getElementById('empty').innerHTML='<div class="card"><div class="ic">⚠️</div><b>Không tải được thư viện PDF</b>Kiểm tra kết nối mạng rồi tải lại trang.</div>';return;}
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+var files={},pages=[],last=-1,dragI=-1,fid=0;
+function info(t){$('#info').textContent=t;}
+function prog(p){var e=$('#prog');e.hidden=p==null;if(p!=null)e.firstChild.style.width=Math.round(p*100)+'%';}
+function human(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';}
+// ---------- thêm file
+function add(list){var q=Promise.resolve();list.forEach(function(f){q=q.then(function(){info('Đang đọc '+f.name+'…');return load(f).catch(function(e){console.error(e);K.toast('Không đọc được '+f.name+(/password|encrypt/i.test(e.message)?' (file có mật khẩu)':''));});});});q.then(function(){info('Sẵn sàng');render();});}
+function load(f){
+  return f.arrayBuffer().then(function(buf){
+    if(/pdf/.test(f.type)||/\.pdf$/i.test(f.name))return buf;
+    return imgToPdf(f,buf);
+  }).then(function(buf){
+    var id='f'+(++fid),bytes=new Uint8Array(buf);
+    return pdfjsLib.getDocument({data:bytes.slice()}).promise.then(function(doc){
+      files[id]={id:id,name:f.name,bytes:bytes,doc:doc,n:doc.numPages,size:f.size};
+      for(var i=0;i<doc.numPages;i++)pages.push({fid:id,i:i,rot:0,sel:false,k:K.uid()});
+    });
+  });
+}
+function imgToPdf(f,buf){return PDFLib.PDFDocument.create().then(function(d){
+  var p=/png/.test(f.type)?d.embedPng(buf):/jpe?g/.test(f.type)?d.embedJpg(buf):K.readURL(f).then(K.loadImg).then(function(im){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return fetch(c.toDataURL('image/png')).then(function(r){return r.arrayBuffer();}).then(function(b){return d.embedPng(b);});});
+  return p.then(function(img){var pg=d.addPage([img.width,img.height]);pg.drawImage(img,{x:0,y:0,width:img.width,height:img.height});return d.save();});});}
+$('#bAdd').onclick=$('#bAdd2').onclick=function(){K.pick('application/pdf,.pdf,image/*',true).then(add);};
+K.dropZone($('#stage'),/pdf|image/,add);
+// ---------- hiển thị
+var thumbs={};
+function thumb(p,cv){var key=p.fid+':'+p.i;if(thumbs[key]){draw(thumbs[key]);return;}
+  files[p.fid].doc.getPage(p.i+1).then(function(pg){var v=pg.getViewport({scale:1}),s=260/Math.max(v.width,v.height),vp=pg.getViewport({scale:s}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){thumbs[key]=c;draw(c);});});
+  function draw(src){cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);}}
+function render(){var g=$('#grid');g.innerHTML='';$('#empty').hidden=pages.length>0;
+  pages.forEach(function(p,idx){var d=document.createElement('div');d.className='pg'+(p.sel?' sel':'');d.draggable=true;d.dataset.i=idx;
+    d.innerHTML='<div class="th"><canvas style="transform:rotate('+p.rot+'deg)"></canvas></div><div class="chk">'+(p.sel?'✓':'')+'</div><div class="acts"><button data-a="l" title="Xoay trái">⟲</button><button data-a="r" title="Xoay phải">⟳</button><button data-a="d" title="Xoá">🗑</button></div><div class="cap"><b>'+(idx+1)+'</b><span>'+K.esc(files[p.fid].name)+' · tr.'+(p.i+1)+'</span></div>';
+    thumb(p,d.querySelector('canvas'));g.appendChild(d);});
+  var sel=pages.filter(function(p){return p.sel;}).length;$('#fname').textContent=pages.length+' trang'+(sel?' · đã chọn '+sel:'');
+  var fl=Object.keys(files).filter(function(id){return pages.some(function(p){return p.fid===id;});});
+  $('#files').innerHTML=fl.length?fl.map(function(id){var f=files[id];return '<div class="it"><span>📄 '+K.esc(f.name)+'</span><small style="color:var(--muted)">'+f.n+' tr · '+human(f.size)+'</small><button data-rm="'+id+'" title="Bỏ file này">✕</button></div>';}).join(''):'<p class="help">Chưa có file.</p>';
+  $('#size').textContent=fl.length?fl.length+' file':'';
+}
+$('#files').onclick=function(e){var id=e.target.dataset.rm;if(id){pages=pages.filter(function(p){return p.fid!==id;});render();}};
+$('#grid').addEventListener('click',function(e){var d=e.target.closest('.pg');if(!d)return;var i=+d.dataset.i,a=e.target.closest('[data-a]');
+  if(a){var p=pages[i];if(a.dataset.a==='d')pages.splice(i,1);else p.rot=(p.rot+(a.dataset.a==='r'?90:270))%360;render();return;}
+  if(e.shiftKey&&last>=0){var lo=Math.min(last,i),hi=Math.max(last,i);for(var j=lo;j<=hi;j++)pages[j].sel=true;}else{pages[i].sel=!pages[i].sel;}last=i;render();});
+$('#grid').addEventListener('dblclick',function(e){var d=e.target.closest('.pg');if(!d)return;var p=pages[+d.dataset.i];files[p.fid].doc.getPage(p.i+1).then(function(pg){var vp=pg.getViewport({scale:2,rotation:(pg.rotate+p.rot)%360}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){c.toBlob(function(b){open(URL.createObjectURL(b),'_blank');});});});});
+$('#grid').addEventListener('dragstart',function(e){var d=e.target.closest('.pg');if(d){dragI=+d.dataset.i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','pg');}});
+$('#grid').addEventListener('dragover',function(e){if(dragI<0)return;e.preventDefault();e.stopPropagation();K.$$('.pg.over').forEach(function(x){x.classList.remove('over');});var d=e.target.closest('.pg');if(d)d.classList.add('over');});
+$('#grid').addEventListener('drop',function(e){if(dragI<0)return;e.preventDefault();e.stopPropagation();var d=e.target.closest('.pg');if(d){var to=+d.dataset.i,p=pages.splice(dragI,1)[0];pages.splice(to,0,p);}dragI=-1;render();});
+$('#grid').addEventListener('dragend',function(){dragI=-1;K.$$('.pg.over').forEach(function(x){x.classList.remove('over');});});
+function selected(){var s=pages.filter(function(p){return p.sel;});return s;}
+function forSel(fn){var s=selected();if(!s.length){K.toast('Hãy chọn trang trước (bấm vào trang)');return;}s.forEach(fn);render();}
+$('#bAll').onclick=function(){var all=pages.every(function(p){return p.sel;});pages.forEach(function(p){p.sel=!all;});render();};
+$('#bRotL').onclick=function(){forSel(function(p){p.rot=(p.rot+270)%360;});};
+$('#bRotR').onclick=function(){forSel(function(p){p.rot=(p.rot+90)%360;});};
+$('#bDel').onclick=function(){if(!selected().length)return K.toast('Hãy chọn trang trước');pages=pages.filter(function(p){return !p.sel;});render();};
+$('#bDup').onclick=function(){if(!selected().length)return K.toast('Hãy chọn trang trước');var out=[];pages.forEach(function(p){out.push(p);if(p.sel)out.push({fid:p.fid,i:p.i,rot:p.rot,sel:false,k:K.uid()});});pages=out;render();};
+$('#bRev').onclick=function(){pages.reverse();render();};
+// ---------- xuất
+var libCache={};function lib(id){return libCache[id]||(libCache[id]=PDFLib.PDFDocument.load(files[id].bytes,{ignoreEncryption:true}));}
+function build(list,after){if(!list.length)return Promise.reject(new Error('Không có trang nào'));var out;prog(0);
+  return PDFLib.PDFDocument.create().then(function(d){out=d;var q=Promise.resolve();list.forEach(function(p,n){q=q.then(function(){return lib(p.fid).then(function(src){return out.copyPages(src,[p.i]);}).then(function(cp){var pg=cp[0];pg.setRotation(PDFLib.degrees((pg.getRotation().angle+p.rot)%360));out.addPage(pg);prog((n+1)/list.length);});});});return q;})
+  .then(function(){return after?after(out):out;}).then(function(){out.setProducer('TGU PdfCraft');out.setCreator('TGU Công cụ');return out.save();}).then(function(b){prog(null);return b;},function(e){prog(null);throw e;});}
+function saveAs(bytes,name){K.dl(new Blob([bytes],{type:'application/pdf'}),name);K.toast('Đã lưu '+name+' ('+human(bytes.length)+')');}
+function base(){var f=pages[0]&&files[pages[0].fid];return f?f.name.replace(/\.[^.]+$/,''):'tai-lieu';}
+function err(e){console.error(e);K.toast('Lỗi: '+e.message);}
+$('#bSave').onclick=function(){if(!pages.length)return K.toast('Hãy thêm file trước');info('Đang tạo PDF…');build(pages).then(function(b){saveAs(b,(Object.keys(files).length>1?'gop-':'')+base()+'.pdf');info('Xong');}).catch(err);};
+function parseRange(s,n){var out=[];s.split(/[,;\s]+/).forEach(function(t){var m=t.match(/^(\d+)(?:-(\d*))?$/);if(!m)return;var a=+m[1],b=m[2]===undefined?a:m[2]===''?n:+m[2];for(var i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=n)out.push(i-1);});return out;}
+$('#bSplitR').onclick=function(){var ix=parseRange($('#rng').value,pages.length);if(!ix.length)return K.toast('Nhập khoảng trang, VD 1-3, 5');build(ix.map(function(i){return pages[i];})).then(function(b){saveAs(b,base()+'-trang-'+$('#rng').value.replace(/[^\d-]+/g,'_')+'.pdf');}).catch(err);};
+$('#bSplitS').onclick=function(){var s=selected();if(!s.length)return K.toast('Hãy chọn trang trước');build(s).then(function(b){saveAs(b,base()+'-da-chon.pdf');}).catch(err);};
+$('#bSplitE').onclick=function(){if(!pages.length)return;var out=[],q=Promise.resolve();info('Đang tách…');pages.forEach(function(p,i){q=q.then(function(){return build([p]).then(function(b){out.push({name:base()+'-trang-'+(i+1)+'.pdf',data:b});});});});q.then(function(){K.dl(Zip.make(out),base()+'-tach-trang.zip');info('Xong');}).catch(err);};
+function renderPage(p,dpi,type,q){return files[p.fid].doc.getPage(p.i+1).then(function(pg){var vp=pg.getViewport({scale:dpi/72,rotation:(pg.rotate+p.rot)%360}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){return new Promise(function(r){c.toBlob(function(b){b.arrayBuffer().then(function(a){r({data:new Uint8Array(a),w:vp.width*72/dpi,h:vp.height*72/dpi});});},type,q);});});});}
+$('#bImg').onclick=function(){var list=selected().length?selected():pages;if(!list.length)return;var f=$('#imF').value,dpi=+$('#imR').value,out=[],q=Promise.resolve();info('Đang xuất ảnh…');prog(0);
+  list.forEach(function(p,i){q=q.then(function(){return renderPage(p,dpi,'image/'+f,.9).then(function(r){out.push({name:base()+'-trang-'+(pages.indexOf(p)+1)+'.'+(f==='jpeg'?'jpg':'png'),data:r.data});prog((i+1)/list.length);});});});
+  q.then(function(){prog(null);if(out.length===1)K.dl(new Blob([out[0].data]),out[0].name);else K.dl(Zip.make(out),base()+'-anh.zip');info('Xong');}).catch(err);};
+$('#bComp').onclick=function(){if(!pages.length)return;var qv=+$('#cq').value/100,dpi=+$('#cr').value,d,q;info('Đang nén…');prog(0);
+  PDFLib.PDFDocument.create().then(function(doc){d=doc;q=Promise.resolve();pages.forEach(function(p,i){q=q.then(function(){return renderPage(p,dpi,'image/jpeg',qv).then(function(r){return d.embedJpg(r.data).then(function(img){var pg=d.addPage([r.w,r.h]);pg.drawImage(img,{x:0,y:0,width:r.w,height:r.h});prog((i+1)/pages.length);});});});});return q;})
+  .then(function(){return d.save();}).then(function(b){prog(null);var before=Object.keys(files).reduce(function(s,k){return s+files[k].size;},0);saveAs(b,base()+'-da-nen.pdf');info('Đã nén: '+human(before)+' → '+human(b.length));}).catch(err);};
+$('#bNum').onclick=function(){if(!pages.length)return;var pos=$('#pnP').value,sty=$('#pnS').value;
+  build(pages,function(d){return d.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){var ps=d.getPages(),n=ps.length;ps.forEach(function(pg,i){var t=sty==='nt'?(i+1)+' / '+n:sty==='p'?'- '+(i+1)+' -':String(i+1),sz=11,w=font.widthOfTextAtSize(t,sz),s=pg.getSize(),r=pg.getRotation().angle%360,W=r%180?s.height:s.width,H=r%180?s.width:s.height;
+    var x=pos==='bc'?(W-w)/2:W-w-36,y=pos==='tr'?H-30:24;var X=x,Y=y;if(r===90){X=s.width-y;Y=x;}else if(r===180){X=s.width-x;Y=s.height-y;}else if(r===270){X=y;Y=s.height-x;}
+    pg.drawText(t,{x:X,y:Y,size:sz,font:font,color:PDFLib.rgb(.2,.2,.2),rotate:PDFLib.degrees(r)});});});}).then(function(b){saveAs(b,base()+'-danh-so.pdf');}).catch(err);};
+['cq','cr','imR'].forEach(function(id){$('#'+id).oninput=function(){$('#'+id+'o').textContent=this.value;};});
+K.sideToggle($('#bSide'),$('#side'));
+addEventListener('keydown',function(e){if(K.isTyping(e))return;var c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();if(c&&k==='s'){e.preventDefault();$('#bSave').click();}else if(c&&k==='a'){e.preventDefault();pages.forEach(function(p){p.sel=true;});render();}else if(k==='delete'||k==='backspace'){$('#bDel').click();}else if(k==='escape'){pages.forEach(function(p){p.sel=false;});render();}});
+window.__pdf={add:add,pages:function(){return pages;},build:build};
+render();
+})();
+</script>
+</body>
+</html>
