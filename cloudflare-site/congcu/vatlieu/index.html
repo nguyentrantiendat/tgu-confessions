@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vật liệu 3D (MaterialCraft) — TGU Công cụ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/congcu/icons/favicon-48.png">
+<link rel="stylesheet" href="/congcu/_craft/craft.css?v=1">
+<style>
+:root{--acc:#178a9c;--acc2:#2dd4bf}
+.split{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+#view{position:relative;min-height:0}#view canvas{display:block;width:100%;height:100%}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+.map{position:relative;cursor:pointer}.map canvas{width:100%;aspect-ratio:1;border-radius:8px;display:block;border:1px solid var(--line2);image-rendering:auto}
+.map span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:800;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.types button{border:1px solid var(--line2);background:var(--bg);border-radius:9px;padding:7px 4px;font-size:11.5px}
+.types button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 25%,transparent);color:#fff}
+.vtabs{position:absolute;left:10px;top:10px;display:flex;gap:4px;z-index:2}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i>🧱</i>MaterialCraft</span>
+  <button class="tb" id="bRand" title="Ngẫu nhiên">🎲 <span class="t">Ngẫu nhiên</span></button>
+  <select class="fld" id="exS" style="width:auto"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select>
+  <button class="tb pri" id="bZip" title="Xuất trọn bộ bản đồ (ZIP)">📦 <span class="t">Xuất bộ bản đồ</span></button>
+  <button class="tb" id="bGlb" title="Xuất mô hình xem thử (GLB)">🧊 <span class="t">GLB</span></button>
+  <button class="tb" id="bSave" title="Lưu thông số vật liệu">💾 <span class="t">Lưu</span></button>
+  <button class="tb" id="bOpen" title="Mở thông số vật liệu">📂</button>
+  <button class="tb sideTg" id="bSide">☰</button>
+  <span class="fname" id="fname"></span>
+</header>
+<div class="mid nol">
+  <main class="stage"><div class="split"><div id="view"><div class="vtabs" id="shape"><button class="chip on" data-s="sphere">Cầu</button><button class="chip" data-s="cube">Hộp</button><button class="chip" data-s="plane">Mặt phẳng</button><button class="chip" data-s="torus">Xuyến</button><button class="chip" data-s="cyl">Trụ</button></div></div>
+    <div class="maps" id="maps"><div class="map" data-m="albedo"><canvas></canvas><span>Màu (Albedo)</span></div><div class="map" data-m="normal"><canvas></canvas><span>Pháp tuyến (Normal)</span></div><div class="map" data-m="height"><canvas></canvas><span>Độ cao (Height)</span></div><div class="map" data-m="roughness"><canvas></canvas><span>Độ nhám</span></div></div></div></main>
+  <aside class="side" id="side">
+    <h4>🧱 Kiểu vật liệu</h4><div class="types" id="types"></div>
+    <h4 style="margin-top:14px">🎨 Màu</h4>
+    <div class="box"><div class="row two"><span>Màu chính</span><input type="color" id="A"></div><div class="row two"><span>Màu phụ</span><input type="color" id="B"></div><div class="row two"><span>Khe / vữa</span><input type="color" id="C"></div></div>
+    <h4>⚙️ Thông số</h4>
+    <div class="box" id="params"></div>
+    <h4>💡 Xem thử</h4>
+    <div class="box"><div class="row"><span>Kim loại</span><input type="range" id="metal" min="0" max="100" value="0"><output id="metalo">0</output></div><div class="row"><span>Lặp lại</span><input type="range" id="rep" min="1" max="8" value="2"><output id="repo">2</output></div><div class="row two"><span>Ánh sáng</span><select class="fld" id="light"><option value="studio">Studio</option><option value="sun">Nắng</option><option value="night">Đêm</option></select></div><div class="row two"><span>Tự xoay</span><label style="font-size:12px"><input type="checkbox" id="spin" checked> Bật</label></div></div>
+    <div class="box help">Các bản đồ <b>lặp liền mạch</b> (tileable) — dùng được ngay cho Blender, Unity, Unreal, Three.js… Bấm vào ô bản đồ để lưu riêng.<br>💻 Bản đầy đủ (đồ thị nút, MCP): chọn <b>Tải về máy tính</b> ở trang Công cụ (MaterialCraft cho macOS).</div>
+  </aside>
+</div>
+<footer class="bot"><span id="info">Đang khởi động…</span><span class="r">Kéo để xoay · lăn chuột để phóng to</span></footer>
+<script src="/congcu/_craft/craft.js?v=1"></script>
+<script src="/congcu/_craft/noise.js?v=1"></script>
+<script src="/congcu/_craft/zip.js?v=1"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+const $=K.$;
+const PARAMS=[['scale','Tỉ lệ',.5,4,.05,1],['gap','Độ rộng khe',.02,.4,.01,.1],['turb','Độ xoáy',0,3,.05,1],['bump','Độ nổi',0,8,.1,3],['rough','Độ nhám',0,1,.01,.6],['ao','Đổ bóng khe',0,1,.01,.5],['seed','Hạt giống',1,999,1,7]];
+let type='bricks', P={};
+PARAMS.forEach(p=>P[p[0]]=p[5]);
+$('#types').innerHTML=Object.keys(Proc.TYPES).map(k=>`<button data-k="${k}">${Proc.TYPES[k].n}</button>`).join('');
+$('#params').innerHTML=PARAMS.map(p=>`<div class="row"><span>${p[1]}</span><input type="range" data-p="${p[0]}" min="${p[2]}" max="${p[3]}" step="${p[4]}" value="${p[5]}"><output>${p[5]}</output></div>`).join('');
+function setType(k,keepCol){type=k;K.$$('#types button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(!keepCol){const T=Proc.TYPES[k];$('#A').value=T.A;$('#B').value=T.B;$('#C').value=T.C;}gen();}
+$('#types').onclick=e=>{const b=e.target.closest('[data-k]');if(b)setType(b.dataset.k);};
+K.$$('#params input').forEach(i=>i.oninput=()=>{P[i.dataset.p]=+i.value;i.nextElementSibling.textContent=i.value;gen();});
+['A','B','C'].forEach(id=>$('#'+id).oninput=gen);
+// ---------- 3D
+const view=$('#view'),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;view.appendChild(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0f0d18');const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,.6,3.4);const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+const sun=new THREE.DirectionalLight('#ffffff',2);sun.position.set(3,4,2);scene.add(sun);const amb=new THREE.AmbientLight('#ffffff',.2);scene.add(amb);
+const tex={},tc={};['albedo','normal','roughness','height'].forEach(k=>{tc[k]=document.createElement('canvas');tc[k].width=tc[k].height=256;tex[k]=new THREE.CanvasTexture(tc[k]);tex[k].wrapS=tex[k].wrapT=THREE.RepeatWrapping;tex[k].anisotropy=8;});tex.albedo.colorSpace=THREE.SRGBColorSpace;
+const mat=new THREE.MeshStandardMaterial({map:tex.albedo,normalMap:tex.normal,roughnessMap:tex.roughness,roughness:1,metalness:0,displacementMap:tex.height,displacementScale:0});
+const GEO={sphere:()=>new THREE.SphereGeometry(1,128,96),cube:()=>new THREE.BoxGeometry(1.5,1.5,1.5),plane:()=>new THREE.PlaneGeometry(2.6,2.6,200,200),torus:()=>new THREE.TorusGeometry(.85,.38,96,192),cyl:()=>new THREE.CylinderGeometry(.85,.85,1.8,96,1)};
+let mesh=new THREE.Mesh(GEO.sphere(),mat);scene.add(mesh);
+$('#shape').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;K.$$('#shape .chip').forEach(x=>x.classList.toggle('on',x===b));mesh.geometry.dispose();mesh.geometry=GEO[b.dataset.s]();mesh.rotation.set(b.dataset.s==='plane'?-Math.PI/3:0,0,0);mat.displacementScale=b.dataset.s==='plane'?.08:0;};
+function resize(){const r=view.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);
+R.setAnimationLoop(()=>{if($('#spin').checked)mesh.rotation.y+=.004;ctl.update();R.render(scene,cam);});
+$('#metal').oninput=function(){$('#metalo').textContent=this.value;mat.metalness=this.value/100;};
+$('#rep').oninput=function(){$('#repo').textContent=this.value;Object.values(tex).forEach(t=>t.repeat.set(+this.value,+this.value));};Object.values(tex).forEach(t=>t.repeat.set(2,2));
+$('#light').onchange=function(){const v=this.value;scene.background=new THREE.Color(v==='night'?'#05060f':v==='sun'?'#7dd3fc':'#0f0d18');sun.color.set(v==='night'?'#93c5fd':v==='sun'?'#fff1d6':'#ffffff');sun.intensity=v==='night'?.8:v==='sun'?3:2;scene.environmentIntensity=v==='night'?.25:1;};
+// ---------- tạo
+let pend=0;
+function opts(){return Object.assign({},P,{A:$('#A').value,B:$('#B').value,C:$('#C').value});}
+function gen(){clearTimeout(pend);pend=setTimeout(()=>{const t0=performance.now(),m=Proc.generate(type,opts(),256);Object.keys(m).forEach(k=>{tc[k].getContext('2d').drawImage(m[k],0,0);tex[k].needsUpdate=true;const c=$('.map[data-m="'+k+'"] canvas');c.width=c.height=256;c.getContext('2d').drawImage(m[k],0,0);});$('#info').textContent=Proc.TYPES[type].n+' · tạo trong '+Math.round(performance.now()-t0)+' ms';$('#fname').textContent=Proc.TYPES[type].n;K.save('materialcraft',{type,P,A:$('#A').value,B:$('#B').value,C:$('#C').value});},60);}
+function big(){const S=+$('#exS').value;$('#info').textContent='Đang tạo bản đồ '+S+'×'+S+'…';return new Promise(r=>setTimeout(()=>r(Proc.generate(type,opts(),S)),30));}
+const NAMES={albedo:'basecolor',normal:'normal',height:'height',roughness:'roughness'};
+function slug(){return 'vat-lieu-'+type;}
+$('#maps').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;big().then(r=>{K.dlCanvas(r[m.dataset.m],slug()+'_'+NAMES[m.dataset.m]+'.png');$('#info').textContent='Đã lưu';});};
+$('#bZip').onclick=()=>big().then(r=>Promise.all(Object.keys(r).map(k=>new Promise(res=>r[k].toBlob(b=>b.arrayBuffer().then(a=>res({name:slug()+'_'+NAMES[k]+'.png',data:new Uint8Array(a)})),'image/png'))))).then(files=>{files.push({name:'README.txt',data:'Vật liệu tạo bằng TGU MaterialCraft\nKiểu: '+Proc.TYPES[type].n+'\nThông số: '+JSON.stringify(opts())+'\n\nNormal map theo chuẩn OpenGL (Y+). Unity/Blender dùng trực tiếp; Unreal: lật kênh G.'});K.dl(Zip.make(files),slug()+'.zip');$('#info').textContent='Đã xuất bộ bản đồ';});
+$('#bGlb').onclick=()=>{new GLTFExporter().parse(mesh,g=>{K.dl(new Blob([g],{type:'model/gltf-binary'}),slug()+'.glb');},e=>K.toast('Lỗi xuất GLB'),{binary:true});};
+$('#bRand').onclick=()=>{const ks=Object.keys(Proc.TYPES),k=ks[Math.floor(Math.random()*ks.length)],h=Math.random()*360,c=(s,l)=>{const a=s/100*Math.min(l/100,1-l/100),f=n=>{const kk=(n+h/30)%12,v=l/100-a*Math.max(-1,Math.min(kk-3,9-kk,1));return Math.round(v*255).toString(16).padStart(2,'0');};return '#'+f(0)+f(8)+f(4);};
+  P.seed=1+Math.floor(Math.random()*998);P.scale=+(0.7+Math.random()*2).toFixed(2);K.$$('#params input').forEach(i=>{i.value=P[i.dataset.p];i.nextElementSibling.textContent=i.value;});setType(k,true);$('#A').value=c(55,35);$('#B').value=c(60,62);$('#C').value=c(30,18);gen();};
+$('#bSave').onclick=()=>K.dl(JSON.stringify({app:'materialcraft',type,P,A:$('#A').value,B:$('#B').value,C:$('#C').value}),slug()+'.materialcraft.json','application/json');
+function loadSt(s){if(!s||!Proc.TYPES[s.type])return false;Object.assign(P,s.P);K.$$('#params input').forEach(i=>{i.value=P[i.dataset.p];i.nextElementSibling.textContent=i.value;});setType(s.type,true);$('#A').value=s.A;$('#B').value=s.B;$('#C').value=s.C;gen();return true;}
+$('#bOpen').onclick=()=>K.pick('.json').then(f=>f[0]&&f[0].text().then(t=>loadSt(JSON.parse(t))||K.toast('File không hợp lệ')));
+K.sideToggle($('#bSide'),$('#side'));
+if(!loadSt(K.load('materialcraft',null)))setType('bricks');
+window.__mat={gen,P};
+</script>
+</body>
+</html>
